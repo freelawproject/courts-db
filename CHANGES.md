@@ -6,7 +6,10 @@
 
 ## Upcoming Changes
 
--
+- Add the court names printed in West reporters for `armfor`, `mdctspecapp` (Appellate Court of Maryland), `wvactapp`, `flsb`, `almb`, `cherokee`, `navajo`, `echerkokee`, `echerokeect`, `mohegangct`, `texbizct`, `njsuper` (Law and Chancery Divisions) and `jpml` (with the districts printed after its name)
+- Add `odawact`, the Little Traverse Bay Bands of Odawa Indians Tribal Court
+- Add the names printed in West reporters for `texreview` and `oklajeap`, and district courts printed with `D,` or `D:` for `D.`
+- `usdistct` no longer matches the words "District Court" inside a longer court name, and `fiscr` no longer matches the Foreign Intelligence Surveillance Court's own name
 
 
 ## Current Version

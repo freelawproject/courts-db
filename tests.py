@@ -109,6 +109,38 @@ class DataTest(CourtsDBTestCase):
                 )
                 self.assertEqual(matches, [court_id])
 
+    def test_lower_district_court_in_caption(self):
+        """Is a caption that names a lower district court left to its court?
+
+        Reporters print the court appealed from after the court's name. The
+        words "District Court" in it must not add the generic `usdistct`.
+        """
+        examples = [
+            (
+                "texapp",
+                "Court of Appeals of Texas, San Antonio. District Court, Bexar",
+            ),
+            (
+                "lactapp",
+                "Court of Appeal of Louisiana, First Circuit. "
+                "16th Judicial District Court",
+            ),
+            (
+                "ohctapp10frankl",
+                "Court of Appeals of Ohio, Tenth District, Franklin County. "
+                "IN THE COURT OF APPEALS OF OHIO APPELLATE DISTRICT "
+                "Court of Appeals of Ohio, Tenth District, Franklin County",
+            ),
+        ]
+        for court_id, example in examples:
+            with self.subTest(court_id=court_id, example=example):
+                matches = find_court(
+                    court_str=example,
+                    bankruptcy=False,
+                    allow_partial_matches=True,
+                )
+                self.assertEqual(matches, [court_id])
+
     def test_location_filter(self):
         """Can we use location to filter properly"""
 
