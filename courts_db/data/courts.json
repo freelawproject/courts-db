@@ -770,7 +770,7 @@
             "United States District Court At Anchorage District of Alaska",
             "Alaska District Court",
             "United States District Court District of Alaska First Division",
-            "United States District Court,? D\\.? ?Alaska"
+            "United States District Court,? D[.,:]? ?Alaska"
         ],
         "system": "federal",
         "type": "trial"
@@ -1247,7 +1247,7 @@
             "${usdc} Arizona",
             "${usdc} ${d} Arizona",
             "United States District Court For The Division of Arizona Tucson Division",
-            "United States District Court,? D\\.? ?Arizona"
+            "United States District Court,? D[.,:]? ?Arizona"
         ],
         "sub_names": [
             "Phoenix",
@@ -3563,7 +3563,7 @@
             "${usdc} ${d} ${co}",
             "${usdc} ${co}",
             "United States District Court Jefferson County Colorado",
-            "United States District Court,? D\\.? ?Colorado"
+            "United States District Court,? D[.,:]? ?Colorado"
         ],
         "system": "federal",
         "type": "trial"
@@ -4001,7 +4001,7 @@
             "United States District District of Connecticut",
             "${usdc} ${ct}",
             "United States District Court Central of Connecticut Civil Division",
-            "United States District Court,? D\\.? ?Connecticut"
+            "United States District Court,? D[.,:]? ?Connecticut"
         ],
         "system": "federal",
         "type": "trial"
@@ -4134,7 +4134,7 @@
             "${usdc} ${d} Delaware",
             "District Court of The United States District of Delaware",
             "Delaware District Court",
-            "United States District Court,? D\\.? ?Delaware"
+            "United States District Court,? D[.,:]? ?Delaware"
         ],
         "system": "federal",
         "type": "trial"
@@ -10794,7 +10794,7 @@
             "${usdc} ${d} Guam",
             "${usdc} Guam",
             "${usdc} Territory of Guam",
-            "United States District Court,? D\\.? ?Guam"
+            "United States District Court,? D[.,:]? ?Guam"
         ],
         "system": "federal",
         "type": "trial"
@@ -11113,7 +11113,7 @@
             "United States District Court For The Territory of Hawaii",
             "United States District Court of Honolulu",
             "United States District Court of Honolulu For The District of Hawaii First Division",
-            "United States District Court,? D\\.? ?Hawai'?i"
+            "United States District Court,? D[.,:]? ?Hawai'?i"
         ],
         "system": "federal",
         "type": "trial"
@@ -11356,7 +11356,7 @@
             "District Court N D Idaho E D",
             "United States District Court For The Southern District of Idaho",
             "United States District Court for the Northern District of Idaho",
-            "United States District Court,? D\\.? ?Idaho"
+            "United States District Court,? D[.,:]? ?Idaho"
         ],
         "system": "federal",
         "type": "trial"
@@ -12434,7 +12434,7 @@
             "United States District Court For The Eastern District Kansas",
             "United States District Court for (the)? ?Eastern District of Kansas",
             "United States District Court for Eastern the District of Kansas",
-            "United States District Court,? D\\.? ?Kansas"
+            "United States District Court,? D[.,:]? ?Kansas"
         ],
         "system": "federal",
         "type": "trial"
@@ -17378,7 +17378,7 @@
             "District Court S D Maine",
             "United States District Court Northern District of Maine",
             "United States District Court Southern District of Maine",
-            "United States District Court,? D\\.? ?Maine"
+            "United States District Court,? D[.,:]? ?Maine"
         ],
         "system": "federal",
         "type": "trial"
@@ -17695,7 +17695,7 @@
             "United States District District of Maryland",
             "Untied States District Court District of Maryland",
             "${usdc} ${d} Md",
-            "United States District Court,? D\\.? ?Maryland"
+            "United States District Court,? D[.,:]? ?Maryland"
         ],
         "system": "federal",
         "type": "trial"
@@ -17968,7 +17968,7 @@
             "${usdc} Mass(achusetts)?",
             "District Court of The United States District of Massachusetts",
             "In The District Court of The United States For The District of Massachusetts",
-            "United States District Court,? D\\.? ?Massachusetts"
+            "United States District Court,? D[.,:]? ?Massachusetts"
         ],
         "system": "federal",
         "type": "trial"
@@ -18729,7 +18729,9 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Tribal Appellate Court of the Little Traverse Bands of Odawa Indians"
+        ],
         "id": "odawactapp",
         "jurisdiction": "M.I.",
         "level": "iac",
@@ -18740,6 +18742,33 @@
         "name_abbreviation": "Little Traverse Bay Bands of Odawa Indians Tribal App. Ct.",
         "regex": [
             "Tribal Appellate Court of the Little Traverse Bands of Odawa Indians"
+        ],
+        "system": "tribal",
+        "type": "special"
+    },
+    {
+        "active": true,
+        "appeal_to": null,
+        "citation_string": "",
+        "dates": [
+            {
+                "end": null,
+                "start": null
+            }
+        ],
+        "examples": [
+            "Tribal Court of the Little Traverse Bands of Odawa Indians"
+        ],
+        "id": "odawact",
+        "jurisdiction": "M.I.",
+        "level": "ljc",
+        "location": "Michigan",
+        "locations": 1,
+        "lower_courts": [],
+        "name": "Little Traverse Bay Bands of Odawa Indians Tribal Court",
+        "name_abbreviation": "Little Traverse Bay Bands of Odawa Indians Tribal Ct.",
+        "regex": [
+            "Tribal Court of the Little Traverse (Bay )?Bands of Odawa Indians"
         ],
         "system": "tribal",
         "type": "special"
@@ -20348,7 +20377,7 @@
             "${usdc} ${d} ${mn}",
             "${usdc} ${mn}",
             "United States District Court for the Northern District of Minnesota",
-            "United States District Court,? D\\.? ?Minnesota"
+            "United States District Court,? D[.,:]? ?Minnesota"
         ],
         "system": "federal",
         "type": "trial"
@@ -21363,7 +21392,7 @@
             "${usdc} ${d} Montana",
             "${usdc} Montana",
             "United States District Court For The Western District of Montana Southern Division",
-            "United States District Court,? D\\.? ?Montana"
+            "United States District Court,? D[.,:]? ?Montana"
         ],
         "system": "federal",
         "type": "trial"
@@ -21655,7 +21684,7 @@
             "${usdc} ${d} ${ne}",
             "${usdc} ${ne}",
             "United States District Court For The District of Nebraska6",
-            "United States District Court,? D\\.? ?Nebraska"
+            "United States District Court,? D[.,:]? ?Nebraska"
         ],
         "system": "federal",
         "type": "trial"
@@ -21814,7 +21843,7 @@
         "regex": [
             "${usdc} ${d} Nevada",
             "District Court Nevada",
-            "United States District Court,? D\\.? ?Nevada"
+            "United States District Court,? D[.,:]? ?Nevada"
         ],
         "system": "federal",
         "type": "trial"
@@ -21992,7 +22021,7 @@
             "${usdc} ${d} New Hampshire",
             "District Court N New Hampshire",
             "United States District Court For The Eastern District of New Hampshire",
-            "United States District Court,? D\\.? ?New Hampshire"
+            "United States District Court,? D[.,:]? ?New Hampshire"
         ],
         "system": "federal",
         "type": "trial"
@@ -22218,7 +22247,7 @@
             "United States District Court Newark New Jersey",
             "United States District Court Third Dist(rict)? ?(of)? ?New Jersey",
             "United States District Court, D. New Jersey, Camden Vicinage",
-            "United States District Court,? D\\.? ?New Jersey"
+            "United States District Court,? D[.,:]? ?New Jersey"
         ],
         "system": "federal",
         "type": "trial"
@@ -24715,7 +24744,7 @@
             "${usdc} D New Mexico",
             "${usdc} ${d} ${nm}",
             "${usdc} ${nm}",
-            "United States District Court,? D\\.? ?New Mexico"
+            "United States District Court,? D[.,:]? ?New Mexico"
         ],
         "system": "federal",
         "type": "trial"
@@ -39584,7 +39613,7 @@
         "name": "District Court, D. North Dakota",
         "regex": [
             "${usdc} ${d} North Dakota",
-            "United States District Court,? D\\.? ?North Dakota"
+            "United States District Court,? D[.,:]? ?North Dakota"
         ],
         "system": "federal",
         "type": "trial"
@@ -53469,7 +53498,10 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Judicial Ethics Advisory Panel of Oklahoma",
+            "Judicial Panel of Oklahoma"
+        ],
         "id": "oklajeap",
         "level": "",
         "location": "Oklahoma",
@@ -53477,7 +53509,8 @@
         "regex": [
             "Oklahoma Judicial Ethics Advisory Panel",
             "Judicial Ethics Advisory Panel of Oklahoma",
-            "Supreme Court of Oklahoma Judicial Ethics Advisory Panel"
+            "Supreme Court of Oklahoma Judicial Ethics Advisory Panel",
+            "^Judicial Panel of Oklahoma$$"
         ],
         "system": "state",
         "type": "appellate"
@@ -53643,7 +53676,7 @@
         "regex": [
             "^${d} ?(D)? ?${ok}",
             "${usdc} ${d} ${ok}",
-            "United States District Court,? D\\.? ?Oklahoma"
+            "United States District Court,? D[.,:]? ?Oklahoma"
         ],
         "system": "federal",
         "type": "trial"
@@ -54576,7 +54609,7 @@
             "${usdc} ${d} Oregon",
             "${usdc} Oregon",
             "${usdc} District To Oregon",
-            "United States District Court,? D\\.? ?Oregon"
+            "United States District Court,? D[.,:]? ?Oregon"
         ],
         "system": "federal",
         "type": "trial"
@@ -62186,7 +62219,7 @@
             "United States District Court For The Division of Puerto Rico",
             "United States District Court, D. Puerto Rico",
             "United States District Court for the Western District of Puerto Rico",
-            "United States District Court,? D\\.? ?Puerto Rico"
+            "United States District Court,? D[.,:]? ?Puerto Rico"
         ],
         "system": "federal",
         "type": "trial"
@@ -62330,7 +62363,7 @@
             "${d} ${ri}",
             "District Court Division Rhode Island",
             "United States District Court for the District of Rhode Island",
-            "United States District Court,? D\\.? ?Rhode Island"
+            "United States District Court,? D[.,:]? ?Rhode Island"
         ],
         "system": "federal",
         "type": "trial"
@@ -62581,7 +62614,7 @@
             "${d} the United States District of ${sc} (Spartanburg|Greenville|Columbia|Beaufort) Division",
             "${usdc} D ${sc} (Spartanburg|Greenville|Columbia) Division",
             "${sc} District Court",
-            "United States District Court,? D\\.? ?South Carolina"
+            "United States District Court,? D[.,:]? ?South Carolina"
         ],
         "system": "federal",
         "type": "trial"
@@ -62792,7 +62825,7 @@
             "United States District Court For The Southern District of South Dakota",
             "United States District Court For The Southern District of South Dakota Northern Division",
             "United States District Court for the Western District of South Dakota",
-            "United States District Court,? D\\.? ?South Dakota"
+            "United States District Court,? D[.,:]? ?South Dakota"
         ],
         "system": "federal",
         "type": "trial"
@@ -63786,14 +63819,19 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Special Court of Review, Appointed by the Texas Supreme Court",
+            "Court of Review, Appointed Court"
+        ],
         "id": "texreview",
         "level": "",
         "location": "Texas",
         "name": "Texas Special Court of Review",
         "regex": [
             "Special Court of Review",
-            "Special Court of Review Appointed By The Supreme Court of Texas"
+            "Special Court of Review Appointed By The Supreme Court of Texas",
+            "Special Court of Review,? Appointed by the (Texas Supreme Court|Supreme Court of Texas)",
+            "^Court of Review,? (Appointed )?Court$$"
         ],
         "system": "state",
         "type": "appellate"
@@ -63959,7 +63997,7 @@
         "notes": "",
         "regex": [
             "United States District Court",
-            "District Court",
+            "^District Court$$",
             "District Court United States"
         ],
         "system": "federal",
@@ -64166,7 +64204,7 @@
             "${usdc} In And For The District of Utah Northern Division",
             "U S District Court For The States of Utah Central Div",
             "${usdc} Central District of Utah",
-            "United States District Court,? D\\.? ?Utah"
+            "United States District Court,? D[.,:]? ?Utah"
         ],
         "system": "federal",
         "type": "trial"
@@ -64285,7 +64323,7 @@
         "regex": [
             "${usdc} ${d} ${vt}",
             "${usdc} ${vt} ${d}",
-            "United States District Court,? D\\.? ?Vermont"
+            "United States District Court,? D[.,:]? ?Vermont"
         ],
         "system": "federal",
         "type": "trial"
@@ -69256,7 +69294,8 @@
             }
         ],
         "examples": [
-            "FOREIGN INTELLIGENCE SURVEILLANCE COURT"
+            "FOREIGN INTELLIGENCE SURVEILLANCE COURT",
+            "United States Foreign Intelligence Surveillance Court"
         ],
         "id": "fisc",
         "level": "ljc",
@@ -69290,7 +69329,7 @@
         "name_abbreviation": "U.S. Foreign Intel. Surveil. Ct.",
         "notes": "See: https://en.wikipedia.org/wiki/United_States_Foreign_Intelligence_Surveillance_Court",
         "regex": [
-            "United States Foreign Intelligence Surveillance Court ?(of Review)?",
+            "United States Foreign Intelligence Surveillance Court of Review",
             "United States District Court For The Foreign Intelligence Surveillance",
             "FOREIGN INTELLIGENCE SURVEILLANCE COURT OF REVIEW"
         ],
@@ -70040,7 +70079,7 @@
             "${d} D ${wy}",
             "${usdc} ${wy}",
             "${usdc} ${d} ${wy}",
-            "United States District Court,? D\\.? ?Wyoming"
+            "United States District Court,? D[.,:]? ?Wyoming"
         ],
         "system": "federal",
         "type": "trial"
