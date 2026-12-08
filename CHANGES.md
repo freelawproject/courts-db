@@ -6,7 +6,7 @@
 
 ## Upcoming Changes
 
-- Add the court names printed in West reporters for `armfor`, `mdctspecapp` (Appellate Court of Maryland), `wvactapp`, `flsb`, `almb`, `cherokee`, `navajo`, `echerkokee`, `echerokeect`, `mohegangct` and `texbizct`
+- Add the court names printed in West reporters for `armfor`, `mdctspecapp` (Appellate Court of Maryland), `wvactapp`, `flsb`, `almb`, `cherokee`, `navajo`, `echerkokee`, `echerokeect`, `mohegangct`, `texbizct`, `njsuper` (Law and Chancery Divisions) and `jpml` (with the districts printed after its name)
 
 
 ## Current Version

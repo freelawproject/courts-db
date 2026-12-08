@@ -23506,13 +23506,17 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Superior Court of New Jersey, Law Division",
+            "Superior Court of New Jersey, Chancery Division"
+        ],
         "id": "njsuper",
         "level": "",
         "location": "New Jersey",
         "name": "New Jersey Superior Court",
         "regex": [
-            "New Jersey Superior Court, Law Division"
+            "New Jersey Superior Court, Law Division",
+            "Superior Court of New Jersey,? (Law|Chancery) Division"
         ],
         "system": "state",
         "type": "trial"
@@ -67666,7 +67670,8 @@
             }
         ],
         "examples": [
-            "Before The Judicial Panel On Multidistrict Litigation"
+            "Before The Judicial Panel On Multidistrict Litigation",
+            "United States Judicial Panel on Multidistrict Litigation. Central District of California Southern District of New York"
         ],
         "id": "jpml",
         "level": "ljc",
@@ -67677,7 +67682,8 @@
             "United States Judicial Panel on Multidistrict Litigation",
             "Before The Judicial Panel On Multidistrict Litigation",
             "Judicial Panel On Multidistrict Litigation",
-            "Judicial Panel On Multidistrict Litigation Western District of Oklahoma"
+            "Judicial Panel On Multidistrict Litigation Western District of Oklahoma",
+            "United States Judicial Panel\\b.*"
         ],
         "system": "federal",
         "type": "special"
