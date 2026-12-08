@@ -6,13 +6,19 @@
 
 ## Upcoming Changes
 
+-
+
+
+## Current Version
+
+- 0.10.29 (2026-12-08)
+
 - Add the court names printed in West reporters for `armfor`, `mdctspecapp` (Appellate Court of Maryland), `wvactapp`, `flsb`, `almb`, `cherokee`, `navajo`, `echerkokee`, `echerokeect`, `mohegangct`, `texbizct`, `njsuper` (Law and Chancery Divisions) and `jpml` (with the districts printed after its name)
 - Add `odawact`, the Little Traverse Bay Bands of Odawa Indians Tribal Court
 - Add the names printed in West reporters for `texreview` and `oklajeap`, and district courts printed with `D,` or `D:` for `D.`
 - `usdistct` no longer matches the words "District Court" inside a longer court name, and `fiscr` no longer matches the Foreign Intelligence Surveillance Court's own name
 
-
-## Current Version
+## Past Versions
 
 - 0.10.28 (2026-11-28)
 
@@ -34,8 +40,6 @@
 - Publish to PyPI with trusted publishing instead of an API token. #171
 - Match `ca11` when its name is printed with a comma, e.g. "United States Court of Appeals, Eleventh Circuit"
 - Match every current federal district court as reporters print it, e.g. "United States District Court, N.D. California". These matched the generic `usdistct`, alone or with the district court.
-
-## Past Versions
 
 - 0.10.27 (2026-03-25)
 

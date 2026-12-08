@@ -13,7 +13,7 @@ wheels = [
 
 [[package]]
 name = "courts-db"
-version = "0.10.28"
+version = "0.10.29"
 source = { editable = "." }
 dependencies = [
     { name = "typing-extensions" },
