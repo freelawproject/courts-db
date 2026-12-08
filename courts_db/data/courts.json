@@ -285,7 +285,9 @@
             "Northern",
             "Southern"
         ],
-        "examples": [],
+        "examples": [
+            "United States Bankruptcy Court, M.D. Alabama"
+        ],
         "federal_circuit": 11,
         "id": "almb",
         "jurisdiction": "A.L.",
@@ -296,7 +298,8 @@
         "name_abbreviation": null,
         "regex": [
             "${usdc} ${md} Alabama",
-            "${usbcmd} Alabama"
+            "${usbcmd} Alabama",
+            "United States Bankruptcy Court,? M\\.? ?D\\.? Alabama"
         ],
         "system": "federal",
         "type": "bankruptcy"
@@ -1178,7 +1181,9 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Supreme Court of the Navajo Nation"
+        ],
         "id": "navajo",
         "jurisdiction": "A.Z.",
         "level": "colr",
@@ -1187,7 +1192,9 @@
         "lower_courts": [],
         "name": "Navajo Nation Supreme Court",
         "name_abbreviation": "Navajo Nation Sup. Ct.",
-        "regex": [],
+        "regex": [
+            "Supreme Court of the Navajo Nation"
+        ],
         "system": "tribal",
         "type": "special"
     },
@@ -3876,7 +3883,9 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Mohegan Disputes Trial Court"
+        ],
         "id": "mohegangct",
         "jurisdiction": "C.T.",
         "level": "ljc",
@@ -3885,7 +3894,9 @@
         "lower_courts": [],
         "name": "Mohegan Gaming Disputes Trial Court",
         "name_abbreviation": "Mohegan Gaming Disputes Trial Ct.",
-        "regex": [],
+        "regex": [
+            "Mohegan Disputes Trial Court"
+        ],
         "system": "tribal",
         "type": "special"
     },
@@ -7698,7 +7709,8 @@
         "examples": [
             "United States Bankruptcy Court Ft Lauderdale Division Ft Lauderdale Division",
             "United States Bankruptcy Court West Palm Beach Division West Palm Beach Division",
-            "United States Bankruptcy Court Broward Division Broward Division"
+            "United States Bankruptcy Court Broward Division Broward Division",
+            "United States Bankruptcy Court, S.D. Florida"
         ],
         "id": "flsb",
         "level": "",
@@ -7717,7 +7729,8 @@
             "United States Bankruptcy Court Broward Division",
             "U S Bankruptcy Court Southern District of Florida",
             "${usbc} West Palm Beach Division West Palm Beach Division",
-            "United States Bankruptcy Court Broward Division Broward Division"
+            "United States Bankruptcy Court Broward Division Broward Division",
+            "United States Bankruptcy Court,? S\\.? ?D\\.? Florida"
         ],
         "system": "federal",
         "type": "bankruptcy"
@@ -17619,7 +17632,9 @@
                 "start": "1967-01-01"
             }
         ],
-        "examples": [],
+        "examples": [
+            "Appellate Court of Maryland"
+        ],
         "id": "mdctspecapp",
         "level": "",
         "location": "Maryland",
@@ -17628,7 +17643,8 @@
             "Court of Special Appeals? of Maryland",
             "(STATE of )?MARYLAND,? COURT of SPECIAL APPEALS",
             "Court of Special Appeals Maryland",
-            "Court of Special Appeals Or Maryland"
+            "Court of Special Appeals Or Maryland",
+            "Appellate Court of Maryland"
         ],
         "system": "state",
         "type": "appellate"
@@ -39241,7 +39257,9 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Supreme Court of the Eastern Band of Cherokee Indians"
+        ],
         "id": "echerkokee",
         "jurisdiction": "N.C.",
         "level": "colr",
@@ -39250,7 +39268,9 @@
         "lower_courts": [],
         "name": "Eastern Band of Cherokee Indians Supreme Court",
         "name_abbreviation": "Eastern Band of Cherokee Sup. Ct.",
-        "regex": [],
+        "regex": [
+            "Supreme Court of the Eastern Band of Cherokee Indians"
+        ],
         "system": "tribal",
         "type": "special"
     },
@@ -39264,7 +39284,9 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Cherokee Court of the Eastern Band of Cherokee Indians"
+        ],
         "id": "echerokeect",
         "jurisdiction": "N.C.",
         "level": "ljc",
@@ -39274,7 +39296,8 @@
         "name": "Eastern Band of Cherokee Indians Tribal Court",
         "name_abbreviation": "E. Band of Cherokee Tribal Ct.",
         "regex": [
-            "Eastern Band of Cherokee Indians Cherokee Court"
+            "Eastern Band of Cherokee Indians Cherokee Court",
+            "Cherokee Court of the Eastern Band of Cherokee Indians"
         ],
         "system": "tribal",
         "type": "special"
@@ -53272,7 +53295,9 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Supreme Court of the Cherokee Nation"
+        ],
         "id": "cherokee",
         "jurisdiction": "O.K.",
         "level": "colr",
@@ -53282,7 +53307,8 @@
         "name": "Cherokee Nation Supreme Court",
         "name_abbreviation": "Cherokee Nation Sup. Ct.",
         "regex": [
-            "Cherokee Indian Supreme Court"
+            "Cherokee Indian Supreme Court",
+            "Supreme Court of the Cherokee Nation"
         ],
         "system": "tribal",
         "type": "special"
@@ -63577,14 +63603,17 @@
                 "start": "2023-06-09"
             }
         ],
-        "examples": [],
+        "examples": [
+            "Business Court of Texas"
+        ],
         "id": "texbizct",
         "level": "ljc",
         "location": "Texas",
         "name": "Texas Business Court",
         "name_abbreviation": null,
         "regex": [
-            "Texas Business Court"
+            "Texas Business Court",
+            "Business Court of Texas"
         ],
         "system": "state",
         "type": "trial"
@@ -69015,7 +69044,8 @@
             }
         ],
         "examples": [
-            "U S Court of Appeals For The Armed Forces"
+            "U S Court of Appeals For The Armed Forces",
+            "U.S. Court of Appeals for the Armed Forces"
         ],
         "id": "armfor",
         "level": "iac",
@@ -69023,7 +69053,8 @@
         "name": "United States Court of Appeals For The Armed Forces",
         "name_abbreviation": "U.S. Ct. of App. For The Armed Forces",
         "regex": [
-            "${uscoa} Armed Forces"
+            "${uscoa} Armed Forces",
+            "U\\.? ?S\\.? Court of Appeals for the Armed Forces"
         ],
         "system": "federal",
         "type": "special"
@@ -69495,12 +69526,16 @@
                 "start": "2022-07-01"
             }
         ],
-        "examples": [],
+        "examples": [
+            "West Virginia Intermediate Court of Appeals"
+        ],
         "id": "wvactapp",
         "level": "iac",
         "location": "West Virginia",
         "name": "Intermediate Court of Appeals of West Virginia",
-        "regex": [],
+        "regex": [
+            "West Virginia Intermediate Court of Appeals"
+        ],
         "system": "state",
         "type": "appellate"
     },

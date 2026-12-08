@@ -6,7 +6,7 @@
 
 ## Upcoming Changes
 
--
+- Add the court names printed in West reporters for `armfor`, `mdctspecapp` (Appellate Court of Maryland), `wvactapp`, `flsb`, `almb`, `cherokee`, `navajo`, `echerkokee`, `echerokeect`, `mohegangct` and `texbizct`
 
 
 ## Current Version
