@@ -6,7 +6,7 @@
 
 ## Upcoming Changes
 
--
+- Rename `nmi` to `nmariana` and `azsuperct` to `arizsuper` to match the CourtListener court ids #175
 
 
 ## Current Version

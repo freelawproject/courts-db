@@ -203,6 +203,18 @@ class DataTest(CourtsDBTestCase):
             msg="Courts not found",
         )
 
+    def test_ids_match_courtlistener(self):
+        """Courts that also exist in CourtListener use the same id"""
+        for name, court_id in (
+            (
+                "Supreme Court of The Commonwealth of The Northern Mariana Islands",
+                "nmariana",
+            ),
+            ("Arizona Superior Court", "arizsuper"),
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(find_court(name), [court_id])
+
 
 class ExamplesTest(CourtsDBTestCase):
     def test_all_non_bankruptcy_examples(self):
