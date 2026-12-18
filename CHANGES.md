@@ -6,7 +6,7 @@
 
 ## Upcoming Changes
 
--
+- Apply the location filter to each court when matching by exact name.
 
 
 ## Current Version
