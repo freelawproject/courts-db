@@ -87,8 +87,7 @@ def find_court_ids_by_name(
     # If no matches found - check against - Court Name - not regex patterns.
     if not matches:
         for court in courts:  # noqa: F821  courts is imported lazily via __getattr__
-            # Add validation for location if provided.
-            if location and court_location != location:
+            if location and court.get("location") != location:
                 continue
             if strip_punc(court_str.lower()) == strip_punc(
                 court["name"].lower()
