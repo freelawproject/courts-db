@@ -6,7 +6,7 @@
 
 ## Upcoming Changes
 
--
+- Add the Caselaw Access Project name "Delaware Court of General Sessions" for `delgensess` (from #17, thanks @4ndygu)
 
 
 ## Current Version
