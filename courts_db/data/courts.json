@@ -4151,7 +4151,8 @@
         "examples": [
             "Court of General Sessions of The Peace And Jail Delivery of Delaware",
             "Court of General Sessions of The Peace And Jail Delivery of Delaware Kent County",
-            "Court of General Sessions of Delaware Kent County"
+            "Court of General Sessions of Delaware Kent County",
+            "Delaware Court of General Sessions"
         ],
         "id": "delgensess",
         "jurisdiction": "D.E.",
@@ -4162,6 +4163,7 @@
         "regex": [
             "Court of General Sessions of The Peace And Jail Delivery of Delaware",
             "Court of General Sessions of Delaware",
+            "Delaware Court of General Sessions",
             "Court of Quarter Sessions.* Delaware",
             "Court of General Sessions New Castle Delaware",
             "Court of General Sessions of The Peace And Jail Delivery of Delaware Kent County",
