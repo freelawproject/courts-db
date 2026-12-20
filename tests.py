@@ -6,9 +6,13 @@ import unittest
 from collections import Counter
 from json.decoder import JSONDecodeError
 from pathlib import Path
+from typing import cast
 from unittest import TestCase
 
+from pydantic import TypeAdapter, ValidationError
+
 from courts_db import find_court, find_court_by_id
+from courts_db.models import CourtDict
 from courts_db.text_utils import strip_punc
 from courts_db.utils import db_root, load_courts_db
 
@@ -45,19 +49,97 @@ class DataTest(CourtsDBTestCase):
             find_court_by_id(matches[0])[0].get("parent", None), None
         )
 
+        for court in self.courts:
+            reference = court.get("parent")
+            if reference is not None:
+                with self.subTest(court_id=court["id"]):
+                    matches = find_court_by_id(reference)
+                    self.assertGreater(len(matches), 0, "No court found")
+
+    def test_appeal_to_courts(self):
+        """Can we find the appeal_to court"""
+
+        for court in self.courts:
+            reference = court.get("appeal_to")
+            if reference is not None:
+                with self.subTest(court_id=court["id"]):
+                    matches = find_court_by_id(reference)
+                    self.assertGreater(len(matches), 0, "No court found")
+
     def test_all_example(self):
         """Can we extract the correct court id from string and date?"""
 
         for court in self.courts:
-            for court_str_example in court["examples"]:
-                print(f"Testing {court_str_example}", end=" ... ")
-                matches = find_court(court_str=court_str_example)
-                self.assertIn(
-                    court["id"],
-                    matches,
-                    f"Failure to find {court['id']} in {court_str_example}",
+            with self.subTest(court_id=court["id"]):
+                for court_str_example in court["examples"]:
+                    print(f"Testing {court_str_example}", end=" ... ")
+                    matches = find_court(court_str=court_str_example)
+                    self.assertIn(
+                        court["id"],
+                        matches,
+                        f"Failure to find {court['id']} in {court_str_example}",
+                    )
+                    print("√")
+
+    def test_reporter_style_district_courts(self):
+        """Is a federal district court found as reporters print it?
+
+        e.g. "United States District Court, N.D. California". With partial
+        matches and without bankruptcy courts, which is how importers call
+        it, the district court must be the only match: not the generic
+        `usdistct`, alone or with it.
+        """
+        prefix = "United States District Court, "
+        examples = [
+            (court["id"], example)
+            for court in self.courts
+            for example in court["examples"]
+            if example.startswith(prefix)
+            and court["type"] != "bankruptcy"
+            and court["id"] != "usdistct"
+        ]
+        # Every current district court has one
+        self.assertGreater(len(examples), 90)
+        for court_id, example in examples:
+            with self.subTest(court_id=court_id, example=example):
+                matches = find_court(
+                    court_str=example,
+                    bankruptcy=False,
+                    allow_partial_matches=True,
                 )
-                print("√")
+                self.assertEqual(matches, [court_id])
+
+    def test_lower_district_court_in_caption(self):
+        """Is a caption that names a lower district court left to its court?
+
+        Reporters print the court appealed from after the court's name. The
+        words "District Court" in it must not add the generic `usdistct`.
+        """
+        examples = [
+            (
+                "texapp",
+                "Court of Appeals of Texas, San Antonio. District Court, Bexar",
+            ),
+            (
+                "lactapp",
+                "Court of Appeal of Louisiana, First Circuit. "
+                "16th Judicial District Court",
+            ),
+            (
+                "ohctapp10frankl",
+                "Court of Appeals of Ohio, Tenth District, Franklin County. "
+                "IN THE COURT OF APPEALS OF OHIO APPELLATE DISTRICT "
+                "Court of Appeals of Ohio, Tenth District, Franklin County",
+            ),
+        ]
+        for court_id, example in examples:
+            with self.subTest(court_id=court_id, example=example):
+                matches = find_court(
+                    court_str=example,
+                    bankruptcy=False,
+                    allow_partial_matches=True,
+                )
+                self.assertEqual(matches, [court_id])
 
     def test_location_filter(self):
         """Can we use location to filter properly"""
@@ -178,6 +260,41 @@ class JsonTest(CourtsDBTestCase):
             name = re.search(self.name_regex, court).group("name")
             print(f"Issues with ({id}) -- {name}")
 
+    def test_courts_structure(self):
+        """
+        There’s no validation in the read path; Make sure that the JSON data
+        is in the shape that we expect.
+        """
+        type_adapter = TypeAdapter(list[CourtDict])
+
+        with open(
+            os.path.join(db_root, "data", "courts.json"),
+            encoding="utf-8",
+        ) as f:
+            data = f.read()
+
+        # We directly validate json data so that useful line numbers are given.
+        _ = type_adapter.validate_json(data, extra="forbid")
+
+        courts = cast(list[dict[str, object]], load_courts_db())
+        # Make test would fail when required key is missing
+        modified_court = courts[0].copy()
+        del modified_court["id"]
+        with self.assertRaises(ValidationError):
+            type_adapter.validate_python(modified_court, extra="forbid")
+
+        # Make test would fail when value is the wrong type
+        modified_court = courts[0].copy()
+        modified_court["id"] = 123
+        with self.assertRaises(ValidationError):
+            type_adapter.validate_python(modified_court, extra="forbid")
+
+        # Make test would fail if extra key was present
+        modified_court = courts[0].copy()
+        modified_court["NotAKeyThatWouldEverBePresent"] = True
+        with self.assertRaises(ValidationError):
+            type_adapter.validate_python([modified_court], extra="forbid")
+
     def test_unique_ids(self):
         """Are all court ids unique?"""
         court_ids = [row["id"] for row in load_courts_db()]
@@ -215,6 +332,38 @@ class JsonTest(CourtsDBTestCase):
                         datetime.strptime(value, "%Y-%m-%d")
                     except (TypeError, ValueError):
                         bad.append((row["id"], key, value))
+        self.assertEqual(len(bad), 0, msg=bad)
+
+    def test_regexes_render_and_compile(self):
+        """Every regex template must be written as ${var}.
+
+        A placeholder written as {var} is left untouched by
+        Template.substitute; a transposed {$var} has its inner $var expanded
+        but keeps the stray braces (e.g. txsd's `{$usa}}`). Either way the
+        result is a regex that still compiles but can never match its
+        intended text (#132) -- so a plain compile check misses both. We scan
+        the raw (pre-substitution) regexes for any {...} that is not a ${...}
+        reference or a {n,m} quantifier, and also confirm every regex compiles
+        after substitution.
+        """
+        brace = re.compile(r"(?<!\$)\{([^{}]*)\}")
+        bad = []
+        with open(
+            os.path.join(db_root, "data", "courts.json"), encoding="utf-8"
+        ) as f:
+            for row in json.load(f):
+                for regex in row.get("regex", []):
+                    for match in brace.finditer(regex):
+                        content = match.group(1)
+                        if re.fullmatch(r"[0-9]+(,[0-9]*)?", content):
+                            continue  # legitimate {n} / {n,m} quantifier
+                        bad.append((row["id"], regex, content))
+        for row in load_courts_db():
+            for regex in row.get("regex", []):
+                try:
+                    re.compile(regex)
+                except re.error as e:
+                    bad.append((row["id"], regex, str(e)))
         self.assertEqual(len(bad), 0, msg=bad)
 
     def test_id_length(self):

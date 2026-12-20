@@ -104,7 +104,7 @@
         "type": "appellate"
     },
     {
-        "appeal_to": "colr",
+        "appeal_to": "ala",
         "citation_string": "",
         "dates": [
             {
@@ -285,7 +285,9 @@
             "Northern",
             "Southern"
         ],
-        "examples": [],
+        "examples": [
+            "United States Bankruptcy Court, M.D. Alabama"
+        ],
         "federal_circuit": 11,
         "id": "almb",
         "jurisdiction": "A.L.",
@@ -296,7 +298,8 @@
         "name_abbreviation": null,
         "regex": [
             "${usdc} ${md} Alabama",
-            "${usbcmd} Alabama"
+            "${usbcmd} Alabama",
+            "United States Bankruptcy Court,? M\\.? ?D\\.? Alabama"
         ],
         "system": "federal",
         "type": "bankruptcy"
@@ -351,7 +354,6 @@
     {
         "active": false,
         "appeal_to": "ca11",
-        "bankruptcy": null,
         "citation_string": "D. Ala.",
         "dates": [
             {
@@ -491,7 +493,8 @@
         ],
         "examples": [
             "District Court M D Alabama Eastern Division",
-            "United States District Court M D Alabama"
+            "United States District Court M D Alabama",
+            "United States District Court, M.D. Alabama"
         ],
         "federal_circuit": 11,
         "id": "almd",
@@ -506,7 +509,8 @@
             "${usdc} ${md} ${al}",
             "United States For The Middle District of Alabama",
             "U S District Court So Div Mid Dist Ala",
-            "District Court M D Alabama Eastern Division"
+            "District Court M D Alabama Eastern Division",
+            "United States District Court,? M\\.? ?D\\.? ?Alabama"
         ],
         "system": "federal",
         "type": "trial"
@@ -536,7 +540,8 @@
         "examples": [
             "United States District Court N D Alabama",
             "United States District Court N D Alabama Jasper Division",
-            "U S District Court No Dist So Div Ala"
+            "U S District Court No Dist So Div Ala",
+            "United States District Court, N.D. Alabama"
         ],
         "federal_circuit": 11,
         "id": "alnd",
@@ -553,7 +558,8 @@
             "${usdc} ${nd} So Div ${al}",
             "U S District Court So Div No Dist Ala",
             "United States District Court For The Southern Division Northern District of Alabama",
-            "United States District Court N D Alabama Jasper Division"
+            "United States District Court N D Alabama Jasper Division",
+            "United States District Court,? N\\.? ?D\\.? ?Alabama"
         ],
         "system": "federal",
         "type": "trial"
@@ -576,7 +582,8 @@
             "Selma"
         ],
         "examples": [
-            "United States District Court S D Ala Southern Division"
+            "United States District Court S D Ala Southern Division",
+            "United States District Court, S.D. Alabama"
         ],
         "federal_circuit": 11,
         "id": "alsd",
@@ -590,7 +597,8 @@
         "regex": [
             "${usa} ${sd} ${al}",
             "${usdc} ${sd} ${al}",
-            "United States District Court S D Ala Southern Division"
+            "United States District Court S D Ala Southern Division",
+            "United States District Court,? S\\.? ?D\\.? ?Alabama"
         ],
         "system": "federal",
         "type": "trial"
@@ -741,7 +749,8 @@
             "United States District Court District of Alaska First Division",
             "District Court Territory of Alaska",
             "United States District Court Territory of Alaska",
-            "Alaska District Court"
+            "Alaska District Court",
+            "United States District Court, D. Alaska"
         ],
         "federal_circuit": 9,
         "id": "akd",
@@ -760,7 +769,8 @@
             "United States District Court For The Northern District of Alaska",
             "United States District Court At Anchorage District of Alaska",
             "Alaska District Court",
-            "United States District Court District of Alaska First Division"
+            "United States District Court District of Alaska First Division",
+            "United States District Court,? D[.,:]? ?Alaska"
         ],
         "system": "federal",
         "type": "trial"
@@ -1171,7 +1181,9 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Supreme Court of the Navajo Nation"
+        ],
         "id": "navajo",
         "jurisdiction": "A.Z.",
         "level": "colr",
@@ -1180,7 +1192,9 @@
         "lower_courts": [],
         "name": "Navajo Nation Supreme Court",
         "name_abbreviation": "Navajo Nation Sup. Ct.",
-        "regex": [],
+        "regex": [
+            "Supreme Court of the Navajo Nation"
+        ],
         "system": "tribal",
         "type": "special"
     },
@@ -1217,7 +1231,8 @@
             }
         ],
         "examples": [
-            "United States District Court For The Division of Arizona Tucson Division"
+            "United States District Court For The Division of Arizona Tucson Division",
+            "United States District Court, D. Arizona"
         ],
         "federal_circuit": 9,
         "id": "azd",
@@ -1231,7 +1246,8 @@
         "regex": [
             "${usdc} Arizona",
             "${usdc} ${d} Arizona",
-            "United States District Court For The Division of Arizona Tucson Division"
+            "United States District Court For The Division of Arizona Tucson Division",
+            "United States District Court,? D[.,:]? ?Arizona"
         ],
         "sub_names": [
             "Phoenix",
@@ -1360,7 +1376,9 @@
             "Pine Bluff",
             "Western"
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, E.D. Arkansas"
+        ],
         "federal_circuit": 8,
         "id": "ared",
         "jurisdiction": "A.R.",
@@ -1373,7 +1391,8 @@
         "regex": [
             "${usa} ${ed} ${ar}",
             "${d} ${ed} ${ar}",
-            "${usdc} ${ed} ${ar}"
+            "${usdc} ${ed} ${ar}",
+            "United States District Court,? E\\.? ?D\\.? ?Arkansas"
         ],
         "system": "federal",
         "type": "trial"
@@ -1398,7 +1417,8 @@
         ],
         "examples": [
             "United States District Court W D Arkansas",
-            "United States District Court For The Western Division of Arkansas Fayetteville Division"
+            "United States District Court For The Western Division of Arkansas Fayetteville Division",
+            "United States District Court, W.D. Arkansas"
         ],
         "federal_circuit": 8,
         "id": "arwd",
@@ -1412,7 +1432,8 @@
         "regex": [
             "${usdc} ${wd} ${ar}",
             "^${d} ${wd} ${ar}",
-            "United States District Court For The Western Division of Arkansas Fayetteville ?(Division)?"
+            "United States District Court For The Western Division of Arkansas Fayetteville ?(Division)?",
+            "United States District Court,? W\\.? ?D\\.? ?Arkansas"
         ],
         "system": "federal",
         "type": "trial"
@@ -1464,6 +1485,7 @@
     {
         "case_types": [],
         "citation_string": "",
+        "court_url": "https://courts.arkansas.gov/content/city-courts",
         "dates": [
             {
                 "end": null,
@@ -1483,8 +1505,7 @@
             "Arkansas City Courts"
         ],
         "system": "state",
-        "type": "trial",
-        "url": "https://courts.arkansas.gov/content/city-courts"
+        "type": "trial"
     },
     {
         "case_types": [],
@@ -1768,7 +1789,9 @@
             "Sacramento",
             "Eastern"
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, E.D. California"
+        ],
         "federal_circuit": 9,
         "id": "caed",
         "jurisdiction": "C.A.",
@@ -1778,7 +1801,8 @@
         "name_abbreviation": null,
         "parent": "usdistct",
         "regex": [
-            "${usdc} ${ed} ${ca}"
+            "${usdc} ${ed} ${ca}",
+            "United States District Court,? E\\.? ?D\\.? ?California"
         ],
         "system": "federal",
         "type": "trial"
@@ -1791,6 +1815,10 @@
         "dates": [
             {
                 "end": null,
+                "reorganization": [
+                    "1866-03-09",
+                    "1966-01-01"
+                ],
                 "start": "1850-01-01"
             }
         ],
@@ -1804,7 +1832,8 @@
             "United States District Court Southern Division Northern District of California",
             "United States District Court San Jose Division San Jose Division",
             "Northern District of California",
-            "District Court For The Northern Division California"
+            "District Court For The Northern Division California",
+            "United States District Court, N.D. California"
         ],
         "federal_circuit": 9,
         "id": "cand",
@@ -1821,11 +1850,8 @@
             "Northern District of ${ca}",
             "District Court For The Northern Division California",
             "United States District Court Southern Division Northern District of ${ca}",
-            "United States District Court San Jose Division San Jose Division"
-        ],
-        "reorganization_dates": [
-            "1866-03-09",
-            "1966-01-01"
+            "United States District Court San Jose Division San Jose Division",
+            "United States District Court,? N\\.? ?D\\.? ?California"
         ],
         "system": "federal",
         "type": "trial"
@@ -1838,6 +1864,10 @@
         "dates": [
             {
                 "end": null,
+                "reorganization": [
+                    "1866-03-09",
+                    "1966-01-01"
+                ],
                 "start": "1850-01-01"
             }
         ],
@@ -1851,7 +1881,8 @@
             "United States District Court of California Southern District",
             "United States District Court Southern Division of California",
             "United States District Court Southern District of Galifornia",
-            "District Court of The United States Southern District of California Central Division"
+            "District Court of The United States Southern District of California Central Division",
+            "United States District Court, S.D. California"
         ],
         "federal_circuit": 9,
         "id": "casd",
@@ -1868,11 +1899,8 @@
             "${usdc} ${ca} ${sd}",
             "District Court of The United States Southern District of California Central Division",
             "United States District Court Southern Division of California",
-            "United States District Court Southern District of Galifornia"
-        ],
-        "reorganization_dates": [
-            "1866-03-09",
-            "1966-01-01"
+            "United States District Court Southern District of Galifornia",
+            "United States District Court,? S\\.? ?D\\.? ?California"
         ],
         "system": "federal",
         "type": "trial"
@@ -2008,9 +2036,94 @@
         "name_abbreviation": null,
         "parent": "calctapp",
         "regex": [
-            "Court of Appeal, Fourth Appellate District",
-            "Court of Appeal, Fourth District, Division [1-3], California",
-            "CALIFORNIA COURT OF APPEAL, FOURTH APPELLATE DISTRICT, DIVISION (ONE|TWO|THREE)"
+            "Court of Appeal, Fourth Appellate District"
+        ],
+        "system": "state",
+        "type": "appellate"
+    },
+    {
+        "case_types": [],
+        "citation_string": "",
+        "court_url": "https://www.courts.ca.gov/4dca.htm",
+        "dates": [
+            {
+                "end": null,
+                "start": "1965-09-17"
+            }
+        ],
+        "examples": [
+            "California Court of Appeal, Fourth Appellate District, Division One",
+            "Court of Appeal, Fourth District, Division One, California",
+            "CALIFORNIA COURT OF APPEAL, FOURTH APPELLATE DISTRICT, DIVISION 1"
+        ],
+        "id": "calctapp4d1",
+        "jurisdiction": "C.A.",
+        "level": "iac",
+        "location": "California",
+        "name": "California Court of Appeal, Fourth Appellate District, Division One",
+        "name_abbreviation": null,
+        "parent": "calctapp4d",
+        "regex": [
+            "Court of Appeal, Fourth District, Division (1|One), California",
+            "California Court of Appeal, Fourth Appellate District, Division (1|One)"
+        ],
+        "system": "state",
+        "type": "appellate"
+    },
+    {
+        "case_types": [],
+        "citation_string": "",
+        "court_url": "https://www.courts.ca.gov/4dca.htm",
+        "dates": [
+            {
+                "end": null,
+                "start": "1965-09-17"
+            }
+        ],
+        "examples": [
+            "California Court of Appeal, Fourth Appellate District, Division Two",
+            "Court of Appeal, Fourth District, Division Two, California",
+            "CALIFORNIA COURT OF APPEAL, FOURTH APPELLATE DISTRICT, DIVISION 2"
+        ],
+        "id": "calctapp4d2",
+        "jurisdiction": "C.A.",
+        "level": "iac",
+        "location": "California",
+        "name": "California Court of Appeal, Fourth Appellate District, Division Two",
+        "name_abbreviation": null,
+        "parent": "calctapp4d",
+        "regex": [
+            "Court of Appeal, Fourth District, Division (2|Two), California",
+            "California Court of Appeal, Fourth Appellate District, Division (2|Two)"
+        ],
+        "system": "state",
+        "type": "appellate"
+    },
+    {
+        "case_types": [],
+        "citation_string": "",
+        "court_url": "https://www.courts.ca.gov/4dca.htm",
+        "dates": [
+            {
+                "end": null,
+                "start": "1982-01-01"
+            }
+        ],
+        "examples": [
+            "California Court of Appeal, Fourth Appellate District, Division Three",
+            "Court of Appeal, Fourth District, Division Three, California",
+            "CALIFORNIA COURT OF APPEAL, FOURTH APPELLATE DISTRICT, DIVISION 3"
+        ],
+        "id": "calctapp4d3",
+        "jurisdiction": "C.A.",
+        "level": "iac",
+        "location": "California",
+        "name": "California Court of Appeal, Fourth Appellate District, Division Three",
+        "name_abbreviation": null,
+        "parent": "calctapp4d",
+        "regex": [
+            "Court of Appeal, Fourth District, Division (3|Three), California",
+            "California Court of Appeal, Fourth Appellate District, Division (3|Three)"
         ],
         "system": "state",
         "type": "appellate"
@@ -2674,7 +2787,8 @@
         ],
         "examples": [
             "United States District Court C D California Los Angeles Division",
-            "United States District Court For The Centeral District of California"
+            "United States District Court For The Centeral District of California",
+            "United States District Court, C.D. California"
         ],
         "federal_circuit": 9,
         "id": "cacd",
@@ -2696,7 +2810,8 @@
             "United States District Court F The Central District of California",
             "United States District Court For The Centeral District of California",
             "United States District Court For The District Central of California",
-            "United States District Court C D California Los Angeles Division"
+            "United States District Court C D California Los Angeles Division",
+            "United States District Court,? C\\.? ?D\\.? ?California"
         ],
         "system": "federal",
         "type": "trial"
@@ -3433,7 +3548,8 @@
         ],
         "examples": [
             "United States District Court D Colorado",
-            "United States District Court Jefferson County Colorado"
+            "United States District Court Jefferson County Colorado",
+            "United States District Court, D. Colorado"
         ],
         "federal_circuit": 10,
         "id": "cod",
@@ -3446,7 +3562,8 @@
             "${d} ?(D)? ${co}",
             "${usdc} ${d} ${co}",
             "${usdc} ${co}",
-            "United States District Court Jefferson County Colorado"
+            "United States District Court Jefferson County Colorado",
+            "United States District Court,? D[.,:]? ?Colorado"
         ],
         "system": "federal",
         "type": "trial"
@@ -3766,7 +3883,9 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Mohegan Disputes Trial Court"
+        ],
         "id": "mohegangct",
         "jurisdiction": "C.T.",
         "level": "ljc",
@@ -3775,7 +3894,9 @@
         "lower_courts": [],
         "name": "Mohegan Gaming Disputes Trial Court",
         "name_abbreviation": "Mohegan Gaming Disputes Trial Ct.",
-        "regex": [],
+        "regex": [
+            "Mohegan Disputes Trial Court"
+        ],
         "system": "tribal",
         "type": "special"
     },
@@ -3863,7 +3984,8 @@
         ],
         "examples": [
             "United States District District of Connecticut",
-            "United States District Court of Connecticut"
+            "United States District Court of Connecticut",
+            "United States District Court, D. Connecticut"
         ],
         "federal_circuit": 2,
         "id": "ctd",
@@ -3878,7 +4000,8 @@
             "^${d} ?(D)? ?Connecticut",
             "United States District District of Connecticut",
             "${usdc} ${ct}",
-            "United States District Court Central of Connecticut Civil Division"
+            "United States District Court Central of Connecticut Civil Division",
+            "United States District Court,? D[.,:]? ?Connecticut"
         ],
         "system": "federal",
         "type": "trial"
@@ -3991,11 +4114,12 @@
                 "start": "1789-09-24"
             }
         ],
-        "division": [
+        "divisions": [
             "Wilmington"
         ],
         "examples": [
-            "United States District Court District of Delaware"
+            "United States District Court District of Delaware",
+            "United States District Court, D. Delaware"
         ],
         "federal_circuit": 3,
         "id": "ded",
@@ -4009,7 +4133,8 @@
         "regex": [
             "${usdc} ${d} Delaware",
             "District Court of The United States District of Delaware",
-            "Delaware District Court"
+            "Delaware District Court",
+            "United States District Court,? D[.,:]? ?Delaware"
         ],
         "system": "federal",
         "type": "trial"
@@ -4026,7 +4151,8 @@
         "examples": [
             "Court of General Sessions of The Peace And Jail Delivery of Delaware",
             "Court of General Sessions of The Peace And Jail Delivery of Delaware Kent County",
-            "Court of General Sessions of Delaware Kent County"
+            "Court of General Sessions of Delaware Kent County",
+            "Delaware Court of General Sessions"
         ],
         "id": "delgensess",
         "jurisdiction": "D.E.",
@@ -4037,6 +4163,7 @@
         "regex": [
             "Court of General Sessions of The Peace And Jail Delivery of Delaware",
             "Court of General Sessions of Delaware",
+            "Delaware Court of General Sessions",
             "Court of Quarter Sessions.* Delaware",
             "Court of General Sessions New Castle Delaware",
             "Court of General Sessions of The Peace And Jail Delivery of Delaware Kent County",
@@ -4069,7 +4196,7 @@
     },
     {
         "active": true,
-        "appeal_to": "Court of Common Pleas",
+        "appeal_to": "delctcompl",
         "citation_string": "",
         "dates": [
             {
@@ -4127,7 +4254,7 @@
     },
     {
         "active": true,
-        "case_types": null,
+        "case_types": [],
         "citation_string": "Del. Ct. Com. Pl.",
         "court_url": "http://courts.delaware.gov/Superior/",
         "dates": [
@@ -4439,7 +4566,8 @@
         ],
         "examples": [
             "United States District Court M D Florida Tampa Division",
-            "United States District Court Tampa Division M D Florida"
+            "United States District Court Tampa Division M D Florida",
+            "United States District Court, M.D. Florida"
         ],
         "federal_circuit": 11,
         "id": "flmd",
@@ -4454,7 +4582,8 @@
             "${usdc} ${md} ${fl}",
             "United States District Court Tampa Division M D ${fl}",
             "United States District Court For The District of Florida Orlando Division",
-            "United States District Court M D Florida Tampa Division"
+            "United States District Court M D Florida Tampa Division",
+            "United States District Court,? M\\.? ?D\\.? ?Florida"
         ],
         "system": "federal",
         "type": "trial"
@@ -4478,7 +4607,9 @@
             "Pensacola",
             "Pensacola"
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, N.D. Florida"
+        ],
         "federal_circuit": 11,
         "id": "flnd",
         "jurisdiction": "F.L.",
@@ -4491,7 +4622,8 @@
         "regex": [
             "${usdc} ${nd} ${fl}",
             "${usdc} District of Florida Pensacola Division",
-            "In The ${usdc} In And For The ${nd} ${fl}"
+            "In The ${usdc} In And For The ${nd} ${fl}",
+            "United States District Court,? N\\.? ?D\\.? ?Florida"
         ],
         "system": "federal",
         "type": "trial"
@@ -4510,7 +4642,8 @@
             }
         ],
         "examples": [
-            "United States District Court In And For The Southern District of Florida Miami Division"
+            "United States District Court In And For The Southern District of Florida Miami Division",
+            "United States District Court, S.D. Florida"
         ],
         "federal_circuit": 11,
         "id": "flsd",
@@ -4528,7 +4661,8 @@
             "United States District Court For The District of Florida Southern Division",
             "United States District Court In And For The Southern District of Florida Miami Division",
             "United States District Court For The Southern District of Florida2016",
-            "United States District Court For The Southern Division of Florida"
+            "United States District Court For The Southern Division of Florida",
+            "United States District Court,? S\\.? ?D\\.? ?Florida"
         ],
         "system": "federal",
         "type": "trial"
@@ -7577,7 +7711,8 @@
         "examples": [
             "United States Bankruptcy Court Ft Lauderdale Division Ft Lauderdale Division",
             "United States Bankruptcy Court West Palm Beach Division West Palm Beach Division",
-            "United States Bankruptcy Court Broward Division Broward Division"
+            "United States Bankruptcy Court Broward Division Broward Division",
+            "United States Bankruptcy Court, S.D. Florida"
         ],
         "id": "flsb",
         "level": "",
@@ -7596,7 +7731,8 @@
             "United States Bankruptcy Court Broward Division",
             "U S Bankruptcy Court Southern District of Florida",
             "${usbc} West Palm Beach Division West Palm Beach Division",
-            "United States Bankruptcy Court Broward Division Broward Division"
+            "United States Bankruptcy Court Broward Division Broward Division",
+            "United States Bankruptcy Court,? S\\.? ?D\\.? Florida"
         ],
         "system": "federal",
         "type": "bankruptcy"
@@ -9212,7 +9348,9 @@
                 "start": "1926-05-28"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, M.D. Georgia"
+        ],
         "federal_circuit": 11,
         "id": "gamd",
         "jurisdiction": "G.A.",
@@ -9222,7 +9360,8 @@
         "name_abbreviation": null,
         "parent": "usdistct",
         "regex": [
-            "${usdc} ${md} ${ga}"
+            "${usdc} ${md} ${ga}",
+            "United States District Court,? M\\.? ?D\\.? ?Georgia"
         ],
         "system": "federal",
         "type": "trial"
@@ -9244,7 +9383,8 @@
         "examples": [
             "United States District Court N D Georgia Rome Division",
             "United States District Court For The Northern Division of Georgia Atlanta",
-            "U.S. District, Court No Ga Gainesville Div"
+            "U.S. District, Court No Ga Gainesville Div",
+            "United States District Court, N.D. Georgia"
         ],
         "federal_circuit": 11,
         "id": "gand",
@@ -9259,7 +9399,8 @@
             "United States District Court For The Northern Division of Georgia Atlanta",
             "${usdc} ${nd}.*(?=(georgia|${gand_divisions}))",
             "U\\.S\\. District,? Court,? No Ga Gainesville Div",
-            "United States District Court N D Georgia Rome Division"
+            "United States District Court N D Georgia Rome Division",
+            "United States District Court,? N\\.? ?D\\.? ?Georgia"
         ],
         "system": "federal",
         "type": "trial"
@@ -9279,7 +9420,8 @@
         ],
         "examples": [
             "United States District Court S D Georgia Statesboro Division",
-            "United States District Court For The Southern Division of Georgia Savannah Division"
+            "United States District Court For The Southern Division of Georgia Savannah Division",
+            "United States District Court, S.D. Georgia"
         ],
         "federal_circuit": 11,
         "id": "gasd",
@@ -9297,7 +9439,8 @@
             "District Court, E. D. Georgia, S. D.",
             "District Court, W. D. Georgia, S. D.",
             "District Court, E. D. Georgia. S. D.",
-            "United States District Court for the Southern District of Georgia"
+            "United States District Court for the Southern District of Georgia",
+            "United States District Court,? S\\.? ?D\\.? ?Georgia"
         ],
         "system": "federal",
         "type": "trial"
@@ -9398,7 +9541,9 @@
         "dates": [
             {
                 "end": null,
-                "reorganization": "1983-01-01",
+                "reorganization": [
+                    "1983-01-01"
+                ],
                 "start": "1845-01-01"
             }
         ],
@@ -9516,7 +9661,9 @@
                 "start": null
             }
         ],
-        "division": "Districts and Circuits",
+        "divisions": [
+            "Districts and Circuits"
+        ],
         "examples": [],
         "id": "gasuperct",
         "jurisdiction": "G.A.",
@@ -10461,7 +10608,9 @@
         "dates": [
             {
                 "end": null,
-                "reorganization": "1983-01-01",
+                "reorganization": [
+                    "1983-01-01"
+                ],
                 "start": "1845-01-01"
             }
         ],
@@ -10553,9 +10702,7 @@
         "type": "bankruptcy"
     },
     {
-        "appeal_to": [
-            "scotus"
-        ],
+        "appeal_to": "scotus",
         "citation_string": "11th Cir.",
         "court_url": "http://www.ca11.uscourts.gov/",
         "dates": [
@@ -10565,7 +10712,8 @@
             }
         ],
         "examples": [
-            "United States Court of Appeals Eleventh"
+            "United States Court of Appeals Eleventh",
+            "United States Court of Appeals, Eleventh Circuit"
         ],
         "federal_circuit": 11,
         "id": "ca11",
@@ -10586,6 +10734,7 @@
         "name": "United States Court of Appeals for the Eleventh Circuit",
         "name_abbreviation": null,
         "regex": [
+            "${usa} (Circuit )?(Courts? )?(of Appeals?(,|.)? ?)?(for the )?(Eleventh,? )(Circuit)?",
             "${usa} ${coa} Eleventh Circuit",
             "Circuit ${coa} ${n11} Circuit",
             "${uscoa} ${n11} ?(Circuit)?",
@@ -10629,13 +10778,15 @@
         "dates": [
             {
                 "end": null,
-                "reorg": [
+                "reorganization": [
                     "1950-01-01"
                 ],
                 "start": "1924-01-01"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, D. Guam"
+        ],
         "id": "gud",
         "level": "",
         "location": "Guam",
@@ -10644,7 +10795,8 @@
             "${d} Guam",
             "${usdc} ${d} Guam",
             "${usdc} Guam",
-            "${usdc} Territory of Guam"
+            "${usdc} Territory of Guam",
+            "United States District Court,? D[.,:]? ?Guam"
         ],
         "system": "federal",
         "type": "trial"
@@ -10940,7 +11092,9 @@
         ],
         "divisions": [],
         "examples": [
-            "United States District Court of Honolulu For The District of Hawaii First Division"
+            "United States District Court of Honolulu For The District of Hawaii First Division",
+            "United States District Court, D. Hawaii",
+            "United States District Court, D. Hawai'i"
         ],
         "federal_circuit": 9,
         "id": "hid",
@@ -10960,7 +11114,8 @@
             "United States District Court Territory of Hawaii",
             "United States District Court For The Territory of Hawaii",
             "United States District Court of Honolulu",
-            "United States District Court of Honolulu For The District of Hawaii First Division"
+            "United States District Court of Honolulu For The District of Hawaii First Division",
+            "United States District Court,? D[.,:]? ?Hawai'?i"
         ],
         "system": "federal",
         "type": "trial"
@@ -11186,7 +11341,9 @@
             "Moscow",
             "Pocatello"
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, D. Idaho"
+        ],
         "federal_circuit": 9,
         "id": "idd",
         "jurisdiction": "I.D.",
@@ -11200,7 +11357,8 @@
             "${usdc} Idaho",
             "District Court N D Idaho E D",
             "United States District Court For The Southern District of Idaho",
-            "United States District Court for the Northern District of Idaho"
+            "United States District Court for the Northern District of Idaho",
+            "United States District Court,? D[.,:]? ?Idaho"
         ],
         "system": "federal",
         "type": "trial"
@@ -11313,7 +11471,8 @@
             }
         ],
         "examples": [
-            "United States District Court Nothern District of Illinois Eastern Division"
+            "United States District Court Nothern District of Illinois Eastern Division",
+            "United States District Court, N.D. Illinois"
         ],
         "id": "ilnd",
         "level": "gjc",
@@ -11343,7 +11502,8 @@
             "United States District Court For The Eastern Division Northern District of Illinois",
             "${usdc} ${nd} Illinois",
             "United States (Distrlct|Disttict|District) Court For The Northern District of (Illnois|Illinois)",
-            "United States District Court Nothern District of Illinois Eastern Division"
+            "United States District Court Nothern District of Illinois Eastern Division",
+            "United States District Court,? N\\.? ?D\\.? ?Illinois"
         ],
         "system": "federal",
         "type": "trial"
@@ -11358,7 +11518,9 @@
                 "start": "1855-02-13"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, S.D. Illinois"
+        ],
         "id": "ilsd",
         "level": "",
         "location": "Illinois",
@@ -11366,7 +11528,8 @@
         "parent": "usdistct",
         "regex": [
             "${usdc} ${sd} ${il}",
-            "District Court of The United States For The ${sd} Ill(i?nois)"
+            "District Court of The United States For The ${sd} Ill(i?nois)",
+            "United States District Court,? S\\.? ?D\\.? ?Illinois"
         ],
         "system": "federal",
         "type": "trial"
@@ -11489,14 +11652,17 @@
                 "start": "1979-03-31"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, C.D. Illinois"
+        ],
         "id": "ilcd",
         "level": "",
         "location": "Illinois",
         "name": "District Court, C.D. Illinois",
         "regex": [
             "${cd} Ill(inois)?",
-            "${usdc} ${cd} Illinois"
+            "${usdc} ${cd} Illinois",
+            "United States District Court,? C\\.? ?D\\.? ?Illinois"
         ],
         "system": "federal",
         "type": "trial"
@@ -11693,7 +11859,8 @@
         ],
         "examples": [
             "United States District Court N D Indiana",
-            "United States District Court For The District of Northern Indiana South Bend Division"
+            "United States District Court For The District of Northern Indiana South Bend Division",
+            "United States District Court, N.D. Indiana"
         ],
         "id": "innd",
         "level": "",
@@ -11705,7 +11872,8 @@
             "${nd} ${in}",
             "${usdc} District of Northern Indiana",
             "United States District Court For The Northern Divisional Indiana",
-            "United States District Court For The District of Northern Indiana South Bend Division"
+            "United States District Court For The District of Northern Indiana South Bend Division",
+            "United States District Court,? N\\.? ?D\\.? ?Indiana"
         ],
         "system": "federal",
         "type": "trial"
@@ -11720,7 +11888,9 @@
                 "start": "1928-04-21"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, S.D. Indiana"
+        ],
         "id": "insd",
         "level": "",
         "location": "Indiana",
@@ -11728,7 +11898,8 @@
         "parent": "usdistct",
         "regex": [
             "${usdc} ${sd} ${in}",
-            "${sd} ${in}"
+            "${sd} ${in}",
+            "United States District Court,? S\\.? ?D\\.? ?Indiana"
         ],
         "system": "federal",
         "type": "trial"
@@ -12006,7 +12177,8 @@
         "examples": [
             "United States District Court N D Iowa Cedar Rapids Division",
             "United States District Court Iowa Black Hawk County",
-            "United States District Court For The District of Iowa Eastern Division Dubuque"
+            "United States District Court For The District of Iowa Eastern Division Dubuque",
+            "United States District Court, N.D. Iowa"
         ],
         "id": "iand",
         "level": "",
@@ -12018,7 +12190,8 @@
             "${nd} Iowa",
             "United States District Court Iowa Black Hawk County",
             "United States District Court For The District of Iowa Eastern Division Dubuque",
-            "United States District Court N D Iowa Cedar Rapids Division"
+            "United States District Court N D Iowa Cedar Rapids Division",
+            "United States District Court,? N\\.? ?D\\.? ?Iowa"
         ],
         "system": "federal",
         "type": "trial"
@@ -12034,7 +12207,8 @@
             }
         ],
         "examples": [
-            "District Court S D Iowa"
+            "District Court S D Iowa",
+            "United States District Court, S.D. Iowa"
         ],
         "id": "iasd",
         "level": "",
@@ -12043,7 +12217,8 @@
         "parent": "usdistct",
         "regex": [
             "${usdc} ${sd} Iowa",
-            "U S District Court Iowa Appanoose County"
+            "U S District Court Iowa Appanoose County",
+            "United States District Court,? S\\.? ?D\\.? ?Iowa"
         ],
         "system": "federal",
         "type": "trial"
@@ -12238,7 +12413,8 @@
         ],
         "examples": [
             "United States District Court Wichita",
-            "United States District Court Topeka"
+            "United States District Court Topeka",
+            "United States District Court, D. Kansas"
         ],
         "id": "ksd",
         "level": "",
@@ -12259,7 +12435,8 @@
             "U S District Court Montgomery County Kan",
             "United States District Court For The Eastern District Kansas",
             "United States District Court for (the)? ?Eastern District of Kansas",
-            "United States District Court for Eastern the District of Kansas"
+            "United States District Court for Eastern the District of Kansas",
+            "United States District Court,? D[.,:]? ?Kansas"
         ],
         "system": "federal",
         "type": "trial"
@@ -12280,7 +12457,7 @@
         "location": "Kansas",
         "name": "Court of Appeals of Kansas",
         "regex": [
-            "{coa} Kansas",
+            "${coa} Kansas",
             "Court of Appeals? of Kansas",
             "Court of Appeals of The State of Kansas",
             "Kansas Court of Appeals"
@@ -12439,7 +12616,8 @@
             }
         ],
         "examples": [
-            "U S District Court East Dist Lexington Ky"
+            "U S District Court East Dist Lexington Ky",
+            "United States District Court, E.D. Kentucky"
         ],
         "id": "kyed",
         "level": "",
@@ -12450,7 +12628,8 @@
             "${ed} ${ky}",
             "${usdc} ${ed} Lexington Ky",
             "U S District Court East Dist Lexington Ky",
-            "${usdc} ${ed} Kentucky"
+            "${usdc} ${ed} Kentucky",
+            "United States District Court,? E\\.? ?D\\.? ?Kentucky"
         ],
         "system": "federal",
         "type": "trial"
@@ -12466,7 +12645,8 @@
             }
         ],
         "examples": [
-            "United States District Court W D Kentucky Louisville Division"
+            "United States District Court W D Kentucky Louisville Division",
+            "United States District Court, W.D. Kentucky"
         ],
         "id": "kywd",
         "level": "",
@@ -12479,7 +12659,8 @@
             "United States District Court For The Western Division of Kentucky",
             "United States District Court For The Western District Paducah Kentucky",
             "United States District Court For The Western District Louisville Kentucky",
-            "United States District Court W D Kentucky Louisville Division"
+            "United States District Court W D Kentucky Louisville Division",
+            "United States District Court,? W\\.? ?D\\.? ?Kentucky"
         ],
         "system": "federal",
         "type": "trial"
@@ -16668,7 +16849,9 @@
                 "start": "1971-12-18"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, M.D. Louisiana"
+        ],
         "id": "lamd",
         "level": "",
         "location": "Louisiana",
@@ -16676,7 +16859,8 @@
         "parent": "usdistct",
         "regex": [
             "${md} Louisiana",
-            "${usdc} ${md} ${la}"
+            "${usdc} ${md} ${la}",
+            "United States District Court,? M\\.? ?D\\.? ?Louisiana"
         ],
         "system": "federal",
         "type": "trial"
@@ -16692,7 +16876,8 @@
             }
         ],
         "examples": [
-            "United States District Court Western Division of Louisiana Lafayette Opelousas Division"
+            "United States District Court Western Division of Louisiana Lafayette Opelousas Division",
+            "United States District Court, W.D. Louisiana"
         ],
         "id": "lawd",
         "level": "gjc",
@@ -16703,7 +16888,8 @@
             "${wd} Louisiana",
             "${usdc} Western Division of Louisiana",
             "${usdc} ${wd} ?${la} ?(Lafayette Opelousas Division)?",
-            "${usdc} Western Division of Louisiana Lafayette Opelousas Division"
+            "${usdc} Western Division of Louisiana Lafayette Opelousas Division",
+            "United States District Court,? W\\.? ?D\\.? ?Louisiana"
         ],
         "system": "federal",
         "type": "trial"
@@ -16719,7 +16905,8 @@
             }
         ],
         "examples": [
-            "United States District Court Eastern District of Louisiana"
+            "United States District Court Eastern District of Louisiana",
+            "United States District Court, E.D. Louisiana"
         ],
         "id": "laed",
         "level": "",
@@ -16732,7 +16919,8 @@
             "${usdc} ${ed} ${la}",
             "${usdc} Estern District of Louisiana",
             "United States District Court E E Louisiana New Orleans Division",
-            "United States District Court For The Eastern Division of Louisiana"
+            "United States District Court For The Eastern Division of Louisiana",
+            "United States District Court,? E\\.? ?D\\.? ?Louisiana"
         ],
         "system": "federal",
         "type": "trial"
@@ -16905,7 +17093,7 @@
         "regex": [
             "Court of Appeals? of Louisiana",
             "Louisiana Circuit Courts of Appeal",
-            "(State of) ?Louisiana ${coa} {bw} Circuit",
+            "(State of) ?Louisiana ${coa} ${bw} Circuit",
             "Louisia?na Court of Appeal",
             "State of Louisiana Parish of Orleans Court of Appeal",
             "Court of Appeal Louisiana",
@@ -17176,7 +17364,9 @@
                 "start": "1820-03-30"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, D. Maine"
+        ],
         "id": "med",
         "level": "",
         "location": "Maine",
@@ -17189,7 +17379,8 @@
             "${usdc} ${d} Maine",
             "District Court S D Maine",
             "United States District Court Northern District of Maine",
-            "United States District Court Southern District of Maine"
+            "United States District Court Southern District of Maine",
+            "United States District Court,? D[.,:]? ?Maine"
         ],
         "system": "federal",
         "type": "trial"
@@ -17443,7 +17634,9 @@
                 "start": "1967-01-01"
             }
         ],
-        "examples": [],
+        "examples": [
+            "Appellate Court of Maryland"
+        ],
         "id": "mdctspecapp",
         "level": "",
         "location": "Maryland",
@@ -17452,7 +17645,8 @@
             "Court of Special Appeals? of Maryland",
             "(STATE of )?MARYLAND,? COURT of SPECIAL APPEALS",
             "Court of Special Appeals Maryland",
-            "Court of Special Appeals Or Maryland"
+            "Court of Special Appeals Or Maryland",
+            "Appellate Court of Maryland"
         ],
         "system": "state",
         "type": "appellate"
@@ -17490,7 +17684,8 @@
             }
         ],
         "examples": [
-            "Untied States District Court District of Maryland"
+            "Untied States District Court District of Maryland",
+            "United States District Court, D. Maryland"
         ],
         "id": "mdd",
         "level": "",
@@ -17501,7 +17696,8 @@
             "${usdc} ${d} Maryland",
             "United States District District of Maryland",
             "Untied States District Court District of Maryland",
-            "${usdc} ${d} Md"
+            "${usdc} ${d} Md",
+            "United States District Court,? D[.,:]? ?Maryland"
         ],
         "system": "federal",
         "type": "trial"
@@ -17761,7 +17957,8 @@
             }
         ],
         "examples": [
-            "In The District Court of The United States For The District of Massachusetts"
+            "In The District Court of The United States For The District of Massachusetts",
+            "United States District Court, D. Massachusetts"
         ],
         "id": "mad",
         "level": "",
@@ -17772,7 +17969,8 @@
             "${usdc} ${d} Mass(achusetts)?",
             "${usdc} Mass(achusetts)?",
             "District Court of The United States District of Massachusetts",
-            "In The District Court of The United States For The District of Massachusetts"
+            "In The District Court of The United States For The District of Massachusetts",
+            "United States District Court,? D[.,:]? ?Massachusetts"
         ],
         "system": "federal",
         "type": "trial"
@@ -18039,7 +18237,7 @@
         "location": "Massachusetts",
         "name": "Massachusetts Superior Court",
         "regex": [
-            "Massachusetts {super}",
+            "Massachusetts ${super}",
             "State of Massachusetts Superior Court",
             "Superior Court of Massachusetts"
         ],
@@ -18344,7 +18542,9 @@
                 "start": "1863-12-24"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, E.D. Michigan"
+        ],
         "id": "mied",
         "level": "",
         "location": "Michigan",
@@ -18353,7 +18553,8 @@
         "regex": [
             "${ed} ${mi}",
             "${usdc} ${ed} ${mi}",
-            "United States District Court For The Eastern Division ?(of)? Michigan ?(Southern Division)?"
+            "United States District Court For The Eastern Division ?(of)? Michigan ?(Southern Division)?",
+            "United States District Court,? E\\.? ?D\\.? ?Michigan"
         ],
         "system": "federal",
         "type": "trial"
@@ -18369,7 +18570,8 @@
             }
         ],
         "examples": [
-            "U S District Court West So Div Dist Mich"
+            "U S District Court West So Div Dist Mich",
+            "United States District Court, W.D. Michigan"
         ],
         "id": "miwd",
         "level": "",
@@ -18380,7 +18582,8 @@
             "${wd} ${mi}",
             "${usdc} ${wd} ${mi}",
             "U S District Court West So Div Dist Mich",
-            "United States District Court For The Western Division of Michigan"
+            "United States District Court For The Western Division of Michigan",
+            "United States District Court,? W\\.? ?D\\.? ?Michigan"
         ],
         "system": "federal",
         "type": "trial"
@@ -18528,7 +18731,9 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Tribal Appellate Court of the Little Traverse Bands of Odawa Indians"
+        ],
         "id": "odawactapp",
         "jurisdiction": "M.I.",
         "level": "iac",
@@ -18539,6 +18744,33 @@
         "name_abbreviation": "Little Traverse Bay Bands of Odawa Indians Tribal App. Ct.",
         "regex": [
             "Tribal Appellate Court of the Little Traverse Bands of Odawa Indians"
+        ],
+        "system": "tribal",
+        "type": "special"
+    },
+    {
+        "active": true,
+        "appeal_to": null,
+        "citation_string": "",
+        "dates": [
+            {
+                "end": null,
+                "start": null
+            }
+        ],
+        "examples": [
+            "Tribal Court of the Little Traverse Bands of Odawa Indians"
+        ],
+        "id": "odawact",
+        "jurisdiction": "M.I.",
+        "level": "ljc",
+        "location": "Michigan",
+        "locations": 1,
+        "lower_courts": [],
+        "name": "Little Traverse Bay Bands of Odawa Indians Tribal Court",
+        "name_abbreviation": "Little Traverse Bay Bands of Odawa Indians Tribal Ct.",
+        "regex": [
+            "Tribal Court of the Little Traverse (Bay )?Bands of Odawa Indians"
         ],
         "system": "tribal",
         "type": "special"
@@ -20133,7 +20365,8 @@
             }
         ],
         "examples": [
-            "United States District Court D Minnesota Second Division"
+            "United States District Court D Minnesota Second Division",
+            "United States District Court, D. Minnesota"
         ],
         "id": "mnd",
         "level": "",
@@ -20145,7 +20378,8 @@
             "${usdc} ${d} Minnesota( Second Division)?",
             "${usdc} ${d} ${mn}",
             "${usdc} ${mn}",
-            "United States District Court for the Northern District of Minnesota"
+            "United States District Court for the Northern District of Minnesota",
+            "United States District Court,? D[.,:]? ?Minnesota"
         ],
         "system": "federal",
         "type": "trial"
@@ -20436,7 +20670,8 @@
         ],
         "examples": [
             "United States District Court N D Mississippi Greenville Division",
-            "United States District Court Northern District of Mississippi"
+            "United States District Court Northern District of Mississippi",
+            "United States District Court, N.D. Mississippi"
         ],
         "id": "msnd",
         "level": "",
@@ -20446,7 +20681,8 @@
         "regex": [
             "${usdc} ${nd} Mississippi( Greenville Division)?",
             "District Court E D Mississippi N D",
-            "District Court, E. D. Mississippi, N. D."
+            "District Court, E. D. Mississippi, N. D.",
+            "United States District Court,? N\\.? ?D\\.? ?Mississippi"
         ],
         "system": "federal",
         "type": "trial"
@@ -20461,7 +20697,9 @@
                 "start": "1838-06-18"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, S.D. Mississippi"
+        ],
         "id": "mssd",
         "level": "",
         "location": "Mississippi",
@@ -20470,7 +20708,8 @@
         "regex": [
             "${usdc} ${sd} Mississippi",
             "District Court E D Mississippi S D",
-            "District Court, E. D. Mississippi, S. D."
+            "District Court, E. D. Mississippi, S. D.",
+            "United States District Court,? S\\.? ?D\\.? ?Mississippi"
         ],
         "system": "federal",
         "type": "trial"
@@ -20708,7 +20947,9 @@
                 "start": "1857-03-03"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, W.D. Missouri"
+        ],
         "id": "mowd",
         "level": "",
         "location": "Missouri",
@@ -20721,7 +20962,8 @@
             "United States District Court For The Western Division Missouri",
             "United States District Court For The Western District of Missouri",
             "United States District Court for the Central District of Missouri",
-            "United States District Court for the Southern District of Missouri"
+            "United States District Court for the Southern District of Missouri",
+            "United States District Court,? W\\.? ?D\\.? ?Missouri"
         ],
         "system": "federal",
         "type": "trial"
@@ -20814,7 +21056,8 @@
         "examples": [
             "United States District Court D Missouri Eastern Division",
             "United States District Court Eastern District Eastern Division of Missouri",
-            "United States District Court For The District of Eastern Missouri Eastern Division"
+            "United States District Court For The District of Eastern Missouri Eastern Division",
+            "United States District Court, E.D. Missouri"
         ],
         "id": "moed",
         "level": "",
@@ -20827,7 +21070,8 @@
             "${usdc} For The ${d} of Eastern ${mo} Eastern Division",
             "United States District Court for the Eastern District of Missouri",
             "United States District Court of the Eastern District of Missouri",
-            "District Court, N. D. Missouri, E. D."
+            "District Court, N. D. Missouri, E. D.",
+            "United States District Court,? E\\.? ?D\\.? ?Missouri"
         ],
         "system": "federal",
         "type": "trial"
@@ -21138,7 +21382,9 @@
                 "start": "1889-11-08"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, D. Montana"
+        ],
         "id": "mtd",
         "level": "",
         "location": "Montana",
@@ -21147,7 +21393,8 @@
             "^${d} ?(D)? ?Montana",
             "${usdc} ${d} Montana",
             "${usdc} Montana",
-            "United States District Court For The Western District of Montana Southern Division"
+            "United States District Court For The Western District of Montana Southern Division",
+            "United States District Court,? D[.,:]? ?Montana"
         ],
         "system": "federal",
         "type": "trial"
@@ -21425,7 +21672,9 @@
                 "start": "1867-03-25"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, D. Nebraska"
+        ],
         "federal_circuit": 8,
         "id": "ned",
         "level": "gjc",
@@ -21436,7 +21685,8 @@
             "^${d} ?(D)? ?${ne}",
             "${usdc} ${d} ${ne}",
             "${usdc} ${ne}",
-            "United States District Court For The District of Nebraska6"
+            "United States District Court For The District of Nebraska6",
+            "United States District Court,? D[.,:]? ?Nebraska"
         ],
         "system": "federal",
         "type": "trial"
@@ -21585,14 +21835,17 @@
                 "start": "1865-02-27"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, D. Nevada"
+        ],
         "id": "nvd",
         "level": "",
         "location": "Nevada",
         "name": "District Court, D. Nevada",
         "regex": [
             "${usdc} ${d} Nevada",
-            "District Court Nevada"
+            "District Court Nevada",
+            "United States District Court,? D[.,:]? ?Nevada"
         ],
         "system": "federal",
         "type": "trial"
@@ -21759,7 +22012,9 @@
                 "start": "1789-09-24"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, D. New Hampshire"
+        ],
         "id": "nhd",
         "level": "",
         "location": "New Hampshire",
@@ -21767,7 +22022,8 @@
         "regex": [
             "${usdc} ${d} New Hampshire",
             "District Court N New Hampshire",
-            "United States District Court For The Eastern District of New Hampshire"
+            "United States District Court For The Eastern District of New Hampshire",
+            "United States District Court,? D[.,:]? ?New Hampshire"
         ],
         "system": "federal",
         "type": "trial"
@@ -21980,7 +22236,9 @@
                 "start": "1802-07-01"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, D. New Jersey"
+        ],
         "id": "njd",
         "level": "",
         "location": "New Jersey",
@@ -21990,7 +22248,8 @@
             "${usdc} New Jersey",
             "United States District Court Newark New Jersey",
             "United States District Court Third Dist(rict)? ?(of)? ?New Jersey",
-            "United States District Court, D. New Jersey, Camden Vicinage"
+            "United States District Court, D. New Jersey, Camden Vicinage",
+            "United States District Court,? D[.,:]? ?New Jersey"
         ],
         "system": "federal",
         "type": "trial"
@@ -23278,13 +23537,17 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Superior Court of New Jersey, Law Division",
+            "Superior Court of New Jersey, Chancery Division"
+        ],
         "id": "njsuper",
         "level": "",
         "location": "New Jersey",
         "name": "New Jersey Superior Court",
         "regex": [
-            "New Jersey Superior Court, Law Division"
+            "New Jersey Superior Court, Law Division",
+            "Superior Court of New Jersey,? (Law|Chancery) Division"
         ],
         "system": "state",
         "type": "trial"
@@ -24470,7 +24733,9 @@
                 "start": "1910-06-20"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, D. New Mexico"
+        ],
         "id": "nmd",
         "level": "",
         "location": "New Mexico",
@@ -24480,7 +24745,8 @@
             "^${d} ?(D)? ?New Mexico",
             "${usdc} D New Mexico",
             "${usdc} ${d} ${nm}",
-            "${usdc} ${nm}"
+            "${usdc} ${nm}",
+            "United States District Court,? D[.,:]? ?New Mexico"
         ],
         "system": "federal",
         "type": "trial"
@@ -24730,7 +24996,8 @@
             "Eastern District of New York",
             "United States District Colurt Eastern District of New York",
             "United States District Court Fastern District of New York",
-            "United States District Court Fot The Eastern District of New York"
+            "United States District Court Fot The Eastern District of New York",
+            "United States District Court, E.D. New York"
         ],
         "id": "nyed",
         "level": "",
@@ -24749,7 +25016,8 @@
             "U S District Court For The Eastern Div of New York",
             "United States District Court For The Eastern of District of New York",
             "United States District Court For The Eastern Division of New York",
-            "United States District Court E D New York"
+            "United States District Court E D New York",
+            "United States District Court,? E\\.? ?D\\.? ?New York"
         ],
         "system": "federal",
         "type": "trial"
@@ -24774,7 +25042,9 @@
                 "start": "1900-05-12"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, N.D. New York"
+        ],
         "id": "nynd",
         "level": "",
         "location": "New York",
@@ -24784,7 +25054,8 @@
             "${usdc} ${nd} ${ny}",
             "United States District Court For The Northern Division of New York",
             "United States District Court For The Northern District of New Yorke0",
-            "Northern District of New York"
+            "Northern District of New York",
+            "United States District Court,? N\\.? ?D\\.? ?New York"
         ],
         "system": "federal",
         "type": "trial"
@@ -24796,7 +25067,7 @@
         "dates": [
             {
                 "end": null,
-                "reorganization_dates": [
+                "reorganization": [
                     "1865-02-24",
                     "1900-05-12"
                 ],
@@ -24807,7 +25078,8 @@
             "United States District Court S D New York",
             "United States District Court Southern Distrist of New York",
             "United States District Court For The Souther District of New York",
-            "Southern District of New York"
+            "Southern District of New York",
+            "United States District Court, S.D. New York"
         ],
         "id": "nysd",
         "level": "trial",
@@ -24829,7 +25101,8 @@
             "United States District Court For The Southern Division of New York",
             "United States District Court For The Southern Idstrict of New York",
             "United States District Court For The Southern District Or?n? New York",
-            "United States District Court For The Souther District of New York"
+            "United States District Court For The Souther District of New York",
+            "United States District Court,? S\\.? ?D\\.? ?New York"
         ],
         "system": "federal",
         "type": "trial"
@@ -24844,7 +25117,9 @@
                 "start": "1900-05-12"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, W.D. New York"
+        ],
         "id": "nywd",
         "level": "",
         "location": "New York",
@@ -24852,7 +25127,8 @@
         "parent": "usdistct",
         "regex": [
             "${usdc} ${wd} ${ny}",
-            "United States District Court For The Western Division of New York"
+            "United States District Court For The Western Division of New York",
+            "United States District Court,? W\\.? ?D\\.? ?New York"
         ],
         "system": "federal",
         "type": "trial"
@@ -26746,7 +27022,7 @@
         "type": null
     },
     {
-        "case_types": "",
+        "case_types": [],
         "citation_string": "",
         "dates": [
             {
@@ -26889,7 +27165,7 @@
     },
     {
         "active": false,
-        "case_types": "",
+        "case_types": [],
         "citation_string": "",
         "dates": [
             {
@@ -26915,7 +27191,7 @@
         "type": "trial"
     },
     {
-        "case_types": "",
+        "case_types": [],
         "citation_string": "",
         "dates": [
             {
@@ -26937,7 +27213,7 @@
     },
     {
         "active": false,
-        "case_types": "",
+        "case_types": [],
         "citation_string": "",
         "dates": [
             {
@@ -26959,7 +27235,7 @@
     },
     {
         "active": false,
-        "case_types": "",
+        "case_types": [],
         "citation_string": "",
         "dates": [
             {
@@ -26983,7 +27259,7 @@
     },
     {
         "active": false,
-        "case_types": "",
+        "case_types": [],
         "citation_string": "",
         "dates": [
             {
@@ -27005,7 +27281,7 @@
     },
     {
         "active": false,
-        "case_types": "",
+        "case_types": [],
         "citation_string": "",
         "dates": [
             {
@@ -27025,7 +27301,7 @@
     },
     {
         "active": false,
-        "case_types": "",
+        "case_types": [],
         "citation_string": "",
         "dates": [
             {
@@ -27047,7 +27323,7 @@
     },
     {
         "active": false,
-        "case_types": "",
+        "case_types": [],
         "citation_string": "",
         "dates": [
             {
@@ -27069,7 +27345,7 @@
     },
     {
         "active": false,
-        "case_types": "",
+        "case_types": [],
         "citation_string": "",
         "dates": [
             {
@@ -38912,7 +39188,8 @@
             }
         ],
         "examples": [
-            "United States District Court Eastern District of North Carolina Elizabeth City Division"
+            "United States District Court Eastern District of North Carolina Elizabeth City Division",
+            "United States District Court, E.D. North Carolina"
         ],
         "id": "nced",
         "level": "gjc",
@@ -38922,7 +39199,8 @@
         "regex": [
             "${ed} N(\\.|(orth)) Car?olina",
             "${usdc} ${ed} North Caroi?lina",
-            "${usdc} Eastern District of North Carolina Elizabeth City Division"
+            "${usdc} Eastern District of North Carolina Elizabeth City Division",
+            "United States District Court,? E\\.? ?D\\.? ?North Carolina"
         ],
         "system": "federal",
         "type": "trial"
@@ -38937,7 +39215,9 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, M.D. North Carolina"
+        ],
         "id": "ncmd",
         "level": "",
         "location": "North Carolina",
@@ -38947,7 +39227,8 @@
             "${md} N(\\.|(orth)) Car?olina",
             "Greensboro Division",
             "${usdc} ${md} North Carolina",
-            "United States District Court For The Middle Distrist of North Carolina Winston Salem"
+            "United States District Court For The Middle Distrist of North Carolina Winston Salem",
+            "United States District Court,? M\\.? ?D\\.? ?North Carolina"
         ],
         "system": "federal",
         "type": "trial"
@@ -38962,7 +39243,9 @@
                 "start": "1872-06-04"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, W.D. North Carolina"
+        ],
         "id": "ncwd",
         "level": "",
         "location": "North Carolina",
@@ -38971,7 +39254,8 @@
         "regex": [
             "${wd} N(\\.|(orth)) Car?olina",
             "Charlotte Division",
-            "${usdc} ${wd} North Carolina"
+            "${usdc} ${wd} North Carolina",
+            "United States District Court,? W\\.? ?D\\.? ?North Carolina"
         ],
         "system": "federal",
         "type": "trial"
@@ -39008,7 +39292,9 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Supreme Court of the Eastern Band of Cherokee Indians"
+        ],
         "id": "echerkokee",
         "jurisdiction": "N.C.",
         "level": "colr",
@@ -39017,7 +39303,9 @@
         "lower_courts": [],
         "name": "Eastern Band of Cherokee Indians Supreme Court",
         "name_abbreviation": "Eastern Band of Cherokee Sup. Ct.",
-        "regex": [],
+        "regex": [
+            "Supreme Court of the Eastern Band of Cherokee Indians"
+        ],
         "system": "tribal",
         "type": "special"
     },
@@ -39031,7 +39319,9 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Cherokee Court of the Eastern Band of Cherokee Indians"
+        ],
         "id": "echerokeect",
         "jurisdiction": "N.C.",
         "level": "ljc",
@@ -39041,7 +39331,8 @@
         "name": "Eastern Band of Cherokee Indians Tribal Court",
         "name_abbreviation": "E. Band of Cherokee Tribal Ct.",
         "regex": [
-            "Eastern Band of Cherokee Indians Cherokee Court"
+            "Eastern Band of Cherokee Indians Cherokee Court",
+            "Cherokee Court of the Eastern Band of Cherokee Indians"
         ],
         "system": "tribal",
         "type": "special"
@@ -39315,13 +39606,16 @@
                 "start": "1889-11-02"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, D. North Dakota"
+        ],
         "id": "ndd",
         "level": "",
         "location": "North Dakota",
         "name": "District Court, D. North Dakota",
         "regex": [
-            "${usdc} ${d} North Dakota"
+            "${usdc} ${d} North Dakota",
+            "United States District Court,? D[.,:]? ?North Dakota"
         ],
         "system": "federal",
         "type": "trial"
@@ -39427,7 +39721,10 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, Northern Mariana Islands",
+            "United States District Court, D. Northern Mariana Islands"
+        ],
         "id": "nmid",
         "level": "gjc",
         "location": "Northern Mariana Islands",
@@ -39439,7 +39736,8 @@
             "United States District Court For The District of The Northern Mariana Islands",
             "United States District Court For The Northern of Mariana Islands Appellate Division",
             "United States District Court For The Northern District of The Mariana Islands",
-            "United States District Court For The Northern District of Mariana Islands"
+            "United States District Court For The Northern District of Mariana Islands",
+            "United States District Court,? (D\\.? ?)?Northern Mariana Islands"
         ],
         "system": "federal",
         "type": "trial"
@@ -39619,7 +39917,8 @@
             "U S District N D Ohio E D",
             "District Court At Chambers N D Ohio E D",
             "District Court of The United States For The Northern District of Ohio Eastern Division",
-            "District Court of The United States Northern District of Ohio Eastern Division"
+            "District Court of The United States Northern District of Ohio Eastern Division",
+            "United States District Court, N.D. Ohio"
         ],
         "id": "ohnd",
         "level": "",
@@ -39638,7 +39937,8 @@
             "District Court At Chambers N D Ohio E D",
             "District Court of The United States For The Northern District of Ohio Eastern Division",
             "United States District Court, N.D. Ohio, Western Division",
-            "United States District Court, N.D. Ohio, E.D."
+            "United States District Court, N.D. Ohio, E.D.",
+            "United States District Court,? N\\.? ?D\\.? ?Ohio"
         ],
         "system": "federal",
         "type": "trial"
@@ -39655,7 +39955,8 @@
         ],
         "examples": [
             "Us District Court S D O Cincinnati",
-            "United States District Court For The Southern Division of Ohio Western Division"
+            "United States District Court For The Southern Division of Ohio Western Division",
+            "United States District Court, S.D. Ohio"
         ],
         "id": "ohsd",
         "level": "",
@@ -39668,7 +39969,8 @@
             "District Court of The United States For The Southern District of Ohio",
             "United States District Court For The For The Southern District of Ohio",
             "United States District Court For The Southern Division of Ohio Western Division",
-            "United States District Court For The Southern Ohio District Eastern Division"
+            "United States District Court For The Southern Ohio District Eastern Division",
+            "United States District Court,? S\\.? ?D\\.? ?Ohio"
         ],
         "system": "federal",
         "type": "trial"
@@ -52902,14 +53204,17 @@
                 "start": "1906-06-16"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, E.D. Oklahoma"
+        ],
         "id": "oked",
         "level": "",
         "location": "Oklahoma",
         "name": "United States District Court, Oklahoma Eastern",
         "parent": "usdistct",
         "regex": [
-            "${usdc} ${ed} ${ok}"
+            "${usdc} ${ed} ${ok}",
+            "United States District Court,? E\\.? ?D\\.? ?Oklahoma"
         ],
         "system": "federal",
         "type": "trial"
@@ -52924,14 +53229,17 @@
                 "start": "1925-02-16"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, N.D. Oklahoma"
+        ],
         "id": "oknd",
         "level": "",
         "location": "Oklahoma",
         "name": "United States District Court, Oklahoma Northern",
         "parent": "usdistct",
         "regex": [
-            "${usdc} ${nd} ${ok}"
+            "${usdc} ${nd} ${ok}",
+            "United States District Court,? N\\.? ?D\\.? ?Oklahoma"
         ],
         "system": "federal",
         "type": "trial"
@@ -52947,7 +53255,8 @@
             }
         ],
         "examples": [
-            "United States District Court For The Westrn District of Oklahoma"
+            "United States District Court For The Westrn District of Oklahoma",
+            "United States District Court, W.D. Oklahoma"
         ],
         "id": "okwd",
         "level": "",
@@ -52958,7 +53267,8 @@
             "${wd} ${ok}",
             "${usdc} ${wd} ${ok}",
             "United States District Court For The Westrn District of Oklahoma",
-            "United States District Court For The Western Division Oklahoma"
+            "United States District Court For The Western Division Oklahoma",
+            "United States District Court,? W\\.? ?D\\.? ?Oklahoma"
         ],
         "system": "federal",
         "type": "trial"
@@ -53020,7 +53330,9 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Supreme Court of the Cherokee Nation"
+        ],
         "id": "cherokee",
         "jurisdiction": "O.K.",
         "level": "colr",
@@ -53030,7 +53342,8 @@
         "name": "Cherokee Nation Supreme Court",
         "name_abbreviation": "Cherokee Nation Sup. Ct.",
         "regex": [
-            "Cherokee Indian Supreme Court"
+            "Cherokee Indian Supreme Court",
+            "Supreme Court of the Cherokee Nation"
         ],
         "system": "tribal",
         "type": "special"
@@ -53187,7 +53500,10 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Judicial Ethics Advisory Panel of Oklahoma",
+            "Judicial Panel of Oklahoma"
+        ],
         "id": "oklajeap",
         "level": "",
         "location": "Oklahoma",
@@ -53195,7 +53511,8 @@
         "regex": [
             "Oklahoma Judicial Ethics Advisory Panel",
             "Judicial Ethics Advisory Panel of Oklahoma",
-            "Supreme Court of Oklahoma Judicial Ethics Advisory Panel"
+            "Supreme Court of Oklahoma Judicial Ethics Advisory Panel",
+            "^Judicial Panel of Oklahoma$$"
         ],
         "system": "state",
         "type": "appellate"
@@ -53349,7 +53666,8 @@
             }
         ],
         "examples": [
-            "District Court D Oklahoma"
+            "District Court D Oklahoma",
+            "United States District Court, D. Oklahoma"
         ],
         "federal_circuit": 10,
         "id": "okd",
@@ -53359,7 +53677,8 @@
         "name": "United States District Court for the District of Oklahoma",
         "regex": [
             "^${d} ?(D)? ?${ok}",
-            "${usdc} ${d} ${ok}"
+            "${usdc} ${d} ${ok}",
+            "United States District Court,? D[.,:]? ?Oklahoma"
         ],
         "system": "federal",
         "type": "trial"
@@ -54280,7 +54599,8 @@
             }
         ],
         "examples": [
-            "United States District Court District To Oregon"
+            "United States District Court District To Oregon",
+            "United States District Court, D. Oregon"
         ],
         "id": "ord",
         "level": "",
@@ -54290,7 +54610,8 @@
             "^${d} ?(D)? ?Oregon",
             "${usdc} ${d} Oregon",
             "${usdc} Oregon",
-            "${usdc} District To Oregon"
+            "${usdc} District To Oregon",
+            "United States District Court,? D[.,:]? ?Oregon"
         ],
         "system": "federal",
         "type": "trial"
@@ -54561,7 +54882,8 @@
             "United States District Court of For The Eastern District of Pennsylvania",
             "United States District Court For The District For The Eastern District of Pennsylvania",
             "States District Court For The District For The Eastern District of Pennsylvania",
-            "United States Ditsrict Court Eastern District of Pennsylvania"
+            "United States Ditsrict Court Eastern District of Pennsylvania",
+            "United States District Court, E.D. Pennsylvania"
         ],
         "id": "paed",
         "level": "",
@@ -54582,7 +54904,8 @@
             "United States District Court For The Eastern Division Pennsylvania",
             "United States District Court For The Eastern Distrtict of Pennsylvania",
             "United States District Court For The The Eastern District of Pennsylvania",
-            "${usdc} For The District For The ${ed} of ${pa}"
+            "${usdc} For The District For The ${ed} of ${pa}",
+            "United States District Court,? E\\.? ?D\\.? ?Pennsylvania"
         ],
         "system": "federal",
         "type": "trial"
@@ -54601,7 +54924,8 @@
             "United States District Court M D Pennsylvania",
             "Middle District of Pennsylvania",
             "Middle Dist. of Pennsylvania",
-            "M.D. of Pennsylvania"
+            "M.D. of Pennsylvania",
+            "United States District Court, M.D. Pennsylvania"
         ],
         "id": "pamd",
         "level": "",
@@ -54614,7 +54938,8 @@
             "United States District Court For The Middle District of Pennsylvaniaa",
             "United States District Court For The Middle District District of Pennsylvania",
             "Middle Dist\\.? of Pennsylvania",
-            "M\\.D\\. of Pennsylvania"
+            "M\\.D\\. of Pennsylvania",
+            "United States District Court,? M\\.? ?D\\.? ?Pennsylvania"
         ],
         "system": "federal",
         "type": "trial"
@@ -54631,7 +54956,8 @@
         ],
         "examples": [
             "United States District Court For The Westernd District of Pennsylvania",
-            "United States District Court For The Western of Pennsylvania"
+            "United States District Court For The Western of Pennsylvania",
+            "United States District Court, W.D. Pennsylvania"
         ],
         "id": "pawd",
         "level": "",
@@ -54643,7 +54969,8 @@
             "United States District Court For The Westernd District of Pennsylvania",
             "${usdc} ${wd} ${pa}",
             "United States District Court For The Western of Pennsylvania",
-            "United States District Court For The Western Division of Pennsylvania"
+            "United States District Court For The Western Division of Pennsylvania",
+            "United States District Court,? W\\.? ?D\\.? ?Pennsylvania"
         ],
         "system": "federal",
         "type": "trial"
@@ -61880,7 +62207,9 @@
                 "start": "1966-09-12"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, D. Puerto Rico"
+        ],
         "id": "prd",
         "level": "",
         "location": "Puerto Rico",
@@ -61891,7 +62220,8 @@
             "${usdc} Puerto Rico",
             "United States District Court For The Division of Puerto Rico",
             "United States District Court, D. Puerto Rico",
-            "United States District Court for the Western District of Puerto Rico"
+            "United States District Court for the Western District of Puerto Rico",
+            "United States District Court,? D[.,:]? ?Puerto Rico"
         ],
         "system": "federal",
         "type": "trial"
@@ -62022,7 +62352,9 @@
                 "start": "1790-06-23"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, D. Rhode Island"
+        ],
         "id": "rid",
         "level": "",
         "location": "Rhode Island",
@@ -62032,7 +62364,8 @@
             "${usdc} D ${ri}",
             "${d} ${ri}",
             "District Court Division Rhode Island",
-            "United States District Court for the District of Rhode Island"
+            "United States District Court for the District of Rhode Island",
+            "United States District Court,? D[.,:]? ?Rhode Island"
         ],
         "system": "federal",
         "type": "trial"
@@ -62266,7 +62599,8 @@
             "United States District Court D South Carolina Greenville Division",
             "United States District Court For South Carolina Beaufort Division",
             "United States District Court D Sourth Carolina Columbia Division",
-            "United States District Court Florence Division of South Carolina"
+            "United States District Court Florence Division of South Carolina",
+            "United States District Court, D. South Carolina"
         ],
         "id": "scd",
         "level": "",
@@ -62281,7 +62615,8 @@
             "${d} United States District of ${sc}",
             "${d} the United States District of ${sc} (Spartanburg|Greenville|Columbia|Beaufort) Division",
             "${usdc} D ${sc} (Spartanburg|Greenville|Columbia) Division",
-            "${sc} District Court"
+            "${sc} District Court",
+            "United States District Court,? D[.,:]? ?South Carolina"
         ],
         "system": "federal",
         "type": "trial"
@@ -62476,7 +62811,8 @@
             }
         ],
         "examples": [
-            "United States District Court For The Central District of South Dakota"
+            "United States District Court For The Central District of South Dakota",
+            "United States District Court, D. South Dakota"
         ],
         "id": "sdd",
         "level": "",
@@ -62490,7 +62826,8 @@
             "United States District Court For The Central District of South Dakota",
             "United States District Court For The Southern District of South Dakota",
             "United States District Court For The Southern District of South Dakota Northern Division",
-            "United States District Court for the Western District of South Dakota"
+            "United States District Court for the Western District of South Dakota",
+            "United States District Court,? D[.,:]? ?South Dakota"
         ],
         "system": "federal",
         "type": "trial"
@@ -62679,7 +63016,8 @@
             }
         ],
         "examples": [
-            "United States District Court For The Eastern District of At Knoxville Tennessee"
+            "United States District Court For The Eastern District of At Knoxville Tennessee",
+            "United States District Court, E.D. Tennessee"
         ],
         "id": "tned",
         "level": "",
@@ -62691,7 +63029,8 @@
             "${usdc} ${ed} ${tn}",
             "District Court At Chattannooga Tennessee",
             "United States District Court For The Eastern of Tennessee",
-            "United States District Court for the Northern District of Tennessee"
+            "United States District Court for the Northern District of Tennessee",
+            "United States District Court,? E\\.? ?D\\.? ?Tennessee"
         ],
         "system": "federal",
         "type": "trial"
@@ -62706,7 +63045,9 @@
                 "start": "1839-06-18"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, M.D. Tennessee"
+        ],
         "id": "tnmd",
         "level": "",
         "location": "Tennessee",
@@ -62715,7 +63056,8 @@
         "regex": [
             "${usdc} ${md} ${tn}",
             "District Court of The United States Middle District of Tennessee Nashville Division",
-            "District Court of The United States For The Middle District of Tennessee Nashville Division"
+            "District Court of The United States For The Middle District of Tennessee Nashville Division",
+            "United States District Court,? M\\.? ?D\\.? ?Tennessee"
         ],
         "system": "federal",
         "type": "trial"
@@ -62731,7 +63073,8 @@
             }
         ],
         "examples": [
-            "United States District Court For The Western District of Tennesseee"
+            "United States District Court For The Western District of Tennesseee",
+            "United States District Court, W.D. Tennessee"
         ],
         "id": "tnwd",
         "level": "",
@@ -62741,7 +63084,8 @@
         "regex": [
             "${usdc} ${wd} ${tn}",
             "U S District Court West Div West Dist Tenn",
-            "United States District Court For The Western Division of Tennessee"
+            "United States District Court For The Western Division of Tennessee",
+            "United States District Court,? W\\.? ?D\\.? ?Tennessee"
         ],
         "system": "federal",
         "type": "trial"
@@ -63132,14 +63476,17 @@
                 "start": "1857-02-21"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, E.D. Texas"
+        ],
         "id": "txed",
         "level": "",
         "location": "Texas",
         "name": "District Court, E.D. Texas",
         "parent": "usdistct",
         "regex": [
-            "${usdc} ${ed} ${tx}"
+            "${usdc} ${ed} ${tx}",
+            "United States District Court,? E\\.? ?D\\.? ?Texas"
         ],
         "system": "federal",
         "type": "trial"
@@ -63154,7 +63501,9 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, N.D. Texas"
+        ],
         "id": "txnd",
         "level": "",
         "location": "Texas",
@@ -63165,7 +63514,8 @@
             "District Court of The United States ${nd} Texas",
             "${usdc} Northern Disstrict of Texas Fort Worth Division",
             "${usdc} ${nd} Division of Texas Dallas Division",
-            "${usdc} Northern Division Texas Wichita Falls Division"
+            "${usdc} Northern Division Texas Wichita Falls Division",
+            "United States District Court,? N\\.? ?D\\.? ?Texas"
         ],
         "system": "federal",
         "type": "trial"
@@ -63181,7 +63531,8 @@
             }
         ],
         "examples": [
-            "United States District Court S D Tex Brownsville Division"
+            "United States District Court S D Tex Brownsville Division",
+            "United States District Court, S.D. Texas"
         ],
         "id": "txsd",
         "level": "",
@@ -63192,8 +63543,9 @@
             "${usdc} ${sd} ${tx}",
             "${d} Southern Division Texas Houston Div",
             "${sd} Texas Houston Division ${usdc}",
-            "${d} {$usa}} ${sd} Texas Corpus Christi Division",
-            "${usdc} ${sd} Tex Brownsville Division"
+            "${d} ${usa} ${sd} Texas Corpus Christi Division",
+            "${usdc} ${sd} Tex Brownsville Division",
+            "United States District Court,? S\\.? ?D\\.? ?Texas"
         ],
         "system": "federal",
         "type": "trial"
@@ -63209,7 +63561,8 @@
             }
         ],
         "examples": [
-            "United States District Court For The Western of District Texas Austin Division"
+            "United States District Court For The Western of District Texas Austin Division",
+            "United States District Court, W.D. Texas"
         ],
         "id": "txwd",
         "level": "",
@@ -63222,7 +63575,8 @@
             "${usdc} For The Western of District Texas Austin Division",
             "District Court of United States Western District of Texas",
             "District Court For The Western Division Texas San Antonio Div",
-            "United States District Court For The Western Division of Texas Waco Division"
+            "United States District Court For The Western Division of Texas Waco Division",
+            "United States District Court,? W\\.? ?D\\.? ?Texas"
         ],
         "system": "federal",
         "type": "trial"
@@ -63288,14 +63642,17 @@
                 "start": "2023-06-09"
             }
         ],
-        "examples": [],
+        "examples": [
+            "Business Court of Texas"
+        ],
         "id": "texbizct",
         "level": "ljc",
         "location": "Texas",
         "name": "Texas Business Court",
         "name_abbreviation": null,
         "regex": [
-            "Texas Business Court"
+            "Texas Business Court",
+            "Business Court of Texas"
         ],
         "system": "state",
         "type": "trial"
@@ -63389,6 +63746,30 @@
         "type": "appellate"
     },
     {
+        "appeal_to": "tex",
+        "case_types": [],
+        "citation_string": "Tex. Bd. Disc. App.",
+        "court_url": "https://www.txboda.org",
+        "dates": [
+            {
+                "end": null,
+                "start": "1992-01-01"
+            }
+        ],
+        "examples": [],
+        "id": "txboda",
+        "level": "trial",
+        "location": "Texas",
+        "name": "Texas Board of Disciplinary Appeals",
+        "notes": "The Texas Board of Disciplinary Appeals (BODA) is an independent tribunal appointed by the Texas Supreme Court to hear attorney discipline cases. Created in 1992, it hears appeals from certain disciplinary actions and has original jurisdiction in select matters.",
+        "regex": [
+            "Texas Board of Disciplinary Appeals",
+            "Board of Disciplinary Appeals,? appointed by the Supreme Court of Texas"
+        ],
+        "system": "state",
+        "type": "special"
+    },
+    {
         "case_types": [],
         "citation_string": "Tex. Rev. Trib.",
         "court_url": "",
@@ -63440,14 +63821,19 @@
                 "start": null
             }
         ],
-        "examples": [],
+        "examples": [
+            "Special Court of Review, Appointed by the Texas Supreme Court",
+            "Court of Review, Appointed Court"
+        ],
         "id": "texreview",
         "level": "",
         "location": "Texas",
         "name": "Texas Special Court of Review",
         "regex": [
             "Special Court of Review",
-            "Special Court of Review Appointed By The Supreme Court of Texas"
+            "Special Court of Review Appointed By The Supreme Court of Texas",
+            "Special Court of Review,? Appointed by the (Texas Supreme Court|Supreme Court of Texas)",
+            "^Court of Review,? (Appointed )?Court$$"
         ],
         "system": "state",
         "type": "appellate"
@@ -63613,7 +63999,7 @@
         "notes": "",
         "regex": [
             "United States District Court",
-            "District Court",
+            "^District Court$$",
             "District Court United States"
         ],
         "system": "federal",
@@ -63805,7 +64191,8 @@
         ],
         "examples": [
             "United States District Court District of Utah Central Division",
-            "United States District Court In And For The District of Utah Northern Division"
+            "United States District Court In And For The District of Utah Northern Division",
+            "United States District Court, D. Utah"
         ],
         "id": "utd",
         "level": "",
@@ -63818,7 +64205,8 @@
             "${usdc} Utah",
             "${usdc} In And For The District of Utah Northern Division",
             "U S District Court For The States of Utah Central Div",
-            "${usdc} Central District of Utah"
+            "${usdc} Central District of Utah",
+            "United States District Court,? D[.,:]? ?Utah"
         ],
         "system": "federal",
         "type": "trial"
@@ -63926,7 +64314,9 @@
                 "start": "1791-03-02"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, D. Vermont"
+        ],
         "federal_circuit": 1,
         "id": "vtd",
         "level": "",
@@ -63934,7 +64324,8 @@
         "name": "District Court, D. Vermont",
         "regex": [
             "${usdc} ${d} ${vt}",
-            "${usdc} ${vt} ${d}"
+            "${usdc} ${vt} ${d}",
+            "United States District Court,? D[.,:]? ?Vermont"
         ],
         "system": "federal",
         "type": "trial"
@@ -64034,7 +64425,10 @@
                 "start": "1977-01-01"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, Virgin Islands",
+            "United States District Court, D. Virgin Islands"
+        ],
         "id": "vid",
         "level": "",
         "location": "Virgin Islands",
@@ -64050,7 +64444,8 @@
             "Virgin Islands District Court",
             "United States District Court For The District of Tthe Virgin Islands",
             "Districo Couro Virgin Islands Appelate Division D St Thomas",
-            "District of The Virgin Islands St Thomas Division"
+            "District of The Virgin Islands St Thomas Division",
+            "United States District Court,? (D\\.? ?)?Virgin Islands"
         ],
         "system": "federal",
         "type": "trial"
@@ -64159,7 +64554,7 @@
         "location": "Virgin Islands",
         "name": "United States Bankruptcy Court, D. Virgin Islands",
         "regex": [
-            "${usdc} {d} Virgin Islands",
+            "${usdc} ${d} Virgin Islands",
             "${usbcd} (the)? ?Virgin Islands",
             "District Court of The Virgin Islands"
         ],
@@ -64253,7 +64648,8 @@
         "examples": [
             "United States District Court Eastern of Virginia Norfolk Division",
             "United States District Court For The Eastern Division of Virginia Richmond Division",
-            "District Court For The Eastern Division of Virginia Alexandria Division"
+            "District Court For The Eastern Division of Virginia Alexandria Division",
+            "United States District Court, E.D. Virginia"
         ],
         "id": "vaed",
         "level": "",
@@ -64271,7 +64667,8 @@
             "${usdc} Eastern of Virginia Norfolk Division",
             "${usdc} Eastern Division of Virginia Richmond Division",
             "${d} For The Eastern Division of ${va} Alexandria Division",
-            "District Court For The Eastern Division of Virginia Alexandria Division"
+            "District Court For The Eastern Division of Virginia Alexandria Division",
+            "United States District Court,? E\\.? ?D\\.? ?Virginia"
         ],
         "system": "federal",
         "type": "trial"
@@ -64288,7 +64685,8 @@
         ],
         "examples": [
             "United States District Court For The Western Division of Virginia",
-            "United States District Court Virginia Roanoke Division"
+            "United States District Court Virginia Roanoke Division",
+            "United States District Court, W.D. Virginia"
         ],
         "id": "vawd",
         "level": "",
@@ -64299,7 +64697,8 @@
             "${usdc} ${wd} ${va}",
             "United States District Court For The Western Division of Virginia",
             "United States District Court Virginia Roanoke Division",
-            "United States District Court W D Virginia Charlotte Division"
+            "United States District Court W D Virginia Charlotte Division",
+            "United States District Court,? W\\.? ?D\\.? ?Virginia"
         ],
         "system": "federal",
         "type": "trial"
@@ -67311,7 +67710,8 @@
             }
         ],
         "examples": [
-            "Before The Judicial Panel On Multidistrict Litigation"
+            "Before The Judicial Panel On Multidistrict Litigation",
+            "United States Judicial Panel on Multidistrict Litigation. Central District of California Southern District of New York"
         ],
         "id": "jpml",
         "level": "ljc",
@@ -67322,7 +67722,8 @@
             "United States Judicial Panel on Multidistrict Litigation",
             "Before The Judicial Panel On Multidistrict Litigation",
             "Judicial Panel On Multidistrict Litigation",
-            "Judicial Panel On Multidistrict Litigation Western District of Oklahoma"
+            "Judicial Panel On Multidistrict Litigation Western District of Oklahoma",
+            "United States Judicial Panel\\b.*"
         ],
         "system": "federal",
         "type": "special"
@@ -67570,21 +67971,24 @@
                 "start": "1905-03-02"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, E.D. Washington"
+        ],
         "id": "waed",
         "level": "gjc",
         "location": "Washington",
         "name": "District Court, E.D. Washington",
         "parent": "usdistct",
         "regex": [
-            "{usdc} ${ed} Wash(ington)?",
+            "${usdc} ${ed} Wash(ington)?",
             "District Court E D Washington",
             "U S District Court For The Eastern District of Washington Northern Division",
             "United States District Court For The Eastern District Washington",
             "United States District Court For The Eastern District of Washington",
             "District Court of The United States E D Washington S D",
             "United States District Court For The Eastern Division of Washington",
-            "District Court of The United States For The Eastern District of Washington Northern"
+            "District Court of The United States For The Eastern District of Washington Northern",
+            "United States District Court,? E\\.? ?D\\.? ?Washington"
         ],
         "system": "federal",
         "type": "trial"
@@ -67602,7 +68006,8 @@
         "examples": [
             "United States District Court Western Distict of Washington At Seattle",
             "United States District Court For The Western Division of Washington",
-            "United States District Court Westhern District"
+            "United States District Court Westhern District",
+            "United States District Court, W.D. Washington"
         ],
         "id": "wawd",
         "level": "",
@@ -67615,7 +68020,8 @@
             "United States District Court For The Western Division of Washington",
             "District Court W Washington S D",
             "United States District Court Westhern District",
-            "${usdc} ${wd} Wash(ington)"
+            "${usdc} ${wd} Wash(ington)",
+            "United States District Court,? W\\.? ?D\\.? ?Washington"
         ],
         "system": "federal",
         "type": "trial"
@@ -68151,7 +68557,8 @@
             }
         ],
         "examples": [
-            "United States District Court District of Columbia"
+            "United States District Court District of Columbia",
+            "United States District Court, District of Columbia"
         ],
         "id": "dcd",
         "level": "",
@@ -68172,7 +68579,8 @@
             "${usdc} For The Central District of Columbia",
             "United States District Court For The District Central of District of Columbia",
             "${usdc} Court For The District Central of District of Columbia",
-            "United States District Court for the District of D.C."
+            "United States District Court for the District of D.C.",
+            "United States District Court,? District of Columbia"
         ],
         "system": "federal",
         "type": "trial"
@@ -68682,7 +69090,8 @@
             }
         ],
         "examples": [
-            "U S Court of Appeals For The Armed Forces"
+            "U S Court of Appeals For The Armed Forces",
+            "U.S. Court of Appeals for the Armed Forces"
         ],
         "id": "armfor",
         "level": "iac",
@@ -68690,7 +69099,8 @@
         "name": "United States Court of Appeals For The Armed Forces",
         "name_abbreviation": "U.S. Ct. of App. For The Armed Forces",
         "regex": [
-            "${uscoa} Armed Forces"
+            "${uscoa} Armed Forces",
+            "U\\.? ?S\\.? Court of Appeals for the Armed Forces"
         ],
         "system": "federal",
         "type": "special"
@@ -68886,7 +69296,8 @@
             }
         ],
         "examples": [
-            "FOREIGN INTELLIGENCE SURVEILLANCE COURT"
+            "FOREIGN INTELLIGENCE SURVEILLANCE COURT",
+            "United States Foreign Intelligence Surveillance Court"
         ],
         "id": "fisc",
         "level": "ljc",
@@ -68920,7 +69331,7 @@
         "name_abbreviation": "U.S. Foreign Intel. Surveil. Ct.",
         "notes": "See: https://en.wikipedia.org/wiki/United_States_Foreign_Intelligence_Surveillance_Court",
         "regex": [
-            "United States Foreign Intelligence Surveillance Court ?(of Review)?",
+            "United States Foreign Intelligence Surveillance Court of Review",
             "United States District Court For The Foreign Intelligence Surveillance",
             "FOREIGN INTELLIGENCE SURVEILLANCE COURT OF REVIEW"
         ],
@@ -69080,7 +69491,8 @@
             }
         ],
         "examples": [
-            "United States District Court N D West Virginia Wheeling Division"
+            "United States District Court N D West Virginia Wheeling Division",
+            "United States District Court, N.D. West Virginia"
         ],
         "id": "wvnd",
         "level": "",
@@ -69090,7 +69502,8 @@
         "regex": [
             "${nd} ${wv}",
             "${usdc} ${nd} ${wv}",
-            "${usdc} N D ${wv} ?(Wheeling Division)?"
+            "${usdc} N D ${wv} ?(Wheeling Division)?",
+            "United States District Court,? N\\.? ?D\\.? ?West Virginia"
         ],
         "system": "federal",
         "type": "trial"
@@ -69106,7 +69519,8 @@
             }
         ],
         "examples": [
-            "United States District Court S D W Va Huntington Division"
+            "United States District Court S D W Va Huntington Division",
+            "United States District Court, S.D. West Virginia"
         ],
         "id": "wvsd",
         "level": "",
@@ -69117,7 +69531,8 @@
             "${sd} ${wv}",
             "${usdc} ${sd} ${wv}",
             "United States District Court For The Southern West Virginia",
-            "United States District Court S D W Va Huntington Division"
+            "United States District Court S D W Va Huntington Division",
+            "United States District Court,? S\\.? ?D\\.? ?West Virginia"
         ],
         "system": "federal",
         "type": "trial"
@@ -69158,12 +69573,16 @@
                 "start": "2022-07-01"
             }
         ],
-        "examples": [],
+        "examples": [
+            "West Virginia Intermediate Court of Appeals"
+        ],
         "id": "wvactapp",
         "level": "iac",
         "location": "West Virginia",
         "name": "Intermediate Court of Appeals of West Virginia",
-        "regex": [],
+        "regex": [
+            "West Virginia Intermediate Court of Appeals"
+        ],
         "system": "state",
         "type": "appellate"
     },
@@ -69364,7 +69783,8 @@
             }
         ],
         "examples": [
-            "United States District Court E E Wisconsin"
+            "United States District Court E E Wisconsin",
+            "United States District Court, E.D. Wisconsin"
         ],
         "id": "wied",
         "level": "",
@@ -69375,7 +69795,8 @@
             "${ed} Wisconsin",
             "${usdc} ${ed} ${wi}",
             "United States District Court E E Wisconsin",
-            "United States District Court For The Eastern Division of Wisconsin"
+            "United States District Court For The Eastern Division of Wisconsin",
+            "United States District Court,? E\\.? ?D\\.? ?Wisconsin"
         ],
         "system": "federal",
         "type": "trial"
@@ -69390,7 +69811,9 @@
                 "start": "1870-06-30"
             }
         ],
-        "examples": [],
+        "examples": [
+            "United States District Court, W.D. Wisconsin"
+        ],
         "id": "wiwd",
         "level": "",
         "location": "Wisconsin",
@@ -69398,7 +69821,8 @@
         "parent": "usdistct",
         "regex": [
             "${wd} Wisconsin",
-            "${usdc} ${wd} ${wi}"
+            "${usdc} ${wd} ${wi}",
+            "United States District Court,? W\\.? ?D\\.? ?Wisconsin"
         ],
         "system": "federal",
         "type": "trial"
@@ -69646,7 +70070,8 @@
             }
         ],
         "examples": [
-            "United States District Court District of Wyoming"
+            "United States District Court District of Wyoming",
+            "United States District Court, D. Wyoming"
         ],
         "id": "wyd",
         "level": "gjc",
@@ -69655,7 +70080,8 @@
         "regex": [
             "${d} D ${wy}",
             "${usdc} ${wy}",
-            "${usdc} ${d} ${wy}"
+            "${usdc} ${d} ${wy}",
+            "United States District Court,? D[.,:]? ?Wyoming"
         ],
         "system": "federal",
         "type": "trial"
@@ -69790,7 +70216,7 @@
     {
         "active": false,
         "citation_string": "B.P.A.I.",
-        "court_url": null,
+        "court_url": "",
         "dates": [
             {
                 "end": "2012-09-15",
@@ -69817,5 +70243,36 @@
         ],
         "system": "federal",
         "type": "appellate"
+    },
+    {
+        "active": true,
+        "citation_string": "CBCA",
+        "court_url": "https://www.cbca.gov/",
+        "dates": [
+            {
+                "end": null,
+                "start": "2007-01-06"
+            }
+        ],
+        "examples": [
+            "CBCA",
+            "C.B.C.A.",
+            "Civilian Board of Contract Appeals",
+            "U.S. Civilian Board of Contract Appeals",
+            "United States Civilian Board of Contract Appeals"
+        ],
+        "id": "cbca",
+        "level": "ljc",
+        "location": "Washington D.C.",
+        "name": "Civilian Board of Contract Appeals",
+        "name_abbreviation": "CBCA",
+        "notes": "Administrative board within the General Services Administration that hears Contract Disputes Act appeals between contractors and civilian executive agencies; established January 6, 2007 by section 847 of Pub. L. 109-163, replacing the boards of contract appeals of GSA (GSBCA) and the Departments of Agriculture, Energy, Housing and Urban Development, Interior, Labor, Transportation, and Veterans Affairs",
+        "regex": [
+            "CBCA",
+            "C\\.B\\.C\\.A\\.",
+            "(${usa} ?)?Civilian Board of Contract Appeals"
+        ],
+        "system": "federal",
+        "type": "special"
     }
 ]

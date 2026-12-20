@@ -10,17 +10,45 @@
 - Fix `type` for 48 federal district courts mislabeled "appellate" #136
 - Fix date errors for njd, ncd, and wvad; replace empty-string dates (scd, mdch) that made `find_court` raise `ValueError` when called with `date_found` #136
 - Fix `citation_string` for six federal district courts (nyed, mdd, mnd, pamd, wvsd, nmid) #136
--
+- Add the Caselaw Access Project name "Delaware Court of General Sessions" for `delgensess` (from #17, thanks @4ndygu)
 
 
 ## Current Version
+
+- 0.10.29 (2026-12-08)
+
+- Add the court names printed in West reporters for `armfor`, `mdctspecapp` (Appellate Court of Maryland), `wvactapp`, `flsb`, `almb`, `cherokee`, `navajo`, `echerkokee`, `echerokeect`, `mohegangct`, `texbizct`, `njsuper` (Law and Chancery Divisions) and `jpml` (with the districts printed after its name)
+- Add `odawact`, the Little Traverse Bay Bands of Odawa Indians Tribal Court
+- Add the names printed in West reporters for `texreview` and `oklajeap`, and district courts printed with `D,` or `D:` for `D.`
+- `usdistct` no longer matches the words "District Court" inside a longer court name, and `fiscr` no longer matches the Foreign Intelligence Surveillance Court's own name
+
+## Past Versions
+
+- 0.10.28 (2026-11-28)
+
+- Add PR template with AI disclosure section #148
+- Fix `type` for 48 federal district courts mislabeled "appellate" #136
+- Fix six regexes with malformed template placeholders (kanctapp, lactapp, masssuperct, txsd, vib, waed); add a test that rejects unsubstituted `{var}`/`{$var}` templates #132
+- Fix date errors for njd, ncd, and wvad; replace empty-string dates (scd, mdch) that made `find_court` raise `ValueError` when called with `date_found` #136
+- Fix `citation_string` for six federal district courts (nyed, mdd, mnd, pamd, wvsd, nmid) #136
+- Fix `appeal_to` references of `delaldct`, `alajudct`, and `ca11`.
+- Test correctness of references in `appeal_to` and `parent` fields.
+- Give rudimentary type hints to all functions.
+- Verify the structure of `courts.json` by checking it against `courts_db.models.CourtDict`.
+- Fix "no changes" label handling for `CHANGES.md`
+- Address outliers in the `courts.json` data structure #154
+- Drop support for Python 3.9 and 3.10, which are EOL (3.9 is no longer available on GitHub's ubuntu-latest runners), and add support for Python 3.14 #168
+- Add the Civilian Board of Contract Appeals (`cbca`) #166
+- Add California Court of Appeal, Fourth Appellate District divisions `calctapp4d1`, `calctapp4d2` and `calctapp4d3` #163
+- Add Texas Board of Disciplinary Appeals (`txboda`) #110
+- Publish to PyPI with trusted publishing instead of an API token. #171
+- Match `ca11` when its name is printed with a comma, e.g. "United States Court of Appeals, Eleventh Circuit"
+- Match every current federal district court as reporters print it, e.g. "United States District Court, N.D. California". These matched the generic `usdistct`, alone or with the district court.
 
 - 0.10.27 (2026-03-25)
 
 - Adds fla 6th district court of appeals
 - Add USPTO administrative bodies (TTAB and PTAB)
-
-## Past Versions
 
 - 0.10.26 (2025-08-27): various improvements to courts-db
 
