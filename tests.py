@@ -203,6 +203,25 @@ class DataTest(CourtsDBTestCase):
             msg="Courts not found",
         )
 
+    def test_exact_name_fallback_uses_the_courts_location(self):
+        examples = (
+            (
+                "U.S. Circuit Court District of Albemarle (North Carolina)",
+                "North Carolina",
+                "circtdalb",
+            ),
+            ("Muscogee (Creek) Nation Supreme Court", "Oklahoma", "muscogee"),
+        )
+        for name, location, court_id in examples:
+            with self.subTest(court_id=court_id):
+                self.assertEqual(find_court(name), [court_id])
+                self.assertEqual(
+                    find_court(name, location=location), [court_id]
+                )
+                self.assertEqual(
+                    find_court(name, location="Washington D.C."), []
+                )
+
 
 class ExamplesTest(CourtsDBTestCase):
     def test_all_non_bankruptcy_examples(self):

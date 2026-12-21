@@ -11,6 +11,7 @@
 - Fix date errors for njd, ncd, and wvad; replace empty-string dates (scd, mdch) that made `find_court` raise `ValueError` when called with `date_found` #136
 - Fix `citation_string` for six federal district courts (nyed, mdd, mnd, pamd, wvsd, nmid) #136
 - Add the Caselaw Access Project name "Delaware Court of General Sessions" for `delgensess` (from #17, thanks @4ndygu)
+- Apply the location filter to each court when matching by exact name.
 
 
 ## Current Version
