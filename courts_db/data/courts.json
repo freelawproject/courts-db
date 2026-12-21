@@ -889,7 +889,7 @@
         ],
         "division_type": "county",
         "examples": [],
-        "id": "azsuperct",
+        "id": "arizsuper",
         "jurisdiction": "A.Z.",
         "level": "gjc",
         "location": "Arizona",
@@ -39790,7 +39790,7 @@
         "examples": [
             "Supreme Court of The Commonwealth of The Northern Mariana Islands"
         ],
-        "id": "nmi",
+        "id": "nmariana",
         "level": "colr",
         "location": "Northern Mariana Islands",
         "locations": 1,
