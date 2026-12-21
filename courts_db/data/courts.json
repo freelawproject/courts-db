@@ -567,7 +567,7 @@
     {
         "appeal_to": "ca11",
         "citation_string": "S.D. Ala.",
-        "court_url": "http://www.als.uscourts.gov/",
+        "court_url": "https://www.alsd.uscourts.gov/",
         "dates": [
             {
                 "end": null,
@@ -4151,7 +4151,8 @@
         "examples": [
             "Court of General Sessions of The Peace And Jail Delivery of Delaware",
             "Court of General Sessions of The Peace And Jail Delivery of Delaware Kent County",
-            "Court of General Sessions of Delaware Kent County"
+            "Court of General Sessions of Delaware Kent County",
+            "Delaware Court of General Sessions"
         ],
         "id": "delgensess",
         "jurisdiction": "D.E.",
@@ -4162,6 +4163,7 @@
         "regex": [
             "Court of General Sessions of The Peace And Jail Delivery of Delaware",
             "Court of General Sessions of Delaware",
+            "Delaware Court of General Sessions",
             "Court of Quarter Sessions.* Delaware",
             "Court of General Sessions New Castle Delaware",
             "Court of General Sessions of The Peace And Jail Delivery of Delaware Kent County",
@@ -24724,7 +24726,7 @@
     {
         "case_types": [],
         "citation_string": "D.N.M.",
-        "court_url": "http://www.nmcourt.fed.us/web/DCDOCS/dcindex.html",
+        "court_url": "https://www.nmd.uscourts.gov/",
         "dates": [
             {
                 "end": null,
@@ -53245,7 +53247,7 @@
     {
         "case_types": [],
         "citation_string": "W.D. Okla.",
-        "court_url": "http://www.uscourts.gov/",
+        "court_url": "https://www.okwd.uscourts.gov/",
         "dates": [
             {
                 "end": null,
