@@ -11,6 +11,8 @@
 - Fix date errors for njd, ncd, and wvad; replace empty-string dates (scd, mdch) that made `find_court` raise `ValueError` when called with `date_found` #136
 - Fix `citation_string` for six federal district courts (nyed, mdd, mnd, pamd, wvsd, nmid) #136
 - Add the Caselaw Access Project name "Delaware Court of General Sessions" for `delgensess` (from #17, thanks @4ndygu)
+- Match Pennsylvania county courts named as "Court of Common Pleas of Cumberland County", with an optional state name and selected division names, and the Ohio and New Jersey courts that share a county name
+- Fix the spelling of Allegheny County in the name and citation string of `pactcomplallegh`
 
 
 ## Current Version

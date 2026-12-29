@@ -22155,7 +22155,8 @@
             }
         ],
         "examples": [
-            "Court of Common Pleas of New Jersey Gloucester County"
+            "Court of Common Pleas of New Jersey Gloucester County",
+            "Court of Common Pleas of Mercer County, New Jersey"
         ],
         "id": "njctcompl",
         "level": "",
@@ -22168,7 +22169,8 @@
             "Court of Common Pleas of New Jersey ${bw} County",
             "Union County Court of Common Pleas",
             "Warren County Court of Common Pleas",
-            "Mercer County Court of Common Pleas"
+            "Mercer County Court of Common Pleas",
+            "Court of Common Pleas of (Mercer|Union|Warren) County(,? (${nj}|N\\. ?J\\.))?${ccp_end}"
         ],
         "system": "state",
         "type": null
@@ -40087,7 +40089,8 @@
             }
         ],
         "examples": [
-            "Adams County Court of Common Pleas"
+            "Adams County Court of Common Pleas",
+            "Court of Common Pleas of Adams County, Ohio"
         ],
         "id": "ohctcompladams",
         "jurisdiction": "O.H.",
@@ -40097,7 +40100,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Adams County Court of Common Pleas"
+            "Adams County Court of Common Pleas",
+            "Court of Common Pleas of Adams County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -40321,7 +40325,8 @@
             }
         ],
         "examples": [
-            "Butler County Court of Common Pleas"
+            "Butler County Court of Common Pleas",
+            "Court of Common Pleas of Butler County, Ohio"
         ],
         "id": "ohctcomplbutler",
         "jurisdiction": "O.H.",
@@ -40331,7 +40336,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Butler County Court of Common Pleas"
+            "Butler County Court of Common Pleas",
+            "Court of Common Pleas of Butler County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -40481,7 +40487,8 @@
             }
         ],
         "examples": [
-            "Clinton County Court of Common Pleas"
+            "Clinton County Court of Common Pleas",
+            "Court of Common Pleas of Clinton County, Ohio"
         ],
         "id": "ohctcomplclinto",
         "jurisdiction": "O.H.",
@@ -40491,7 +40498,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Clinton County Court of Common Pleas"
+            "Clinton County Court of Common Pleas",
+            "Court of Common Pleas of Clinton County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -40560,7 +40568,8 @@
         ],
         "examples": [
             "Franklin County Court of Common Pleas",
-            "Court of Common Pleas of Ohio, Franklin County, Civil Division"
+            "Court of Common Pleas of Ohio, Franklin County, Civil Division",
+            "Court of Common Pleas of Franklin County, Ohio"
         ],
         "id": "ohctcomplfrankl",
         "jurisdiction": "O.H.",
@@ -40571,7 +40580,8 @@
         "parent": "ohioctcompl",
         "regex": [
             "Franklin County Court of Common Pleas",
-            "Court of Common Pleas of Ohio, Franklin County, Civil Division"
+            "Court of Common Pleas of Ohio, Franklin County, Civil Division",
+            "Court of Common Pleas of Franklin County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -40615,7 +40625,8 @@
             }
         ],
         "examples": [
-            "Crawford County Court of Common Pleas"
+            "Crawford County Court of Common Pleas",
+            "Court of Common Pleas of Crawford County, Ohio"
         ],
         "id": "ohctcomplcrawfo",
         "jurisdiction": "O.H.",
@@ -40625,7 +40636,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Crawford County Court of Common Pleas"
+            "Crawford County Court of Common Pleas",
+            "Court of Common Pleas of Crawford County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -40721,7 +40733,8 @@
             }
         ],
         "examples": [
-            "Delaware County Court of Common Pleas"
+            "Delaware County Court of Common Pleas",
+            "Court of Common Pleas of Delaware County, Ohio"
         ],
         "id": "ohctcompldelawa",
         "jurisdiction": "O.H.",
@@ -40731,7 +40744,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Delaware County Court of Common Pleas"
+            "Delaware County Court of Common Pleas",
+            "Court of Common Pleas of Delaware County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -40747,7 +40761,8 @@
             }
         ],
         "examples": [
-            "Erie County Court of Common Pleas"
+            "Erie County Court of Common Pleas",
+            "Court of Common Pleas of Erie County, Ohio"
         ],
         "id": "ohctcomplerie",
         "jurisdiction": "O.H.",
@@ -40757,7 +40772,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Erie County Court of Common Pleas"
+            "Erie County Court of Common Pleas",
+            "Court of Common Pleas of Erie County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -40799,7 +40815,8 @@
             }
         ],
         "examples": [
-            "Fayette County Court of Common Pleas"
+            "Fayette County Court of Common Pleas",
+            "Court of Common Pleas of Fayette County, Ohio"
         ],
         "id": "ohctcomplfayett",
         "jurisdiction": "O.H.",
@@ -40809,7 +40826,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Fayette County Court of Common Pleas"
+            "Fayette County Court of Common Pleas",
+            "Court of Common Pleas of Fayette County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -40825,7 +40843,8 @@
             }
         ],
         "examples": [
-            "Fulton County Court of Common Pleas"
+            "Fulton County Court of Common Pleas",
+            "Court of Common Pleas of Fulton County, Ohio"
         ],
         "id": "ohctcomplfulton",
         "jurisdiction": "O.H.",
@@ -40835,7 +40854,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Fulton County Court of Common Pleas"
+            "Fulton County Court of Common Pleas",
+            "Court of Common Pleas of Fulton County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -40955,7 +40975,8 @@
             }
         ],
         "examples": [
-            "Greene County Court of Common Pleas"
+            "Greene County Court of Common Pleas",
+            "Court of Common Pleas of Greene County, Ohio"
         ],
         "id": "ohctcomplgreene",
         "jurisdiction": "O.H.",
@@ -40965,7 +40986,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Greene County Court of Common Pleas"
+            "Greene County Court of Common Pleas",
+            "Court of Common Pleas of Greene County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -41242,7 +41264,8 @@
             }
         ],
         "examples": [
-            "Jefferson County Court of Common Pleas"
+            "Jefferson County Court of Common Pleas",
+            "Court of Common Pleas of Jefferson County, Ohio"
         ],
         "id": "ohctcompljeffer",
         "jurisdiction": "O.H.",
@@ -41252,7 +41275,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Jefferson County Court of Common Pleas"
+            "Jefferson County Court of Common Pleas",
+            "Court of Common Pleas of Jefferson County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -41321,7 +41345,8 @@
         ],
         "examples": [
             "Lawrence County Court of Common Pleas",
-            "Lawrence County Common Pleas Court"
+            "Lawrence County Common Pleas Court",
+            "Court of Common Pleas of Lawrence County, Ohio"
         ],
         "id": "ohctcompllawren",
         "jurisdiction": "O.H.",
@@ -41332,7 +41357,8 @@
         "parent": "ohioctcompl",
         "regex": [
             "Lawrence County Court of Common Pleas",
-            "Lawrence County Common Pleas Court"
+            "Lawrence County Common Pleas Court",
+            "Court of Common Pleas of Lawrence County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -41582,7 +41608,8 @@
             }
         ],
         "examples": [
-            "Mercer County Court of Common Pleas"
+            "Mercer County Court of Common Pleas",
+            "Court of Common Pleas of Mercer County, Ohio"
         ],
         "id": "ohctcomplmercer",
         "jurisdiction": "O.H.",
@@ -41593,7 +41620,8 @@
         "parent": "ohioctcompl",
         "regex": [
             "Mercer County Court of Common Pleas",
-            "Mercer County Criminal Court"
+            "Mercer County Criminal Court",
+            "Court of Common Pleas of Mercer County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -41635,7 +41663,8 @@
             }
         ],
         "examples": [
-            "Monroe County Court of Common Pleas"
+            "Monroe County Court of Common Pleas",
+            "Court of Common Pleas of Monroe County, Ohio"
         ],
         "id": "ohctcomplmonroe",
         "jurisdiction": "O.H.",
@@ -41645,7 +41674,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Monroe County Court of Common Pleas"
+            "Monroe County Court of Common Pleas",
+            "Court of Common Pleas of Monroe County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -41661,7 +41691,8 @@
             }
         ],
         "examples": [
-            "Montgomery County Court of Common Pleas"
+            "Montgomery County Court of Common Pleas",
+            "Court of Common Pleas of Montgomery County, Ohio"
         ],
         "id": "ohctcomplmontgo",
         "jurisdiction": "O.H.",
@@ -41671,7 +41702,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Montgomery County Court of Common Pleas"
+            "Montgomery County Court of Common Pleas",
+            "Court of Common Pleas of Montgomery County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -41869,7 +41901,8 @@
             }
         ],
         "examples": [
-            "Pike County Court of Common Pleas"
+            "Pike County Court of Common Pleas",
+            "Court of Common Pleas of Pike County, Ohio"
         ],
         "id": "ohctcomplpike",
         "jurisdiction": "O.H.",
@@ -41879,7 +41912,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Pike County Court of Common Pleas"
+            "Pike County Court of Common Pleas",
+            "Court of Common Pleas of Pike County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -42260,7 +42294,8 @@
             }
         ],
         "examples": [
-            "Union County Court of Common Pleas"
+            "Union County Court of Common Pleas",
+            "Court of Common Pleas of Union County, Ohio"
         ],
         "id": "ohctcomplunion",
         "jurisdiction": "O.H.",
@@ -42270,7 +42305,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Union County Court of Common Pleas"
+            "Union County Court of Common Pleas",
+            "Court of Common Pleas of Union County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -42338,7 +42374,8 @@
             }
         ],
         "examples": [
-            "Warren County Court of Common Pleas"
+            "Warren County Court of Common Pleas",
+            "Court of Common Pleas of Warren County, Ohio"
         ],
         "id": "ohctcomplwarren",
         "jurisdiction": "O.H.",
@@ -42348,7 +42385,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Warren County Court of Common Pleas"
+            "Warren County Court of Common Pleas",
+            "Court of Common Pleas of Warren County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -42364,7 +42402,8 @@
             }
         ],
         "examples": [
-            "Washington County Court of Common Pleas"
+            "Washington County Court of Common Pleas",
+            "Court of Common Pleas of Washington County, Ohio"
         ],
         "id": "ohctcomplwashin",
         "jurisdiction": "O.H.",
@@ -42374,7 +42413,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Washington County Court of Common Pleas"
+            "Washington County Court of Common Pleas",
+            "Court of Common Pleas of Washington County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -42390,7 +42430,8 @@
             }
         ],
         "examples": [
-            "Wayne County Court of Common Pleas"
+            "Wayne County Court of Common Pleas",
+            "Court of Common Pleas of Wayne County, Ohio"
         ],
         "id": "ohctcomplwayne",
         "jurisdiction": "O.H.",
@@ -42400,7 +42441,8 @@
         "notes": "",
         "parent": "ohioctcompl",
         "regex": [
-            "Wayne County Court of Common Pleas"
+            "Wayne County Court of Common Pleas",
+            "Court of Common Pleas of Wayne County(,? (${oh}))?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55041,7 +55083,8 @@
         ],
         "examples": [
             "Adams County Court of Common Pleas",
-            "Adams County of Common Pleas"
+            "Adams County of Common Pleas",
+            "Court of Common Pleas of Adams County, Pennsylvania"
         ],
         "id": "pactcompladams",
         "jurisdiction": "P.A.",
@@ -55052,14 +55095,15 @@
         "parent": "pactcompl",
         "regex": [
             "Adams County Court of Common Pleas",
-            "Adams County of Common Pleas"
+            "Adams County of Common Pleas",
+            "Court of Common Pleas of Adams County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
     },
     {
         "case_types": [],
-        "citation_string": "Alleghany Cty. Ct. Cmn. Pleas",
+        "citation_string": "Allegheny Cty. Ct. Cmn. Pleas",
         "court_url": "",
         "dates": [
             {
@@ -55071,13 +55115,17 @@
             "Alleghany County Court of Common Pleas",
             "Allegheny County Court",
             "Allegheny County Court of Common Pleas",
-            "Alleghany County District Court"
+            "Alleghany County District Court",
+            "Court of Common Pleas of Allegheny County, Pennsylvania",
+            "Court of Common Pleas of Allegheny County, Criminal Division",
+            "Court of Common Pleas of Allegheny County Civil Division",
+            "Court of Common Pleas of Allegheny County"
         ],
         "id": "pactcomplallegh",
         "jurisdiction": "P.A.",
         "level": "gjc",
         "location": "Pennsylvania",
-        "name": "Alleghany County Court of Common Pleas",
+        "name": "Allegheny County Court of Common Pleas",
         "notes": "",
         "parent": "pactcompl",
         "regex": [
@@ -55086,7 +55134,8 @@
             "Allegheny County Court of Common Pleas",
             "Alleghany County District Court",
             "Allegheny County Commonwealth Court",
-            "Allegheny County Criminal Court"
+            "Allegheny County Criminal Court",
+            "Court of Common Pleas of Allegheny County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55102,7 +55151,8 @@
             }
         ],
         "examples": [
-            "Armstrong County Court of Common Pleas"
+            "Armstrong County Court of Common Pleas",
+            "Court of Common Pleas of Armstrong County"
         ],
         "id": "pactcomplarmstr",
         "jurisdiction": "P.A.",
@@ -55112,7 +55162,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Armstrong County Court of Common Pleas"
+            "Armstrong County Court of Common Pleas",
+            "Court of Common Pleas of Armstrong County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55129,7 +55180,8 @@
         ],
         "examples": [
             "Beaver County Court of Common Pleas",
-            "Beaver County of Common Pleas"
+            "Beaver County of Common Pleas",
+            "Court of Common Pleas of Beaver County"
         ],
         "id": "pactcomplbeaver",
         "jurisdiction": "P.A.",
@@ -55140,7 +55192,8 @@
         "parent": "pactcompl",
         "regex": [
             "Beaver County Court of Common Pleas",
-            "Beaver County of Common Pleas"
+            "Beaver County of Common Pleas",
+            "Court of Common Pleas of Beaver County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55156,7 +55209,8 @@
             }
         ],
         "examples": [
-            "Bedford County Court of Common Pleas"
+            "Bedford County Court of Common Pleas",
+            "Court of Common Pleas of Bedford County"
         ],
         "id": "pactcomplbedfor",
         "jurisdiction": "P.A.",
@@ -55166,7 +55220,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Bedford County Court of Common Pleas"
+            "Bedford County Court of Common Pleas",
+            "Court of Common Pleas of Bedford County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55183,7 +55238,8 @@
         ],
         "examples": [
             "Berks County Court of Common Pleas",
-            "Berks County Court of Common Pleas"
+            "Berks County Court of Common Pleas",
+            "Court of Common Pleas of Berks County"
         ],
         "id": "pactcomplberks",
         "jurisdiction": "P.A.",
@@ -55194,7 +55250,8 @@
         "parent": "pactcompl",
         "regex": [
             "Berks County Court of Common Pleas",
-            "Berks County Court of Common Pleas"
+            "Berks County Court of Common Pleas",
+            "Court of Common Pleas of Berks County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55210,7 +55267,8 @@
             }
         ],
         "examples": [
-            "Blair County Court of Common Pleas"
+            "Blair County Court of Common Pleas",
+            "Court of Common Pleas of Blair County"
         ],
         "id": "pactcomplblair",
         "jurisdiction": "P.A.",
@@ -55220,7 +55278,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Blair County Court of Common Pleas"
+            "Blair County Court of Common Pleas",
+            "Court of Common Pleas of Blair County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55236,7 +55295,8 @@
             }
         ],
         "examples": [
-            "Bradford County Court of Common Pleas"
+            "Bradford County Court of Common Pleas",
+            "Court of Common Pleas of Bradford County"
         ],
         "id": "pactcomplbradfo",
         "jurisdiction": "P.A.",
@@ -55246,7 +55306,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Bradford County Court of Common Pleas"
+            "Bradford County Court of Common Pleas",
+            "Court of Common Pleas of Bradford County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55264,7 +55325,8 @@
         "examples": [
             "Bucks County Court of Common Pleas",
             "Buck County Court of Common Pleas",
-            "Buck County Court of Common Pleas"
+            "Buck County Court of Common Pleas",
+            "Court of Common Pleas of Bucks County"
         ],
         "id": "pactcomplbucks",
         "jurisdiction": "P.A.",
@@ -55275,7 +55337,8 @@
         "parent": "pactcompl",
         "regex": [
             "Bucks? County Court ?(of Common Pleas)?",
-            "Bucks County Criminal Court"
+            "Bucks County Criminal Court",
+            "Court of Common Pleas of Bucks County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55292,7 +55355,8 @@
         ],
         "examples": [
             "Butler County Court of Common Pleas",
-            "Butler County Court of Common Pleas"
+            "Butler County Court of Common Pleas",
+            "Court of Common Pleas of Butler County, Pennsylvania"
         ],
         "id": "pactcomplbutler",
         "jurisdiction": "P.A.",
@@ -55303,7 +55367,8 @@
         "parent": "pactcompl",
         "regex": [
             "Butler County Court of Common Pleas",
-            "Area One County Court"
+            "Area One County Court",
+            "Court of Common Pleas of Butler County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55319,7 +55384,8 @@
             }
         ],
         "examples": [
-            "Cambria County Court of Common Pleas"
+            "Cambria County Court of Common Pleas",
+            "Court of Common Pleas of Cambria County"
         ],
         "id": "pactcomplcambri",
         "jurisdiction": "P.A.",
@@ -55329,7 +55395,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Cambria County Court of Common Pleas"
+            "Cambria County Court of Common Pleas",
+            "Court of Common Pleas of Cambria County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55345,7 +55412,8 @@
             }
         ],
         "examples": [
-            "Cameron County Court of Common Pleas"
+            "Cameron County Court of Common Pleas",
+            "Court of Common Pleas of Cameron County"
         ],
         "id": "pactcomplcamero",
         "jurisdiction": "P.A.",
@@ -55355,7 +55423,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Cameron County Court of Common Pleas"
+            "Cameron County Court of Common Pleas",
+            "Court of Common Pleas of Cameron County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55371,7 +55440,8 @@
             }
         ],
         "examples": [
-            "Carbon County Court of Common Pleas"
+            "Carbon County Court of Common Pleas",
+            "Court of Common Pleas of Carbon County"
         ],
         "id": "pactcomplcarbon",
         "jurisdiction": "P.A.",
@@ -55381,7 +55451,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Carbon County Court of Common Pleas"
+            "Carbon County Court of Common Pleas",
+            "Court of Common Pleas of Carbon County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55397,7 +55468,8 @@
             }
         ],
         "examples": [
-            "Centre County Court of Common Pleas"
+            "Centre County Court of Common Pleas",
+            "Court of Common Pleas of Centre County"
         ],
         "id": "pactcomplcentre",
         "jurisdiction": "P.A.",
@@ -55409,7 +55481,8 @@
         "regex": [
             "Centre County Court of Common Pleas",
             "Centre County Court of Criminal Court",
-            "Centre County Criminal Court"
+            "Centre County Criminal Court",
+            "Court of Common Pleas of Centre County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55425,7 +55498,8 @@
             }
         ],
         "examples": [
-            "Chester County Court of Common Pleas"
+            "Chester County Court of Common Pleas",
+            "Court of Common Pleas of Chester County"
         ],
         "id": "pactcomplcheste",
         "jurisdiction": "P.A.",
@@ -55435,7 +55509,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Chester County Court of Common Pleas"
+            "Chester County Court of Common Pleas",
+            "Court of Common Pleas of Chester County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55451,7 +55526,8 @@
             }
         ],
         "examples": [
-            "Clarion County Court of Common Pleas"
+            "Clarion County Court of Common Pleas",
+            "Court of Common Pleas of Clarion County"
         ],
         "id": "pactcomplclario",
         "jurisdiction": "P.A.",
@@ -55461,7 +55537,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Clarion County Court of Common Pleas"
+            "Clarion County Court of Common Pleas",
+            "Court of Common Pleas of Clarion County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55477,7 +55554,8 @@
             }
         ],
         "examples": [
-            "Clearfield County Court of Common Pleas"
+            "Clearfield County Court of Common Pleas",
+            "Court of Common Pleas of Clearfield County"
         ],
         "id": "pactcomplclearf",
         "jurisdiction": "P.A.",
@@ -55487,7 +55565,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Clearfield County Court of Common Pleas"
+            "Clearfield County Court of Common Pleas",
+            "Court of Common Pleas of Clearfield County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55504,7 +55583,8 @@
         ],
         "examples": [
             "Clinton County Court of Common Pleas",
-            "Clinton County of Common Pleas"
+            "Clinton County of Common Pleas",
+            "Court of Common Pleas of Clinton County, Pennsylvania"
         ],
         "id": "pactcomplclinto",
         "jurisdiction": "P.A.",
@@ -55515,7 +55595,8 @@
         "parent": "pactcompl",
         "regex": [
             "Clinton County Court of Common Pleas",
-            "Clinton County of Common Pleas"
+            "Clinton County of Common Pleas",
+            "Court of Common Pleas of Clinton County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55531,7 +55612,8 @@
             }
         ],
         "examples": [
-            "Columbia County Court of Common Pleas"
+            "Columbia County Court of Common Pleas",
+            "Court of Common Pleas of Columbia County"
         ],
         "id": "pactcomplcolumb",
         "jurisdiction": "P.A.",
@@ -55541,7 +55623,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Columbia County Court of Common Pleas"
+            "Columbia County Court of Common Pleas",
+            "Court of Common Pleas of Columbia County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55557,7 +55640,8 @@
             }
         ],
         "examples": [
-            "Crawford County Court of Common Pleas"
+            "Crawford County Court of Common Pleas",
+            "Court of Common Pleas of Crawford County, Pennsylvania"
         ],
         "id": "pactcomplcrawfo",
         "jurisdiction": "P.A.",
@@ -55567,7 +55651,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Crawford County Court of Common Pleas"
+            "Crawford County Court of Common Pleas",
+            "Court of Common Pleas of Crawford County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55583,7 +55668,8 @@
             }
         ],
         "examples": [
-            "Cumberland County Court of Common Pleas"
+            "Cumberland County Court of Common Pleas",
+            "Court of Common Pleas of Cumberland County"
         ],
         "id": "pactcomplcumber",
         "jurisdiction": "P.A.",
@@ -55593,7 +55679,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Cumberland County Court of Common Pleas"
+            "Cumberland County Court of Common Pleas",
+            "Court of Common Pleas of Cumberland County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55609,7 +55696,8 @@
             }
         ],
         "examples": [
-            "Dauphin County Court of Common Pleas"
+            "Dauphin County Court of Common Pleas",
+            "Court of Common Pleas of Dauphin County"
         ],
         "id": "pactcompldauphi",
         "jurisdiction": "P.A.",
@@ -55619,7 +55707,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Dauphin County Court of Common Pleas"
+            "Dauphin County Court of Common Pleas",
+            "Court of Common Pleas of Dauphin County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55635,7 +55724,8 @@
             }
         ],
         "examples": [
-            "Delaware County Court of Common Pleas"
+            "Delaware County Court of Common Pleas",
+            "Court of Common Pleas of Delaware County, Pennsylvania"
         ],
         "id": "pactcompldelawa",
         "jurisdiction": "P.A.",
@@ -55645,7 +55735,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Delaware County Court of Common Pleas"
+            "Delaware County Court of Common Pleas",
+            "Court of Common Pleas of Delaware County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55661,7 +55752,8 @@
             }
         ],
         "examples": [
-            "Elk County Court of Common Pleas"
+            "Elk County Court of Common Pleas",
+            "Court of Common Pleas of Elk County"
         ],
         "id": "pactcomplelk",
         "jurisdiction": "P.A.",
@@ -55671,7 +55763,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Elk County Court of Common Pleas"
+            "Elk County Court of Common Pleas",
+            "Court of Common Pleas of Elk County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55688,7 +55781,8 @@
         ],
         "examples": [
             "Erie County Court Common Pleas",
-            "Erie County Court of Common Pleas"
+            "Erie County Court of Common Pleas",
+            "Court of Common Pleas of Erie County, Pennsylvania"
         ],
         "id": "pactcomplerie",
         "jurisdiction": "P.A.",
@@ -55699,7 +55793,8 @@
         "parent": "pactcompl",
         "regex": [
             "Erie County Court Common Pleas",
-            "Erie County Court of Common Pleas"
+            "Erie County Court of Common Pleas",
+            "Court of Common Pleas of Erie County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55716,7 +55811,8 @@
         ],
         "examples": [
             "Fayette County Court",
-            "Fayette County Court of Common Pleas"
+            "Fayette County Court of Common Pleas",
+            "Court of Common Pleas of Fayette County, Pennsylvania"
         ],
         "id": "pactcomplfayett",
         "jurisdiction": "P.A.",
@@ -55728,7 +55824,8 @@
         "regex": [
             "Fayette County Court",
             "Fayette County Court of Common Pleas",
-            "Fayette County Court of Criminal Court"
+            "Fayette County Court of Criminal Court",
+            "Court of Common Pleas of Fayette County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55744,7 +55841,8 @@
             }
         ],
         "examples": [
-            "Forest County Court of Common Pleas"
+            "Forest County Court of Common Pleas",
+            "Court of Common Pleas of Forest County"
         ],
         "id": "pactcomplforest",
         "jurisdiction": "P.A.",
@@ -55754,7 +55852,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Forest County Court of Common Pleas"
+            "Forest County Court of Common Pleas",
+            "Court of Common Pleas of Forest County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55770,7 +55869,8 @@
             }
         ],
         "examples": [
-            "Franklin County Court of Common Pleas"
+            "Franklin County Court of Common Pleas",
+            "Court of Common Pleas of Franklin County, Pennsylvania"
         ],
         "id": "pactcomplfrankl",
         "jurisdiction": "P.A.",
@@ -55780,7 +55880,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Franklin County Court of Common Pleas"
+            "Franklin County Court of Common Pleas",
+            "Court of Common Pleas of Franklin County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55797,7 +55898,8 @@
         ],
         "examples": [
             "Fulton County Court of Common Pleas",
-            "Fulton County Court of Common Pleas"
+            "Fulton County Court of Common Pleas",
+            "Court of Common Pleas of Fulton County, Pennsylvania"
         ],
         "id": "pactcomplfulton",
         "jurisdiction": "P.A.",
@@ -55808,7 +55910,8 @@
         "parent": "pactcompl",
         "regex": [
             "Fulton County Court of Common Pleas",
-            "Fulton County Court of Common Pleas"
+            "Fulton County Court of Common Pleas",
+            "Court of Common Pleas of Fulton County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55850,7 +55953,8 @@
             }
         ],
         "examples": [
-            "Greene County Court of Common Pleas"
+            "Greene County Court of Common Pleas",
+            "Court of Common Pleas of Greene County, Pennsylvania"
         ],
         "id": "pactcomplgreene",
         "jurisdiction": "P.A.",
@@ -55860,7 +55964,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Greene County Court of Common Pleas"
+            "Greene County Court of Common Pleas",
+            "Court of Common Pleas of Greene County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55902,7 +56007,8 @@
             }
         ],
         "examples": [
-            "Huntingdon County Court of Common Pleas"
+            "Huntingdon County Court of Common Pleas",
+            "Court of Common Pleas of Huntingdon County"
         ],
         "id": "pactcomplhuntin",
         "jurisdiction": "P.A.",
@@ -55912,7 +56018,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Huntingdon County Court of Common Pleas"
+            "Huntingdon County Court of Common Pleas",
+            "Court of Common Pleas of Huntingdon County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55928,7 +56035,8 @@
             }
         ],
         "examples": [
-            "Indiana County Court of Common Pleas"
+            "Indiana County Court of Common Pleas",
+            "Court of Common Pleas of Indiana County"
         ],
         "id": "pactcomplindian",
         "jurisdiction": "P.A.",
@@ -55938,7 +56046,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Indiana County Court of Common Pleas"
+            "Indiana County Court of Common Pleas",
+            "Court of Common Pleas of Indiana County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55954,7 +56063,8 @@
             }
         ],
         "examples": [
-            "Jefferson County Court of Common Pleas"
+            "Jefferson County Court of Common Pleas",
+            "Court of Common Pleas of Jefferson County, Pennsylvania"
         ],
         "id": "pactcompljeffer",
         "jurisdiction": "P.A.",
@@ -55964,7 +56074,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Jefferson County Court of Common Pleas"
+            "Jefferson County Court of Common Pleas",
+            "Court of Common Pleas of Jefferson County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -55980,7 +56091,8 @@
             }
         ],
         "examples": [
-            "Juniata County Court of Common Pleas"
+            "Juniata County Court of Common Pleas",
+            "Court of Common Pleas of Juniata County"
         ],
         "id": "pactcompljuniat",
         "jurisdiction": "P.A.",
@@ -55990,7 +56102,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Juniata County Court of Common Pleas"
+            "Juniata County Court of Common Pleas",
+            "Court of Common Pleas of Juniata County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56006,7 +56119,8 @@
             }
         ],
         "examples": [
-            "Lackawanna County Court of Common Pleas"
+            "Lackawanna County Court of Common Pleas",
+            "Court of Common Pleas of Lackawanna County"
         ],
         "id": "pactcompllackaw",
         "jurisdiction": "P.A.",
@@ -56016,7 +56130,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Lackawanna County Court of Common Pleas"
+            "Lackawanna County Court of Common Pleas",
+            "Court of Common Pleas of Lackawanna County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56032,7 +56147,8 @@
             }
         ],
         "examples": [
-            "Lancaster County Court of Common Pleas"
+            "Lancaster County Court of Common Pleas",
+            "Court of Common Pleas of Lancaster County"
         ],
         "id": "pactcompllancas",
         "jurisdiction": "P.A.",
@@ -56043,7 +56159,8 @@
         "parent": "pactcompl",
         "regex": [
             "Lancaster County Court of Common Pleas",
-            "Lancaster County Criminal Court"
+            "Lancaster County Criminal Court",
+            "Court of Common Pleas of Lancaster County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56059,7 +56176,8 @@
             }
         ],
         "examples": [
-            "Lawrence County Court Common Pleas"
+            "Lawrence County Court Common Pleas",
+            "Court of Common Pleas of Lawrence County, Pennsylvania"
         ],
         "id": "pactcompllawren",
         "jurisdiction": "P.A.",
@@ -56069,7 +56187,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Lawrence County Court (of )?Common Pleas"
+            "Lawrence County Court (of )?Common Pleas",
+            "Court of Common Pleas of Lawrence County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56085,7 +56204,8 @@
             }
         ],
         "examples": [
-            "Lebanon County Court of Common Pleas"
+            "Lebanon County Court of Common Pleas",
+            "Court of Common Pleas of Lebanon County"
         ],
         "id": "pactcompllebano",
         "jurisdiction": "P.A.",
@@ -56096,7 +56216,8 @@
         "parent": "pactcompl",
         "regex": [
             "Lebanon County Court of Common Pleas",
-            "Lebanon County Criminal Court"
+            "Lebanon County Criminal Court",
+            "Court of Common Pleas of Lebanon County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56112,7 +56233,8 @@
             }
         ],
         "examples": [
-            "Lehigh County Court of Common Pleas"
+            "Lehigh County Court of Common Pleas",
+            "Court of Common Pleas of Lehigh County"
         ],
         "id": "pactcompllehigh",
         "jurisdiction": "P.A.",
@@ -56123,7 +56245,8 @@
         "parent": "pactcompl",
         "regex": [
             "Lehigh County Court of Common Pleas",
-            "Lehigh County Criminal Court"
+            "Lehigh County Criminal Court",
+            "Court of Common Pleas of Lehigh County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56139,7 +56262,8 @@
             }
         ],
         "examples": [
-            "Luzerne County Court of Common Pleas"
+            "Luzerne County Court of Common Pleas",
+            "Court of Common Pleas of Luzerne County"
         ],
         "id": "pactcomplluzern",
         "jurisdiction": "P.A.",
@@ -56150,7 +56274,8 @@
         "parent": "pactcompl",
         "regex": [
             "Luzerne County Court of Common Pleas",
-            "Luzerne County Criminal Court"
+            "Luzerne County Criminal Court",
+            "Court of Common Pleas of Luzerne County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56166,7 +56291,8 @@
             }
         ],
         "examples": [
-            "Lycoming County Court of Common Pleas"
+            "Lycoming County Court of Common Pleas",
+            "Court of Common Pleas of Lycoming County"
         ],
         "id": "pactcompllycomi",
         "jurisdiction": "P.A.",
@@ -56177,7 +56303,8 @@
         "parent": "pactcompl",
         "regex": [
             "Lycoming County Court of Common Pleas",
-            "Lycoming County Criminal Court"
+            "Lycoming County Criminal Court",
+            "Court of Common Pleas of Lycoming County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56193,7 +56320,8 @@
             }
         ],
         "examples": [
-            "McKean County Court of Common Pleas"
+            "McKean County Court of Common Pleas",
+            "Court of Common Pleas of McKean County"
         ],
         "id": "pactcomplmckean",
         "jurisdiction": "P.A.",
@@ -56203,7 +56331,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "McKean County Court of Common Pleas"
+            "McKean County Court of Common Pleas",
+            "Court of Common Pleas of McKean County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56219,7 +56348,8 @@
             }
         ],
         "examples": [
-            "Mercer County Court of Common Pleas"
+            "Mercer County Court of Common Pleas",
+            "Court of Common Pleas of Mercer County, Pennsylvania"
         ],
         "id": "pactcomplmercer",
         "jurisdiction": "P.A.",
@@ -56229,7 +56359,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Mercer County Court of Common Pleas"
+            "Mercer County Court of Common Pleas",
+            "Court of Common Pleas of Mercer County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56245,7 +56376,8 @@
             }
         ],
         "examples": [
-            "Mifflin County Court of Common Pleas"
+            "Mifflin County Court of Common Pleas",
+            "Court of Common Pleas of Mifflin County"
         ],
         "id": "pactcomplmiffli",
         "jurisdiction": "P.A.",
@@ -56256,7 +56388,8 @@
         "parent": "pactcompl",
         "regex": [
             "Mifflin County Court of Common Pleas",
-            "Mifflin County Criminal Court"
+            "Mifflin County Criminal Court",
+            "Court of Common Pleas of Mifflin County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56272,7 +56405,8 @@
             }
         ],
         "examples": [
-            "Monroe County Court of Common Pleas"
+            "Monroe County Court of Common Pleas",
+            "Court of Common Pleas of Monroe County, Pennsylvania"
         ],
         "id": "pactcomplmonroe",
         "jurisdiction": "P.A.",
@@ -56282,7 +56416,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Monroe County Court of Common Pleas"
+            "Monroe County Court of Common Pleas",
+            "Court of Common Pleas of Monroe County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56298,7 +56433,8 @@
             }
         ],
         "examples": [
-            "Montgomery County Court of Common Pleas"
+            "Montgomery County Court of Common Pleas",
+            "Court of Common Pleas of Montgomery County, Pennsylvania"
         ],
         "id": "pactcomplmontgo",
         "jurisdiction": "P.A.",
@@ -56308,7 +56444,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Montgomery County Court of Common Pleas"
+            "Montgomery County Court of Common Pleas",
+            "Court of Common Pleas of Montgomery County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56324,7 +56461,8 @@
             }
         ],
         "examples": [
-            "Montour County Court of Common Pleas"
+            "Montour County Court of Common Pleas",
+            "Court of Common Pleas of Montour County"
         ],
         "id": "pactcomplmontou",
         "jurisdiction": "P.A.",
@@ -56334,7 +56472,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Montour County Court of Common Pleas"
+            "Montour County Court of Common Pleas",
+            "Court of Common Pleas of Montour County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56350,7 +56489,8 @@
             }
         ],
         "examples": [
-            "Northampton County Court of Common Pleas"
+            "Northampton County Court of Common Pleas",
+            "Court of Common Pleas of Northampton County"
         ],
         "id": "pactcomplnortha",
         "jurisdiction": "P.A.",
@@ -56360,7 +56500,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Northampton County Court of Common Pleas"
+            "Northampton County Court of Common Pleas",
+            "Court of Common Pleas of Northampton County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56376,7 +56517,8 @@
             }
         ],
         "examples": [
-            "Northumberland County Court of Common Pleas"
+            "Northumberland County Court of Common Pleas",
+            "Court of Common Pleas of Northumberland County"
         ],
         "id": "pactcomplnorthu",
         "jurisdiction": "P.A.",
@@ -56386,7 +56528,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Northumberland County Court of Common Pleas"
+            "Northumberland County Court of Common Pleas",
+            "Court of Common Pleas of Northumberland County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56402,7 +56545,8 @@
             }
         ],
         "examples": [
-            "Perry County Court of Common Pleas"
+            "Perry County Court of Common Pleas",
+            "Court of Common Pleas of Perry County"
         ],
         "id": "pactcomplperry",
         "jurisdiction": "P.A.",
@@ -56412,7 +56556,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Perry County Court of Common Pleas"
+            "Perry County Court of Common Pleas",
+            "Court of Common Pleas of Perry County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56430,7 +56575,8 @@
         "examples": [
             "Philadelphia County Court of Common Pleas",
             "Philadelphia County Court",
-            "Philadelphia District Court"
+            "Philadelphia District Court",
+            "Court of Common Pleas of Philadelphia County"
         ],
         "id": "pactcomplphilad",
         "jurisdiction": "P.A.",
@@ -56442,7 +56588,8 @@
         "regex": [
             "Philadelphia County Court of Common Pleas",
             "Philadelphia County Court",
-            "Philadelphia District Court"
+            "Philadelphia District Court",
+            "Court of Common Pleas of Philadelphia County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56458,7 +56605,8 @@
             }
         ],
         "examples": [
-            "Pike County Court of Common Pleas"
+            "Pike County Court of Common Pleas",
+            "Court of Common Pleas of Pike County, Pennsylvania"
         ],
         "id": "pactcomplpike",
         "jurisdiction": "P.A.",
@@ -56468,7 +56616,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Pike County Court of Common Pleas"
+            "Pike County Court of Common Pleas",
+            "Court of Common Pleas of Pike County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56484,7 +56633,8 @@
             }
         ],
         "examples": [
-            "Potter County Court of Common Pleas"
+            "Potter County Court of Common Pleas",
+            "Court of Common Pleas of Potter County"
         ],
         "id": "pactcomplpotter",
         "jurisdiction": "P.A.",
@@ -56494,7 +56644,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Potter County Court of Common Pleas"
+            "Potter County Court of Common Pleas",
+            "Court of Common Pleas of Potter County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56511,7 +56662,8 @@
         ],
         "examples": [
             "Schuylkill County Court of Common Pleas",
-            "Schuykill County Court of Common Pleas"
+            "Schuykill County Court of Common Pleas",
+            "Court of Common Pleas of Schuylkill County"
         ],
         "id": "pactcomplschuyl",
         "jurisdiction": "P.A.",
@@ -56523,7 +56675,8 @@
         "regex": [
             "Schuylkill County Court of Common Pleas",
             "Schuykill County Court of Common Pleas",
-            "Schuylkill (County)? ?Criminal Court"
+            "Schuylkill (County)? ?Criminal Court",
+            "Court of Common Pleas of Schuylkill County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56539,7 +56692,8 @@
             }
         ],
         "examples": [
-            "Snyder County Court of Common Pleas"
+            "Snyder County Court of Common Pleas",
+            "Court of Common Pleas of Snyder County"
         ],
         "id": "pactcomplsnyder",
         "jurisdiction": "P.A.",
@@ -56549,7 +56703,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Snyder County Court of Common Pleas"
+            "Snyder County Court of Common Pleas",
+            "Court of Common Pleas of Snyder County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56566,7 +56721,8 @@
         ],
         "examples": [
             "Somerset County Court of Common Pleas",
-            "Somerset County Court"
+            "Somerset County Court",
+            "Court of Common Pleas of Somerset County"
         ],
         "id": "pactcomplsomers",
         "jurisdiction": "P.A.",
@@ -56577,7 +56733,8 @@
         "parent": "pactcompl",
         "regex": [
             "Somerset County Court of Common Pleas",
-            "Somerset County Court"
+            "Somerset County Court",
+            "Court of Common Pleas of Somerset County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56593,7 +56750,8 @@
             }
         ],
         "examples": [
-            "Sullivan County Court of Common Pleas"
+            "Sullivan County Court of Common Pleas",
+            "Court of Common Pleas of Sullivan County"
         ],
         "id": "pactcomplsulliv",
         "jurisdiction": "P.A.",
@@ -56603,7 +56761,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Sullivan County Court of Common Pleas"
+            "Sullivan County Court of Common Pleas",
+            "Court of Common Pleas of Sullivan County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56645,7 +56804,8 @@
             }
         ],
         "examples": [
-            "Susquehanna County Court of Common Pleas"
+            "Susquehanna County Court of Common Pleas",
+            "Court of Common Pleas of Susquehanna County"
         ],
         "id": "pactcomplsusque",
         "jurisdiction": "P.A.",
@@ -56655,7 +56815,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Susquehanna County Court of Common Pleas"
+            "Susquehanna County Court of Common Pleas",
+            "Court of Common Pleas of Susquehanna County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56697,7 +56858,8 @@
             }
         ],
         "examples": [
-            "Tioga County Court of Common Pleas"
+            "Tioga County Court of Common Pleas",
+            "Court of Common Pleas of Tioga County"
         ],
         "id": "pactcompltioga",
         "jurisdiction": "P.A.",
@@ -56707,7 +56869,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Tioga County Court of Common Pleas"
+            "Tioga County Court of Common Pleas",
+            "Court of Common Pleas of Tioga County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56723,7 +56886,8 @@
             }
         ],
         "examples": [
-            "Union County Common Pleas Court"
+            "Union County Common Pleas Court",
+            "Court of Common Pleas of Union County, Pennsylvania"
         ],
         "id": "pactcomplunion",
         "jurisdiction": "P.A.",
@@ -56734,7 +56898,8 @@
         "parent": "pactcompl",
         "regex": [
             "Union County Court of Common Pleas",
-            "Union County Common Pleas Court"
+            "Union County Common Pleas Court",
+            "Court of Common Pleas of Union County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56750,7 +56915,8 @@
             }
         ],
         "examples": [
-            "Venango County Court of Common Pleas"
+            "Venango County Court of Common Pleas",
+            "Court of Common Pleas of Venango County"
         ],
         "id": "pactcomplvenang",
         "jurisdiction": "P.A.",
@@ -56760,7 +56926,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Venango County Court of Common Pleas"
+            "Venango County Court of Common Pleas",
+            "Court of Common Pleas of Venango County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56776,7 +56943,8 @@
             }
         ],
         "examples": [
-            "Warren County Court of Common Pleas"
+            "Warren County Court of Common Pleas",
+            "Court of Common Pleas of Warren County, Pennsylvania"
         ],
         "id": "pactcomplwarren",
         "jurisdiction": "P.A.",
@@ -56786,7 +56954,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Warren County Court of Common Pleas"
+            "Warren County Court of Common Pleas",
+            "Court of Common Pleas of Warren County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56803,7 +56972,8 @@
         ],
         "examples": [
             "Washington County Court of Common Pleas",
-            "Washington County Court"
+            "Washington County Court",
+            "Court of Common Pleas of Washington County, Pennsylvania"
         ],
         "id": "pactcomplwashin",
         "jurisdiction": "P.A.",
@@ -56814,7 +56984,8 @@
         "parent": "pactcompl",
         "regex": [
             "Washington County Court of Common Pleas",
-            "Washington County Court"
+            "Washington County Court",
+            "Court of Common Pleas of Washington County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56830,7 +57001,8 @@
             }
         ],
         "examples": [
-            "Wayne County Court of Common Pleas"
+            "Wayne County Court of Common Pleas",
+            "Court of Common Pleas of Wayne County, Pennsylvania"
         ],
         "id": "pactcomplwayne",
         "jurisdiction": "P.A.",
@@ -56840,7 +57012,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Wayne County Court of Common Pleas"
+            "Wayne County Court of Common Pleas",
+            "Court of Common Pleas of Wayne County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56857,7 +57030,8 @@
         ],
         "examples": [
             "Westmoreland County Court of Common Pleas",
-            "Westmoreland County Court"
+            "Westmoreland County Court",
+            "Court of Common Pleas of Westmoreland County"
         ],
         "id": "pactcomplwestmo",
         "jurisdiction": "P.A.",
@@ -56868,7 +57042,8 @@
         "parent": "pactcompl",
         "regex": [
             "Westmoreland County Court of Common Pleas",
-            "Westmoreland County Court"
+            "Westmoreland County Court",
+            "Court of Common Pleas of Westmoreland County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56910,7 +57085,8 @@
             }
         ],
         "examples": [
-            "Wyoming County Court of Common Pleas"
+            "Wyoming County Court of Common Pleas",
+            "Court of Common Pleas of Wyoming County"
         ],
         "id": "pactcomplwyomin",
         "jurisdiction": "P.A.",
@@ -56920,7 +57096,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "Wyoming County Court of Common Pleas"
+            "Wyoming County Court of Common Pleas",
+            "Court of Common Pleas of Wyoming County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
@@ -56936,7 +57113,8 @@
             }
         ],
         "examples": [
-            "York County Court of Common Pleas"
+            "York County Court of Common Pleas",
+            "Court of Common Pleas of York County"
         ],
         "id": "pactcomplyork",
         "jurisdiction": "P.A.",
@@ -56946,7 +57124,8 @@
         "notes": "",
         "parent": "pactcompl",
         "regex": [
-            "York County Court of Common Pleas"
+            "York County Court of Common Pleas",
+            "Court of Common Pleas of York County(,? ${pa}\\.?)?${ccp_end}"
         ],
         "system": "state",
         "type": "trial"
