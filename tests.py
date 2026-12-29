@@ -203,6 +203,90 @@ class DataTest(CourtsDBTestCase):
             msg="Courts not found",
         )
 
+    def test_common_pleas_of_county(self):
+        """Is "Court of Common Pleas of X County" found, as opinions print it?
+
+        Some county names are in more than one state. Without a state, each
+        court must be returned, and not just one of them.
+        """
+        name = "Court of Common Pleas of Cumberland County"
+        for example in (
+            name,
+            f"{name}, Pennsylvania",
+            f"{name}, Criminal Division",
+            f"{name} Civil Division",
+        ):
+            with self.subTest(example=example):
+                self.assertEqual(find_court(example), ["pactcomplcumber"])
+
+        name = "Court of Common Pleas of Fayette County"
+        both = ["ohctcomplfayett", "pactcomplfayett"]
+        for example, expected in (
+            (name, both),
+            (f"{name}, Civil Division", both),
+            (f"{name}, Ohio", ["ohctcomplfayett"]),
+            (f"{name}, Pennsylvania", ["pactcomplfayett"]),
+        ):
+            with self.subTest(example=example):
+                self.assertEqual(sorted(find_court(example)), expected)
+
+        self.assertEqual(
+            find_court(name, location="Pennsylvania"), ["pactcomplfayett"]
+        )
+
+    def test_common_pleas_word_order(self):
+        """Do both word orders give the same courts for each county?"""
+        counties = set()
+        for court in self.courts:
+            if not court["id"].startswith("pactcompl"):
+                continue
+            for example in court["examples"]:
+                if example.startswith("Court of Common Pleas of "):
+                    county = example.split(" of ")[-1].split(" County")[0]
+                    counties.add(county)
+        self.assertEqual(len(counties), 67)
+        for county in counties:
+            first = f"{county} County Court of Common Pleas"
+            last = f"Court of Common Pleas of {county} County"
+            with self.subTest(county=county):
+                self.assertCountEqual(find_court(last), find_court(first))
+
+    def test_common_pleas_of_another_state(self):
+        """Is a county court left out if another state follows the county?"""
+        for county, state, location in (
+            ("York", ", South Carolina", None),
+            ("York", ",South Carolina", None),
+            ("Union", ", South Carolina", None),
+            ("Cumberland", ", New Jersey", None),
+            ("Monroe", ", N.Y.", None),
+            ("Erie", ",\nNew York", None),
+            ("Fayette", ", Pennsylvania", "Ohio"),
+            ("Fayette", ", Penn.", "Ohio"),
+            ("Fayette", ", Ohio", "Pennsylvania"),
+        ):
+            example = f"Court of Common Pleas of {county} County{state}"
+            with self.subTest(example=example, location=location):
+                matches = find_court(
+                    example, location=location, allow_partial_matches=True
+                )
+                # The general Pennsylvania entry was found before, and still is
+                wrong = [
+                    match
+                    for match in matches
+                    if match.startswith(("ohctcompl", "pactcompl"))
+                    and match != "pactcompl"
+                ]
+                self.assertEqual(wrong, [])
+
+        name = "Court of Common Pleas of Union County"
+        self.assertNotIn(
+            "njctcompl",
+            find_court(f"{name}, South Carolina", allow_partial_matches=True),
+        )
+        for state in ("New Jersey", "N.J.", "N. J."):
+            with self.subTest(state=state):
+                self.assertEqual(find_court(f"{name}, {state}"), ["njctcompl"])
+
 
 class ExamplesTest(CourtsDBTestCase):
     def test_all_non_bankruptcy_examples(self):
