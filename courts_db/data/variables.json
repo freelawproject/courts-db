@@ -66,7 +66,7 @@
     "ok": "Ok(la)?(homa)?(\\b|$)",
     "or": "Oregon|Ore|Or",
     "pa": "(P(a|(ennsylvania))|Penna?)(\\b|$)",
-    "ccp_end": "(?!\\w)(?!,?\\s*(New Jersey|N\\.? ?J|New York|N\\.? ?Y|South Carolina|S\\.? ?C|Ohio|OH|Pennsylvania|Penna?|Pa|Ind(iana)?(?! County)|(?-i:IN)(?!\\s*\\w))\\b)(,? (Civil|Criminal|Family|Orphans\\W? Court|Domestic Relations|Juvenile)( Court)?( Trial)? (Division|Section))?",
+    "ccp_end": "(?!\\w)(?!,?\\s*(New Jersey|N\\.? ?J|New York|N\\.? ?Y|South Carolina|S\\.? ?C|Ohio|OH|Pennsylvania|Penna?|Pa|Ind(iana)?(?! County)|(?-i:IN)(?!-|\\s*\\w))\\b)(,? (Civil|Criminal|Family|Orphans\\W? Court|Domestic Relations|Juvenile)( Court)?( Trial)? (Division|Section))?",
     "ri": "R(hode)? I(sland)?(\\b|$)",
     "sc": "S(\\.|(ou(r)?th))? C(\\.|(arolina))?(\\b|$)",
     "sdak": "S(outh)? D(ak)?(ota)?(\\b|$)",

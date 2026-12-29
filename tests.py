@@ -261,6 +261,7 @@ class DataTest(CourtsDBTestCase):
             ("Monroe", ", N.Y.", None),
             ("Erie", ",\nNew York", None),
             ("Union", ", IN", None),
+            ("Wayne", ", IN, Civil Division", None),
             ("Fayette", ", Pennsylvania", "Ohio"),
             ("Fayette", ", Penn.", "Ohio"),
             ("Fayette", ", Ohio", "Pennsylvania"),
@@ -291,13 +292,19 @@ class DataTest(CourtsDBTestCase):
                 self.assertEqual(find_court(f"{name}, {state}"), ["njctcompl"])
 
         # The word "in" is not Indiana
-        self.assertEqual(
-            find_court(
-                "COURT OF COMMON PLEAS OF YORK COUNTY, IN RE: ESTATE OF DOE",
-                allow_partial_matches=True,
-            ),
-            ["pactcomplyork"],
-        )
+        name = "COURT OF COMMON PLEAS OF YORK COUNTY"
+        for text in (
+            ", IN RE: ESTATE OF DOE",
+            " IN 1923",
+            ", in",
+            "\nIN-CHAMBERS CONFERENCE",
+            ", PENNSYLVANIA\nIN-PERSON HEARING",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(
+                    find_court(f"{name}{text}", allow_partial_matches=True),
+                    ["pactcomplyork"],
+                )
 
 
 class ExamplesTest(CourtsDBTestCase):
