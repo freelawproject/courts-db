@@ -134,20 +134,37 @@ class Pattern(ABC):
     def partialmatch(self, s: str) -> str | None: ...
 
 
-class Regex(Pattern):
+class Regex(Pattern, str):
     __slots__ = ("pattern",)
-
-    def __init__(self, pattern: str):
-        self.pattern: str | re.Pattern[str] = pattern
 
     @override
     def fullmatch(self, s: str) -> str | None:
-        if isinstance(self.pattern, str):
-            self.pattern = re.compile(self.pattern, (re.I | re.U))
+        if not hasattr(self, "pattern"):
+            self.pattern = re.compile(self, (re.I | re.U))
         return s if self.pattern.fullmatch(s) else None
 
     @override
     def partialmatch(self, s: str) -> str | None:
-        if isinstance(self.pattern, str):
-            self.pattern = re.compile(self.pattern, (re.I | re.U))
+        if not hasattr(self, "pattern"):
+            self.pattern = re.compile(self, (re.I | re.U))
         return m.group() if (m := self.pattern.search(s)) else None
+
+
+class Exact(str, Pattern):
+    __slots__ = ()
+
+    def __new__(cls, content: str):
+        return super().__new__(cls, content.lower())
+
+    @override
+    def fullmatch(self, s: str) -> str | None:
+        return s if s.lower() == self else None
+
+    @override
+    def partialmatch(self, s: str) -> str | None:
+        try:
+            i = s.lower().index(self)
+        except Exception:
+            return None
+        else:
+            return s[i : i + len(self)]
