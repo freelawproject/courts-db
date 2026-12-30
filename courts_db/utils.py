@@ -1,113 +1,9 @@
-import json
 import os
 import re
 from glob import iglob
 from string import Template
 
 db_root = os.path.dirname(os.path.realpath(__file__))
-
-ordinals = [
-    "first",
-    "second",
-    "third",
-    "fourth",
-    "fifth",
-    "sixth",
-    "seventh",
-    "eighth",
-    "nineth",
-    "tenth",
-    "eleventh",
-    "twelveth",
-    "thirteenth",
-    "fourteenth",
-    "fifteenth",
-    "sixteenth",
-    "seventeenth",
-    "eighteenth",
-    "nineteenth",
-    "twentieth",
-    "twenty(-| )first",
-    "twenty(-| )secondth",
-    "twenty(-| )third",
-    "twenty(-| )fourth",
-    "twenty(-| )fifth",
-    "twenty(-| )sixth",
-    "twenty(-| )seventh",
-    "twenty(-| )eighth",
-    "twenty(-| )nineth",
-    "thirtieth",
-    "thirty(-| )first",
-    "thirty(-| )secondth",
-    "thirty(-| )third",
-    "thirty(-| )fourth",
-    "thirty(-| )fifth",
-    "thirty(-| )sixth",
-    "thirty(-| )seventh",
-    "thirty(-| )eighth",
-    "thirty(-| )nineth",
-    "fortieth",
-    "fourty(-| )first",
-    "fourty(-| )secondth",
-    "fourty(-| )third",
-    "fourty(-| )fourth",
-    "fourty(-| )fifth",
-    "fourty(-| )sixth",
-    "fourty(-| )seventh",
-    "fourty(-| )eighth",
-    "fourty(-| )nineth",
-    "fiftieth",
-    "fifty(-| )first",
-    "fifty(-| )secondth",
-    "fifty(-| )third",
-    "fifty(-| )fourth",
-    "fifty(-| )fifth",
-    "fifty(-| )sixth",
-    "fifty(-| )seventh",
-    "fifty(-| )eighth",
-    "fifty(-| )nineth",
-    "sixtieth",
-    "sixty(-| )first",
-    "sixty(-| )secondth",
-    "sixty(-| )third",
-    "sixty(-| )fourth",
-    "sixty(-| )fifth",
-    "sixty(-| )sixth",
-    "sixty(-| )seventh",
-    "sixty(-| )eighth",
-    "sixty(-| )nineth",
-    "seventieth",
-    "seventy(-| )first",
-    "seventy(-| )secondth",
-    "seventy(-| )third",
-    "seventy(-| )fourth",
-    "seventy(-| )fifth",
-    "seventy(-| )sixth",
-    "seventy(-| )seventh",
-    "seventy(-| )eighth",
-    "seventy(-| )nineth",
-    "eightieth",
-    "eighty(-| )first",
-    "eighty(-| )secondth",
-    "eighty(-| )third",
-    "eighty(-| )fourth",
-    "eighty(-| )fifth",
-    "eighty(-| )sixth",
-    "eighty(-| )seventh",
-    "eighty(-| )eighth",
-    "eighty(-| )nineth",
-    "ninetieth",
-    "ninety(-| )first",
-    "ninety(-| )secondth",
-    "ninety(-| )third",
-    "ninety(-| )fourth",
-    "ninety(-| )fifth",
-    "ninety(-| )sixth",
-    "ninety(-| )seventh",
-    "ninety(-| )eighth",
-    "ninety(-| )nineth",
-    "one[- ]hundredth",
-]
 
 # def get_court_data_from_ids(id_list):
 #     cd = {}
@@ -132,10 +28,7 @@ def load_courts_db() -> list[dict]:
 
     :return: A python object containing the rendered courts DB
     """
-    with open(
-        os.path.join(db_root, "data", "variables.json"), encoding="utf-8"
-    ) as v:
-        variables = json.load(v)
+    variables = {}
 
     for path in iglob(os.path.join(db_root, "data", "places", "*.txt")):
         with open(path, encoding="utf-8") as p:
@@ -148,12 +41,6 @@ def load_courts_db() -> list[dict]:
     # for example 1 to 56 judicial districts
     for court in data:
         for i in range(len(court["regex"])):
-            ord_arrays = re.findall(r"\${(\d+)-(\d+)}", court["regex"][i])
-            for ord in ord_arrays:
-                re_ord = f"(({')|('.join(ordinals[int(ord[0]) - 1 : int(ord[1])])}))"
-                court["regex"][i] = court["regex"][i].replace(
-                    f"${{{ord[0]}-{ord[1]}}}", re_ord
-                )
             try:
                 court["regex"][i] = Template(
                     court["regex"][i]
