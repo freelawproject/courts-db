@@ -1,9 +1,4 @@
-import os
 import re
-from glob import iglob
-from string import Template
-
-db_root = os.path.dirname(os.path.realpath(__file__))
 
 # def get_court_data_from_ids(id_list):
 #     cd = {}
@@ -20,34 +15,11 @@ def make_court_dictionary(courts: list[dict]) -> dict[str, dict]:
 
 
 def load_courts_db() -> list[dict]:
-    """Load the court data from disk, and render regex variables
+    """Load the court data, filling in fields inherited from parent courts
 
-    Court data is on disk as one main JSON file, another containing variables,
-    and several others containing placenames. These get combined via Python's
-    template system and loaded as a Python object
-
-    :return: A python object containing the rendered courts DB
+    :return: A python object containing the courts DB
     """
-    variables = {}
-
-    for path in iglob(os.path.join(db_root, "data", "places", "*.txt")):
-        with open(path, encoding="utf-8") as p:
-            places = f"({'|'.join(p.read().splitlines())})"
-            variables[path.split(os.path.sep)[-1].split(".txt")[0]] = places
-
     from .data.courts import courts as data
-
-    # Add in code to allow ordinal creation for many many judicial district numbers
-    # for example 1 to 56 judicial districts
-    for court in data:
-        for i in range(len(court["regex"])):
-            try:
-                court["regex"][i] = Template(
-                    court["regex"][i]
-                ).safe_substitute(**variables)
-            except Exception:
-                print(court["regex"][i])
-                raise
 
     for k in data:
         # If a child of a parent court - add parent data to child if not present

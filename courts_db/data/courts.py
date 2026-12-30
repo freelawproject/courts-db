@@ -1,6 +1,12 @@
 from courts_db.models import CourtDict
 from courts_db.text_utils import ordinal
 
+from .places.ca_counties import ca_counties
+from .places.gand_divisions import gand_divisions
+from .places.md_circuits import md_circuits
+from .places.ny_cities import ny_cities
+from .places.ny_counties import ny_counties
+from .places.oh_counties import oh_counties
 from .variables import (
     al,
     app,
@@ -1991,9 +1997,9 @@ courts: tuple[CourtDict] = (
         "regex": [
             "Appellate Department Superior Court.* California",
             "State of California Superior Court Appellate Department",
-            "Appellate Division Superior Court ${ca_counties} County",
+            f"Appellate Division Superior Court {ca_counties} County",
             "Appellate Division Superior Court of California",
-            "Appellate Division Superior Court of California ${ca_counties}",
+            f"Appellate Division Superior Court of California {ca_counties}",
             "Appellate Division Superior Court of California",
             "Appellate Dept Superior Court of California",
             "Appellate Department of The Superior Court of California",
@@ -3402,8 +3408,8 @@ courts: tuple[CourtDict] = (
         "name_abbreviation": None,
         "notes": "Prior to 1951, Delaware used a left over system from 1897 until 1951, any judge who did not originally hear the case would gather together and exercise final jurisdiction",
         "regex": [
-            f"Delaware {sup}$$",
-            f"{sup} Delaware$$",
+            f"Delaware {sup}$",
+            f"{sup} Delaware$",
             "State of Delaware Supreme Court",
             "Supreme Court of Delaware",
             "Supreme Court of The State of Delaware",
@@ -7067,7 +7073,7 @@ courts: tuple[CourtDict] = (
         "regex": [
             f"{usdc} {nd} {ga}",
             "United States District Court For The Northern Division of Georgia Atlanta",
-            f"{usdc} {nd}.*(?=(georgia|${{gand_divisions}}))",
+            f"{usdc} {nd}.*(?=(georgia|{gand_divisions}))",
             "U\\.S\\. District,? Court,? No Ga Gainesville Div",
             "United States District Court N D Georgia Rome Division",
             "United States District Court,? N\\.? ?D\\.? ?Georgia",
@@ -8566,7 +8572,7 @@ courts: tuple[CourtDict] = (
         "name": "District Court, N.D. Illinois",
         "parent": "usdistct",
         "regex": [
-            "{usdc} {nd} Ill(inois)?",
+            f"{usdc} {nd} Ill(inois)?",
             f"{usdc} Notthern District of Illinois Eastern Division",
             "District Court of The United States Northern District of Illinois Eastern Division",
             "District Court of The United States For The Northern District Illinois Eastern Division",
@@ -8825,7 +8831,7 @@ courts: tuple[CourtDict] = (
         "name": "United States Bankruptcy Court, S.D. Illinois",
         "regex": [
             "(^|\\s)S\\.? ?D(\\.|(istrict))? ?(of )?Ill(inois)?",
-            "{usbcsd} Illinois",
+            f"{usbcsd} Illinois",
         ],
         "system": "federal",
         "type": "bankruptcy",
@@ -12500,7 +12506,7 @@ courts: tuple[CourtDict] = (
         "name": "District Court, W.D. Louisiana",
         "parent": "usdistct",
         "regex": [
-            "{wd} Louisiana",
+            f"{wd} Louisiana",
             f"{usdc} Western Division of Louisiana",
             f"{usdc} {wd} ?{la} ?(Lafayette Opelousas Division)?",
             f"{usdc} Western Division of Louisiana Lafayette Opelousas Division",
@@ -12921,7 +12927,7 @@ courts: tuple[CourtDict] = (
         "level": "",
         "location": "Maine",
         "name": "Superior Court of Maine",
-        "regex": ["{super} Maine", f"Maine {super}"],
+        "regex": [f"{super} Maine", f"Maine {super}"],
         "system": "state",
         "type": "trial",
     },
@@ -13034,10 +13040,10 @@ courts: tuple[CourtDict] = (
         "location": "Maryland",
         "name": "Circuit Court of Maryland",
         "regex": [
-            "Circuit Court of Maryland {md_circuits}",
+            f"Circuit Court of Maryland {md_circuits}",
             "Circuit Court of Maryland Pfunce George",
-            "Circuit Court of ${md_circuits}.* Maryland",
-            "Court For ${md_circuits} County Maryland",
+            f"Circuit Court of {md_circuits}.* Maryland",
+            f"Court For {md_circuits} County Maryland",
             "Circuit Court of Maryland Pfunce George",
             "Court For Prince George S County",
         ],
@@ -16428,7 +16434,7 @@ courts: tuple[CourtDict] = (
         "location": "New Jersey",
         "name": "Court of Common Pleas of New Jersey",
         "regex": [
-            "Court of Common Pleas {bw} County New Jersey",
+            f"Court of Common Pleas {bw} County New Jersey",
             "Common Pleas Court New Jersey",
             "Common Pleas.* New Jersey",
             f"Court of Common Pleas of New Jersey {bw} County",
@@ -18709,8 +18715,8 @@ courts: tuple[CourtDict] = (
         "regex": [
             "City of New York Municipal Court",
             "City Ct, Ontario County",
-            "Municipal Court of the city of (${ny_cities}) New York",
-            "City Court (City)? ?(of)? ?(${ny_cities})",
+            f"Municipal Court of the city of ({ny_cities}) New York",
+            f"City Court (City)? ?(of)? ?({ny_cities})",
             "Municipal Term Court City of New York Borough of Manhattan",
             "Municlpal Court of New York Borough of Manhattan",
             "Municipal Court of (the) ?City of New York",
@@ -22185,7 +22191,7 @@ courts: tuple[CourtDict] = (
             f"Children S Court {bw} ?County New York",
             "Children S Court.* New York",
             "New York Family Court Monroe County",
-            "Family Court (${ny_counties}) County ?(New York)?",
+            f"Family Court ({ny_counties}) County ?(New York)?",
             "Family Court City of New York New York",
             "Family Court New York",
             "Children S Court New York County New York",
@@ -24265,10 +24271,10 @@ courts: tuple[CourtDict] = (
         "name": "New York Surrogate's Court",
         "regex": [
             "Surrogate Court Sullivan County",
-            "Surrogate S Court (${ny_counties}) County New York",
+            f"Surrogate S Court ({ny_counties}) County New York",
             "Surrogate S",
             "Surrogates Ct, State NY",
-            "Sur Ct (${ny_counties}) County",
+            f"Sur Ct ({ny_counties}) County",
             "State of New York Surrogates Court",
             "Surrogates? Court of New York",
             "3Urrogate S",
@@ -28887,7 +28893,7 @@ courts: tuple[CourtDict] = (
         "name": "District Court, E.D. North Carolina",
         "parent": "usdistct",
         "regex": [
-            "{ed} N(\\.|(orth)) Car?olina",
+            f"{ed} N(\\.|(orth)) Car?olina",
             f"{usdc} {ed} North Caroi?lina",
             f"{usdc} Eastern District of North Carolina Elizabeth City Division",
             "United States District Court,? E\\.? ?D\\.? ?North Carolina",
@@ -28907,7 +28913,7 @@ courts: tuple[CourtDict] = (
         "name": "District Court, M.D. North Carolina",
         "parent": "usdistct",
         "regex": [
-            "{md} N(\\.|(orth)) Car?olina",
+            f"{md} N(\\.|(orth)) Car?olina",
             "Greensboro Division",
             f"{usdc} {md} North Carolina",
             "United States District Court For The Middle Distrist of North Carolina Winston Salem",
@@ -29290,7 +29296,7 @@ courts: tuple[CourtDict] = (
         "name": "District Court, Northern Mariana Islands",
         "regex": [
             "District Court For The Northern Mariana Islands",
-            "{usdc} Northern Mariana Islands",
+            f"{usdc} Northern Mariana Islands",
             f"{usdc} {d} Northern Mariana Islands",
             "United States District Court For The District of The Northern Mariana Islands",
             "United States District Court For The Northern of Mariana Islands Appellate Division",
@@ -35404,7 +35410,7 @@ courts: tuple[CourtDict] = (
         "location": "Ohio",
         "name": "Ohio District Courts",
         "regex": [
-            "(State of)? ?Ohio District Court ${oh_counties} County",
+            f"(State of)? ?Ohio District Court {oh_counties} County",
             "(State of)? ?Hamilton District Court",
             "State of Ohio District Court Harden County",
             "State of Ohio District Court Washington",
@@ -36668,7 +36674,7 @@ courts: tuple[CourtDict] = (
             "Ohio Supreme Court",
             "Supreme Court Ohio",
             "Supreme of Court of Ohio",
-            "State of Ohio Supreme Court ${oh_counties} ?(County)?",
+            f"State of Ohio Supreme Court {oh_counties} ?(County)?",
         ],
         "system": "state",
         "type": "appellate",
@@ -38786,7 +38792,7 @@ courts: tuple[CourtDict] = (
             "Oklahoma Judicial Ethics Advisory Panel",
             "Judicial Ethics Advisory Panel of Oklahoma",
             "Supreme Court of Oklahoma Judicial Ethics Advisory Panel",
-            "^Judicial Panel of Oklahoma$$",
+            "^Judicial Panel of Oklahoma$",
         ],
         "system": "state",
         "type": "appellate",
@@ -45735,7 +45741,7 @@ courts: tuple[CourtDict] = (
         "name": "District Court, N.D. Texas",
         "parent": "usdistct",
         "regex": [
-            "{usdc} {nd} {tx}",
+            f"{usdc} {nd} {tx}",
             f"District Court of The United States {nd} Texas",
             f"{usdc} Northern Disstrict of Texas Fort Worth Division",
             f"{usdc} {nd} Division of Texas Dallas Division",
@@ -45986,7 +45992,7 @@ courts: tuple[CourtDict] = (
             "Special Court of Review",
             "Special Court of Review Appointed By The Supreme Court of Texas",
             "Special Court of Review,? Appointed by the (Texas Supreme Court|Supreme Court of Texas)",
-            "^Court of Review,? (Appointed )?Court$$",
+            "^Court of Review,? (Appointed )?Court$",
         ],
         "system": "state",
         "type": "appellate",
@@ -46110,7 +46116,7 @@ courts: tuple[CourtDict] = (
         "notes": "",
         "regex": [
             "United States District Court",
-            "^District Court$$",
+            "^District Court$",
             "District Court United States",
         ],
         "system": "federal",
@@ -49544,7 +49550,7 @@ courts: tuple[CourtDict] = (
         "location": "Washington D.C.",
         "name": "U S Air Force Court of Criminal Appeals",
         "name_abbreviation": "A.F. Ct. Crim. App.",
-        "regex": ["{usa} Air Force Court of Criminal Appeals"],
+        "regex": [f"{usa} Air Force Court of Criminal Appeals"],
         "system": "federal",
         "type": "special",
     },
@@ -49577,7 +49583,7 @@ courts: tuple[CourtDict] = (
         "location": "Washington D.C.",
         "name": "U S Army Court of Criminal Appeals",
         "name_abbreviation": "A. Ct. Crim. App.",
-        "regex": ["{usa} Army Court of Criminal Appeals"],
+        "regex": [f"{usa} Army Court of Criminal Appeals"],
         "system": "federal",
         "type": "special",
     },
@@ -49626,7 +49632,7 @@ courts: tuple[CourtDict] = (
         "location": "Washington D.C.",
         "name": "U S Navy Marine Corps Court of Criminal Appeals",
         "name_abbreviation": "N-M. Ct. Crim. App.",
-        "regex": ["{usa} Navy-? ?Marine Corps Court of Criminal Appeals"],
+        "regex": [f"{usa} Navy-? ?Marine Corps Court of Criminal Appeals"],
         "system": "federal",
         "type": "special",
     },
@@ -49766,7 +49772,7 @@ courts: tuple[CourtDict] = (
         "name": "United States Court of Appeals For The Armed Forces",
         "name_abbreviation": "U.S. Ct. of App. For The Armed Forces",
         "regex": [
-            "{uscoa} Armed Forces",
+            f"{uscoa} Armed Forces",
             "U\\.? ?S\\.? Court of Appeals for the Armed Forces",
         ],
         "system": "federal",
@@ -49961,7 +49967,7 @@ courts: tuple[CourtDict] = (
         "location": "Washington D.C.",
         "name": "United States Judicial Conference Committee To Review Circuit Council Conduct And Disability Orders",
         "regex": [
-            "{usa} Judicial Conference Committee To Review Circuit Council Conduct And Disability Orders",
+            f"{usa} Judicial Conference Committee To Review Circuit Council Conduct And Disability Orders",
             "U S Judicial Conference Committee On Judicial Conduct And Disability",
         ],
         "system": "federal",
@@ -50511,7 +50517,7 @@ courts: tuple[CourtDict] = (
         "location": "Wyoming",
         "name": "District Court, D. Wyoming",
         "regex": [
-            "{d} D {wy}",
+            f"{d} D {wy}",
             f"{usdc} {wy}",
             f"{usdc} {d} {wy}",
             "United States District Court,? D[.,:]? ?Wyoming",
