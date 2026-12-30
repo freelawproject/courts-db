@@ -2,6 +2,8 @@ from typing import NotRequired
 
 from typing_extensions import TypedDict
 
+from courts_db.text_utils import Pattern
+
 
 class DateRange(TypedDict):
     start: str | None
@@ -23,7 +25,7 @@ class CourtDict(TypedDict):
     level: NotRequired[str | None]
     location: str
     name: str
-    regex: list[str]
+    regex: list[Pattern]
     system: str
     type: str | None
     notes: NotRequired[str | None]

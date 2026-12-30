@@ -1,15 +1,13 @@
-import re
+import operator
 from datetime import datetime
 
 from courts_db.text_utils import strip_punc
 
-from .utils import gather_regexes, load_courts_db, make_court_dictionary
+from .utils import make_court_dictionary
 
 __all__ = [
     # lazy-loaded data structures:
-    "courts",
     "court_dict",
-    "regexes",
     # helper functions:
     "find_court_ids_by_name",
     "filter_courts_by_date",
@@ -21,16 +19,10 @@ __all__ = [
 
 def __getattr__(name):
     """Lazy load data structures from loaders module."""
-    if name == "courts":
-        value = load_courts_db()
-    elif name == "court_dict":
-        from . import courts
+    if name == "court_dict":
+        from .courts import courts
 
         value = make_court_dictionary(courts)
-    elif name == "regexes":
-        from . import courts
-
-        value = gather_regexes(courts)
     else:
         raise AttributeError(f"module {__name__} has no attribute {name}")
     globals()[name] = value
@@ -49,7 +41,7 @@ def find_court_ids_by_name(
     :param bankruptcy: Are we searhing for a bankruptcy court
     :return: List of Court IDs matched
     """
-    from . import regexes
+    from .courts import courts
 
     assert isinstance(court_str, str), (
         f"court_str is not a text type, it's of type {type(court_str)}"
@@ -57,38 +49,33 @@ def find_court_ids_by_name(
 
     court_matches = set()
     matches = []
-    for (
-        regex,
-        court_id,
-        _court_name,
-        court_type,
-        court_location,
-        parent_court,
-    ) in regexes:
+
+    if allow_partial_matches:
+        matcher = operator.attrgetter("partialmatch")
+    else:
+        matcher = operator.attrgetter("fullmatch")
+
+    for court in courts:
         # If location provided - check if overlapped.
-        if location and court_location != location:
+        if location and court.get("location") != location:
             continue
         # Filter gathered regexes by bankruptcy flag.
         if bankruptcy is True:
-            if court_type != "bankruptcy":
+            if court["type"] != "bankruptcy":
                 continue
-        elif bankruptcy is False and court_type == "bankruptcy":
+        elif bankruptcy is False and court["type"] == "bankruptcy":
             continue
-        match = re.search(regex, court_str)
-        if match:
-            if (
-                not allow_partial_matches
-                and len(court_str) != match.span()[1] - match.span()[0]
-            ):
-                continue
-            m = (match.group(0), court_id, parent_court)
-            matches.append(m)
+        matches.extend(
+            (match, court["id"], court.get("parent"))
+            for regex in court["regex"]
+            if (match := matcher(regex)(court_str))
+        )
 
     # If no matches found - check against - Court Name - not regex patterns.
     if not matches:
-        for court in courts:  # noqa: F821  courts is imported lazily via __getattr__
+        for court in courts:
             # Add validation for location if provided.
-            if location and court_location != location:
+            if location and court.get("location") != location:
                 continue
             if strip_punc(court_str.lower()) == strip_punc(
                 court["name"].lower()
@@ -143,7 +130,7 @@ def filter_courts_by_date(
     null dates in courts-db
     :return: List of court IDs matched
     """
-    from . import courts
+    from .courts import courts
 
     assert type(date_found) is datetime, (
         f"date_found is not a date object, it's of type {type(date_found)}"
@@ -178,7 +165,7 @@ def filter_courts_by_date(
 def filter_courts_by_bankruptcy(
     matches: list[str], bankruptcy: bool | None
 ) -> list[str]:
-    from . import courts
+    from .courts import courts
 
     results = [court for court in courts if court["id"] in matches]
     if bankruptcy:
@@ -194,7 +181,7 @@ def find_court_by_id(court_id: str) -> list[dict]:
     :param court_id: Court code used by Courtlistener.com
     :return: Return dictionary court object from db
     """
-    from . import courts
+    from .courts import courts
 
     return [court for court in courts if court["id"] == court_id]
 

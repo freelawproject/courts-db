@@ -1,15 +1,15 @@
-import sys
 import unittest
 from unittest import TestCase
 
 from courts_db import find_court, find_court_by_id
 from courts_db.text_utils import strip_punc
-from courts_db.utils import load_courts_db
 
 
 class CourtsDBTestCase(TestCase):
     def setUp(self):
-        self.courts = load_courts_db()
+        from courts_db.courts import courts
+
+        self.courts = courts
 
 
 class DataTest(CourtsDBTestCase):
@@ -371,19 +371,6 @@ class ExamplesTest(CourtsDBTestCase):
 #         self.assertLessEqual(
 #             max_id_length, 15, msg=f"#{len(ids)}: Ids longer than 15: {ids}"
 #         )
-
-
-class LazyLoadTest(TestCase):
-    def test_lazy_load(self):
-        """Each lazy attribute should only exist after it is first used."""
-        # reset courts_db module in case it was already loaded by another test
-        sys.modules.pop("courts_db")
-        import courts_db
-
-        for attr in ("courts", "court_dict", "regexes"):
-            self.assertNotIn(attr, dir(courts_db))
-            self.assertIsNotNone(getattr(courts_db, attr, None))
-            self.assertIn(attr, dir(courts_db))
 
 
 # class JSONBuildTest(TestCase):
