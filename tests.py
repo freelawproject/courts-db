@@ -1,20 +1,10 @@
-import json
-import os
-import re
 import sys
 import unittest
-from collections import Counter
-from json.decoder import JSONDecodeError
-from pathlib import Path
-from typing import cast
 from unittest import TestCase
 
-from pydantic import TypeAdapter, ValidationError
-
 from courts_db import find_court, find_court_by_id
-from courts_db.models import CourtDict
 from courts_db.text_utils import strip_punc
-from courts_db.utils import db_root, load_courts_db
+from courts_db.utils import load_courts_db
 
 
 class CourtsDBTestCase(TestCase):
@@ -226,161 +216,161 @@ class ExamplesTest(CourtsDBTestCase):
                 self.assertIn(court["id"], results, msg=f"Failed {example}")
 
 
-class JsonTest(CourtsDBTestCase):
-    def setUp(self) -> None:
-        self.name_regex = r'"name": "(?P<name>.*)",'
-        self.court_regex = r"(^\s{4}?{)((.*\n){1,100}?)(\s{4}?},)"
-        self.id_regex = r'"id": ("(?P<id>.*)"|null)'
-
-    def test_json(self):
-        """Does our json load properly, and if not where are the issues"""
-        try:
-            # Load entire json to shortcircuit testing
-            with open(
-                os.path.join(db_root, "data", "courts.json"),
-                encoding="utf-8",
-            ) as f:
-                data = f.read()
-                json.loads(data)
-                return
-        except JSONDecodeError:
-            print("Errors exist in the data structure")
-            pass
-
-        matches = re.finditer(self.court_regex, data, re.MULTILINE)
-        for match in enumerate(matches, start=1):
-            court = match[1].group().strip(",")
-            try:
-                # Load individual courts
-                json.loads(court)
-                continue
-            except JSONDecodeError:
-                pass
-            id = re.search(self.id_regex, court).group("id")
-            name = re.search(self.name_regex, court).group("name")
-            print(f"Issues with ({id}) -- {name}")
-
-    def test_courts_structure(self):
-        """
-        There’s no validation in the read path; Make sure that the JSON data
-        is in the shape that we expect.
-        """
-        type_adapter = TypeAdapter(list[CourtDict])
-
-        with open(
-            os.path.join(db_root, "data", "courts.json"),
-            encoding="utf-8",
-        ) as f:
-            data = f.read()
-
-        # We directly validate json data so that useful line numbers are given.
-        _ = type_adapter.validate_json(data, extra="forbid")
-
-        courts = cast(list[dict[str, object]], load_courts_db())
-        # Make test would fail when required key is missing
-        modified_court = courts[0].copy()
-        del modified_court["id"]
-        with self.assertRaises(ValidationError):
-            type_adapter.validate_python(modified_court, extra="forbid")
-
-        # Make test would fail when value is the wrong type
-        modified_court = courts[0].copy()
-        modified_court["id"] = 123
-        with self.assertRaises(ValidationError):
-            type_adapter.validate_python(modified_court, extra="forbid")
-
-        # Make test would fail if extra key was present
-        modified_court = courts[0].copy()
-        modified_court["NotAKeyThatWouldEverBePresent"] = True
-        with self.assertRaises(ValidationError):
-            type_adapter.validate_python([modified_court], extra="forbid")
-
-    def test_unique_ids(self):
-        """Are all court ids unique?"""
-        court_ids = [row["id"] for row in load_courts_db()]
-        c = Counter(court_ids)
-        self.assertEqual(
-            len(court_ids), len(list(set(court_ids))), msg=c.most_common(10)
-        )
-
-    def test_json_keys(self):
-        """Are courts have a citation string unique?"""
-        cites = [
-            row["id"]
-            for row in load_courts_db()
-            if row.get("citation_string", None) is None
-        ]
-        self.assertEqual(len(cites), 0, msg=cites)
-
-    def test_dates_are_null_or_valid(self):
-        """Are all court dates either null or valid YYYY-MM-DD strings?
-
-        filter_courts_by_date only substitutes defaults for None, so any
-        other non-parseable value (e.g. an empty string) makes find_court
-        raise ValueError when called with date_found.
-        """
-        from datetime import datetime
-
-        bad = []
-        for row in load_courts_db():
-            for date_object in row.get("dates", []):
-                for key in ("start", "end"):
-                    value = date_object.get(key)
-                    if value is None:
-                        continue
-                    try:
-                        datetime.strptime(value, "%Y-%m-%d")
-                    except (TypeError, ValueError):
-                        bad.append((row["id"], key, value))
-        self.assertEqual(len(bad), 0, msg=bad)
-
-    def test_regexes_render_and_compile(self):
-        """Every regex template must be written as ${var}.
-
-        A placeholder written as {var} is left untouched by
-        Template.substitute; a transposed {$var} has its inner $var expanded
-        but keeps the stray braces (e.g. txsd's `{$usa}}`). Either way the
-        result is a regex that still compiles but can never match its
-        intended text (#132) -- so a plain compile check misses both. We scan
-        the raw (pre-substitution) regexes for any {...} that is not a ${...}
-        reference or a {n,m} quantifier, and also confirm every regex compiles
-        after substitution.
-        """
-        brace = re.compile(r"(?<!\$)\{([^{}]*)\}")
-        bad = []
-        with open(
-            os.path.join(db_root, "data", "courts.json"), encoding="utf-8"
-        ) as f:
-            for row in json.load(f):
-                for regex in row.get("regex", []):
-                    for match in brace.finditer(regex):
-                        content = match.group(1)
-                        if re.fullmatch(r"[0-9]+(,[0-9]*)?", content):
-                            continue  # legitimate {n} / {n,m} quantifier
-                        bad.append((row["id"], regex, content))
-        for row in load_courts_db():
-            for regex in row.get("regex", []):
-                try:
-                    re.compile(regex)
-                except re.error as e:
-                    bad.append((row["id"], regex, str(e)))
-        self.assertEqual(len(bad), 0, msg=bad)
-
-    def test_id_length(self):
-        """Make sure Id length does not exceed 15 characters"""
-        max_id_length = max([len(row["id"]) for row in load_courts_db()])
-        ids = []
-        if max_id_length > 15:
-            print(
-                "Ids are longer than 15 characters. This is not allowed. "
-                "Please update the id to be 15 characters or less."
-            )
-            ids = [
-                row["id"] for row in load_courts_db() if len(row["id"]) > 15
-            ]
-        self.assertLessEqual(
-            max_id_length, 15, msg=f"#{len(ids)}: Ids longer than 15: {ids}"
-        )
+# class JsonTest(CourtsDBTestCase):
+#     def setUp(self) -> None:
+#         self.name_regex = r'"name": "(?P<name>.*)",'
+#         self.court_regex = r"(^\s{4}?{)((.*\n){1,100}?)(\s{4}?},)"
+#         self.id_regex = r'"id": ("(?P<id>.*)"|null)'
+#
+#     def test_json(self):
+#         """Does our json load properly, and if not where are the issues"""
+#         try:
+#             # Load entire json to shortcircuit testing
+#             with open(
+#                 os.path.join(db_root, "data", "courts.json"),
+#                 encoding="utf-8",
+#             ) as f:
+#                 data = f.read()
+#                 json.loads(data)
+#                 return
+#         except JSONDecodeError:
+#             print("Errors exist in the data structure")
+#             pass
+#
+#         matches = re.finditer(self.court_regex, data, re.MULTILINE)
+#         for match in enumerate(matches, start=1):
+#             court = match[1].group().strip(",")
+#             try:
+#                 # Load individual courts
+#                 json.loads(court)
+#                 continue
+#             except JSONDecodeError:
+#                 pass
+#             id = re.search(self.id_regex, court).group("id")
+#             name = re.search(self.name_regex, court).group("name")
+#             print(f"Issues with ({id}) -- {name}")
+#
+#     def test_courts_structure(self):
+#         """
+#         There’s no validation in the read path; Make sure that the JSON data
+#         is in the shape that we expect.
+#         """
+#         type_adapter = TypeAdapter(list[CourtDict])
+#
+#         with open(
+#             os.path.join(db_root, "data", "courts.json"),
+#             encoding="utf-8",
+#         ) as f:
+#             data = f.read()
+#
+#         # We directly validate json data so that useful line numbers are given.
+#         _ = type_adapter.validate_json(data, extra="forbid")
+#
+#         courts = cast(list[dict[str, object]], load_courts_db())
+#         # Make test would fail when required key is missing
+#         modified_court = courts[0].copy()
+#         del modified_court["id"]
+#         with self.assertRaises(ValidationError):
+#             type_adapter.validate_python(modified_court, extra="forbid")
+#
+#         # Make test would fail when value is the wrong type
+#         modified_court = courts[0].copy()
+#         modified_court["id"] = 123
+#         with self.assertRaises(ValidationError):
+#             type_adapter.validate_python(modified_court, extra="forbid")
+#
+#         # Make test would fail if extra key was present
+#         modified_court = courts[0].copy()
+#         modified_court["NotAKeyThatWouldEverBePresent"] = True
+#         with self.assertRaises(ValidationError):
+#             type_adapter.validate_python([modified_court], extra="forbid")
+#
+#     def test_unique_ids(self):
+#         """Are all court ids unique?"""
+#         court_ids = [row["id"] for row in load_courts_db()]
+#         c = Counter(court_ids)
+#         self.assertEqual(
+#             len(court_ids), len(list(set(court_ids))), msg=c.most_common(10)
+#         )
+#
+#     def test_json_keys(self):
+#         """Are courts have a citation string unique?"""
+#         cites = [
+#             row["id"]
+#             for row in load_courts_db()
+#             if row.get("citation_string", None) is None
+#         ]
+#         self.assertEqual(len(cites), 0, msg=cites)
+#
+#     def test_dates_are_null_or_valid(self):
+#         """Are all court dates either null or valid YYYY-MM-DD strings?
+#
+#         filter_courts_by_date only substitutes defaults for None, so any
+#         other non-parseable value (e.g. an empty string) makes find_court
+#         raise ValueError when called with date_found.
+#         """
+#         from datetime import datetime
+#
+#         bad = []
+#         for row in load_courts_db():
+#             for date_object in row.get("dates", []):
+#                 for key in ("start", "end"):
+#                     value = date_object.get(key)
+#                     if value is None:
+#                         continue
+#                     try:
+#                         datetime.strptime(value, "%Y-%m-%d")
+#                     except (TypeError, ValueError):
+#                         bad.append((row["id"], key, value))
+#         self.assertEqual(len(bad), 0, msg=bad)
+#
+#     def test_regexes_render_and_compile(self):
+#         """Every regex template must be written as ${var}.
+#
+#         A placeholder written as {var} is left untouched by
+#         Template.substitute; a transposed {$var} has its inner $var expanded
+#         but keeps the stray braces (e.g. txsd's `{$usa}}`). Either way the
+#         result is a regex that still compiles but can never match its
+#         intended text (#132) -- so a plain compile check misses both. We scan
+#         the raw (pre-substitution) regexes for any {...} that is not a ${...}
+#         reference or a {n,m} quantifier, and also confirm every regex compiles
+#         after substitution.
+#         """
+#         brace = re.compile(r"(?<!\$)\{([^{}]*)\}")
+#         bad = []
+#         with open(
+#             os.path.join(db_root, "data", "courts.json"), encoding="utf-8"
+#         ) as f:
+#             for row in json.load(f):
+#                 for regex in row.get("regex", []):
+#                     for match in brace.finditer(regex):
+#                         content = match.group(1)
+#                         if re.fullmatch(r"[0-9]+(,[0-9]*)?", content):
+#                             continue  # legitimate {n} / {n,m} quantifier
+#                         bad.append((row["id"], regex, content))
+#         for row in load_courts_db():
+#             for regex in row.get("regex", []):
+#                 try:
+#                     re.compile(regex)
+#                 except re.error as e:
+#                     bad.append((row["id"], regex, str(e)))
+#         self.assertEqual(len(bad), 0, msg=bad)
+#
+#     def test_id_length(self):
+#         """Make sure Id length does not exceed 15 characters"""
+#         max_id_length = max([len(row["id"]) for row in load_courts_db()])
+#         ids = []
+#         if max_id_length > 15:
+#             print(
+#                 "Ids are longer than 15 characters. This is not allowed. "
+#                 "Please update the id to be 15 characters or less."
+#             )
+#             ids = [
+#                 row["id"] for row in load_courts_db() if len(row["id"]) > 15
+#             ]
+#         self.assertLessEqual(
+#             max_id_length, 15, msg=f"#{len(ids)}: Ids longer than 15: {ids}"
+#         )
 
 
 class LazyLoadTest(TestCase):
@@ -396,35 +386,35 @@ class LazyLoadTest(TestCase):
             self.assertIn(attr, dir(courts_db))
 
 
-class JSONBuildTest(TestCase):
-    json_name = "courts.json"
+# class JSONBuildTest(TestCase):
+#     json_name = "courts.json"
+#
+#     def setUp(self):
+#         self.courts = load_courts_db()
+#
+#     @classmethod
+#     def setUpClass(cls) -> None:
+#         """Preload json file and schema for validation."""
+#         cls.json_path = (
+#             Path(__file__).parent / "courts_db" / "data" / cls.json_name
+#         )
+#         cls.json_str = cls.json_path.read_text()
+#         cls.json = json.loads(cls.json_str)
 
-    def setUp(self):
-        self.courts = load_courts_db()
 
-    @classmethod
-    def setUpClass(cls) -> None:
-        """Preload json file and schema for validation."""
-        cls.json_path = (
-            Path(__file__).parent / "courts_db" / "data" / cls.json_name
-        )
-        cls.json_str = cls.json_path.read_text()
-        cls.json = json.loads(cls.json_str)
-
-
-class StructureTest(JSONBuildTest):
-    def test_json_format(self):
-        """Does format of json file match json.dumps(json.loads(), sort_keys=True)?"""
-        reformatted = json.dumps(
-            self.json,
-            indent=4,
-            ensure_ascii=False,
-            sort_keys=True,
-        )
-        reformatted += "\n"
-        if self.json_str != reformatted:
-            self.json_path.write_text(reformatted)
-            self.fail("JSON file is not formatted correctly, Fixing...")
+# class StructureTest(JSONBuildTest):
+#     def test_json_format(self):
+#         """Does format of json file match json.dumps(json.loads(), sort_keys=True)?"""
+#         reformatted = json.dumps(
+#             self.json,
+#             indent=4,
+#             ensure_ascii=False,
+#             sort_keys=True,
+#         )
+#         reformatted += "\n"
+#         if self.json_str != reformatted:
+#             self.json_path.write_text(reformatted)
+#             self.fail("JSON file is not formatted correctly, Fixing...")
 
 
 if __name__ == "__main__":

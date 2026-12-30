@@ -142,25 +142,25 @@ def load_courts_db() -> list[dict]:
             places = f"({'|'.join(p.read().splitlines())})"
             variables[path.split(os.path.sep)[-1].split(".txt")[0]] = places
 
+    from .data.courts import courts as data
+
     # Add in code to allow ordinal creation for many many judicial district numbers
     # for example 1 to 56 judicial districts
-    with open(
-        os.path.join(db_root, "data", "courts.json"), encoding="utf-8"
-    ) as f:
-        temp = f.read()
-        ord_arrays = re.findall(r"\${(\d+)-(\d+)}", temp)
-        for ord in ord_arrays:
-            re_ord = (
-                f"(({')|('.join(ordinals[int(ord[0]) - 1 : int(ord[1])])}))"
-            )
-            temp = temp.replace(f"${{{ord[0]}-{ord[1]}}}", re_ord)
-
-    with open(
-        os.path.join(db_root, "data", "courts.json"), encoding="utf-8"
-    ) as f:
-        s = Template(temp).substitute(**variables)
-    s = s.replace("\\", "\\\\")
-    data = json.loads(s)
+    for court in data:
+        for i in range(len(court["regex"])):
+            ord_arrays = re.findall(r"\${(\d+)-(\d+)}", court["regex"][i])
+            for ord in ord_arrays:
+                re_ord = f"(({')|('.join(ordinals[int(ord[0]) - 1 : int(ord[1])])}))"
+                court["regex"][i] = court["regex"][i].replace(
+                    f"${{{ord[0]}-{ord[1]}}}", re_ord
+                )
+            try:
+                court["regex"][i] = Template(
+                    court["regex"][i]
+                ).safe_substitute(**variables)
+            except Exception:
+                print(court["regex"][i])
+                raise
 
     for k in data:
         # If a child of a parent court - add parent data to child if not present
