@@ -1,0 +1,8 @@
+project-includes = ["courts_db", "tests.py"]
+
+preset = "strict"
+
+python-version = "3.11"
+
+baseline = ".pyrefly-baseline.json"
+baseline-matching-mode = "column-ordered"

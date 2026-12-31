@@ -73,6 +73,7 @@ lint.ignore = [
 ]
 
 [dependency-groups]
-test = [
-    "pydantic>=2.13.5",
+dev = [
+    "pyrefly>=1.5.3",
 ]
+test = []
