@@ -3,15 +3,18 @@ import re
 import unittest
 from collections import Counter
 from datetime import datetime
-from importlib.util import find_spec
-from pathlib import Path
+from importlib import import_module
+from inspect import getsource
 from unittest import TestCase
+
+from typing_extensions import override
 
 from courts_db import find_court, find_court_by_id
 from courts_db.text_utils import Regex, strip_punc
 
 
 class CourtsDBTestCase(TestCase):
+    @override
     def setUp(self):
         from courts_db.courts import courts
 
@@ -43,15 +46,15 @@ class DataTest(CourtsDBTestCase):
             "California Court of Appeal, First Appellate District"
         )
         matches = find_court(court_str=court_str_example)
-        self.assertEqual(
-            find_court_by_id(matches[0]).get("parent", None), "calctapp"
-        )
+        court = find_court_by_id(matches[0])
+        self.assertIsNotNone(court)
+        self.assertEqual(court.parent, "calctapp")
 
         court_str_example = "Supreme Court of the United States"
         matches = find_court(court_str=court_str_example)
-        self.assertEqual(
-            find_court_by_id(matches[0]).get("parent", None), None
-        )
+        court = find_court_by_id(matches[0])
+        self.assertIsNotNone(court)
+        self.assertIsNone(court.parent)
 
         for court in self.courts:
             reference = court.get("parent")
@@ -277,7 +280,7 @@ class CourtsStructureTest(CourtsDBTestCase):
         for court in self.courts:
             for pattern in court.regex:
                 for check in (placeholder, stray_dollar):
-                    if check.search(pattern):
+                    if check.search(str(pattern)):
                         bad.append((court.id, pattern, check.pattern))
                 if isinstance(pattern, Regex):
                     try:
@@ -296,9 +299,9 @@ class CourtsSourceTest(TestCase):
     """Check properties of courts.py that are lost once it is imported."""
 
     @classmethod
+    @override
     def setUpClass(cls) -> None:
-        source = Path(find_spec("courts_db.courts").origin)
-        cls.tree = ast.parse(source.read_text(encoding="utf-8"))
+        cls.tree = ast.parse(getsource(import_module("courts_db.courts")))
 
     def test_unique_ids(self):
         """Are all court ids unique?
@@ -308,9 +311,14 @@ class CourtsSourceTest(TestCase):
         [courts] = (
             node.value
             for node in self.tree.body
-            if isinstance(node, ast.AnnAssign) and node.target.id == "courts"
+            if isinstance(node, ast.AnnAssign)
+            and isinstance(node.target, ast.Name)
+            and node.target.id == "courts"
+            and isinstance(node.value, ast.Dict)
         )
-        counts = Counter(ast.literal_eval(key) for key in courts.keys)
+        counts = Counter(
+            ast.literal_eval(key) for key in courts.keys if key is not None
+        )
         duplicates = [key for key, count in counts.items() if count > 1]
         self.assertEqual(duplicates, [])
 

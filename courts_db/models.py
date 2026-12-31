@@ -42,8 +42,8 @@ class Court:
     lower_courts: list[str] | None = None
     appeal_to: str | None = None
 
-    def __getitem__(self, k: object) -> Any:
+    def __getitem__(self, k: str) -> Any:
         return getattr(self, k)
 
-    def get(self, k: object, default: Any = None) -> Any:
+    def get(self, k: str, default: Any = None) -> Any:
         return getattr(self, k, default)

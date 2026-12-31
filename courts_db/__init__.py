@@ -16,7 +16,7 @@ __all__ = [
 
 def _filter_courts_by_location(
     courts: Iterable[Court], location: str | None
-) -> Generator[Court]:
+) -> Iterable[Court]:
     if location is None:
         return courts
     return (court for court in courts if court.get("location") == location)
@@ -200,16 +200,12 @@ def _filter_courts_by_date(
         for date_object in result.dates:
             date_start = date_object.start
             date_end = date_object.end
-            if not strict_dates:
-                if date_start is None:
-                    date_start = "1600-01-01"
-                if date_end is None:
-                    date_end = "2100-01-01"
-            if strict_dates:
-                if date_start is None:
+            if date_start is None:
+                if strict_dates:
                     continue
-                if date_end is None:
-                    date_end = "2100-01-01"
+                date_start = "1600-01-01"
+            if date_end is None:
+                date_end = "2100-01-01"
 
             date_start = datetime.strptime(date_start, "%Y-%m-%d")
             if date_start > date_found:
@@ -248,7 +244,7 @@ def find_court(
                 location,
             ),
             court_str,
-            allow_partial_matches,
+            bool(allow_partial_matches),
         )
     )
 
