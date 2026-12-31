@@ -45,20 +45,16 @@ def _filter_courts_by_name(
             if (match := regex.partialmatch(court_str))
         }
 
-        return (
-            court
-            for (text, _), court in matches.items()
+        for (text, _), court in matches.items():
             if all(
                 text not in other_text or text == other_text
                 for other_text, _ in matches
-            )
-        )
-
-    return (
-        court
-        for court in courts
-        if any(regex.fullmatch(court_str) for regex in court.regex)
-    )
+            ):
+                yield court
+    else:
+        for court in courts:
+            if any(regex.fullmatch(court_str) for regex in court.regex):
+                yield court
 
 
 def find_court_ids_by_name(
@@ -158,10 +154,10 @@ def _filter_courts_by_bankruptcy(
     courts: Iterable[Court], bankruptcy: bool | None
 ) -> Generator[Court]:
     if bankruptcy is None:
-        return courts
-    return (
-        court for court in courts if (court.type == "bankruptcy") == bankruptcy
-    )
+        yield from courts
+    for court in courts:
+        if (court.type == "bankruptcy") == bankruptcy:
+            yield court
 
 
 def _filter_out_parents(
@@ -177,7 +173,9 @@ def _filter_out_parents(
     courts = list(courts)
     parent_ids = {court.get("parent") for court in courts}
 
-    return (court for court in courts if court.id not in parent_ids)
+    for court in courts:
+        if court.id not in parent_ids:
+            yield court
 
 
 def _filter_courts_by_date(
