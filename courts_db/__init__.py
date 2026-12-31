@@ -5,11 +5,7 @@ from datetime import datetime
 from courts_db.models import CourtDict
 from courts_db.text_utils import strip_punc
 
-from .utils import make_court_dictionary
-
 __all__ = [
-    # lazy-loaded data structures:
-    "court_dict",
     # helper functions:
     "find_court_ids_by_name",
     "filter_courts_by_date",
@@ -17,18 +13,6 @@ __all__ = [
     "find_court_by_id",
     "find_court",
 ]
-
-
-def __getattr__(name):
-    """Lazy load data structures from loaders module."""
-    if name == "court_dict":
-        from .courts import courts
-
-        value = make_court_dictionary(courts)
-    else:
-        raise AttributeError(f"module {__name__} has no attribute {name}")
-    globals()[name] = value
-    return value
 
 
 def _filter_courts_by_location(
@@ -157,15 +141,15 @@ def filter_courts_by_bankruptcy(
     ]
 
 
-def find_court_by_id(court_id: str) -> list[dict]:
+def find_court_by_id(court_id: str) -> CourtDict | None:
     """Find court dictionary using court id code.
 
     :param court_id: Court code used by Courtlistener.com
     :return: Return dictionary court object from db
     """
-    from .courts import courts
+    from .court_dictionary import court_dict
 
-    return [court for court in courts if court["id"] == court_id]
+    return court_dict.get(court_id)
 
 
 def _filter_courts_by_bankruptcy(
@@ -229,10 +213,12 @@ def _filter_courts_by_date(
                     date_end = "2100-01-01"
 
             date_start = datetime.strptime(date_start, "%Y-%m-%d")
+            if date_start > date_found:
+                continue
             date_end = datetime.strptime(date_end, "%Y-%m-%d")
-
-            if date_start <= date_found <= date_end:
-                yield result
+            if date_end < date_found:
+                continue
+            yield result
 
 
 def find_court(

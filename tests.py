@@ -30,13 +30,13 @@ class DataTest(CourtsDBTestCase):
         )
         matches = find_court(court_str=court_str_example)
         self.assertEqual(
-            find_court_by_id(matches[0])[0].get("parent", None), "calctapp"
+            find_court_by_id(matches[0]).get("parent", None), "calctapp"
         )
 
         court_str_example = "Supreme Court of the United States"
         matches = find_court(court_str=court_str_example)
         self.assertEqual(
-            find_court_by_id(matches[0])[0].get("parent", None), None
+            find_court_by_id(matches[0]).get("parent", None), None
         )
 
         for court in self.courts:
@@ -44,7 +44,7 @@ class DataTest(CourtsDBTestCase):
             if reference is not None:
                 with self.subTest(court_id=court["id"]):
                     matches = find_court_by_id(reference)
-                    self.assertGreater(len(matches), 0, "No court found")
+                    self.assertIsNotNone(matches, "No court found")
 
     def test_appeal_to_courts(self):
         """Can we find the appeal_to court"""
@@ -54,7 +54,7 @@ class DataTest(CourtsDBTestCase):
             if reference is not None:
                 with self.subTest(court_id=court["id"]):
                     matches = find_court_by_id(reference)
-                    self.assertGreater(len(matches), 0, "No court found")
+                    self.assertIsNotNone(matches, "No court found")
 
     def test_all_example(self):
         """Can we extract the correct court id from string and date?"""
