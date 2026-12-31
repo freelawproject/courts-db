@@ -82,8 +82,8 @@ from .data.variables import (
     wy,
 )
 
-courts: tuple[CourtDict] = (
-    {
+courts: dict[str, CourtDict] = {
+    "alacirct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -100,7 +100,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "alactapp": {
         "citation_string": "Ala. Ct. App.",
         "court_url": "http://judicial.alabama.gov/",
         "dates": [{"end": "1969-01-01", "start": "1911-01-01"}],
@@ -120,7 +120,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "alacivapp": {
         "citation_string": "Ala. Civ. App.",
         "court_url": "http://judicial.alabama.gov/civil.cfm",
         "dates": [{"end": None, "start": "1969-01-01"}],
@@ -139,7 +139,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "alacrimapp": {
         "citation_string": "Ala. Crim. App.",
         "court_url": "http://judicial.alabama.gov/criminal.cfm",
         "dates": [{"end": None, "start": "1969-01-01"}],
@@ -161,7 +161,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "alajudct": {
         "appeal_to": "ala",
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -177,7 +177,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "aladistct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -194,7 +194,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "alajuvct": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -208,7 +208,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "alamunict": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -224,7 +224,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "alaproct": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -239,7 +239,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "alascct": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -253,7 +253,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ala": {
         "case_types": [],
         "citation_string": "Ala.",
         "court_url": "http://judicial.alabama.gov/supreme.cfm",
@@ -281,7 +281,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "almb": {
         "appeal_to": "ca11",
         "citation_string": "Bankr. M.D. Ala.",
         "court_url": "http://www.almb.uscourts.gov/",
@@ -304,7 +304,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "alnb": {
         "case_types": [],
         "citation_string": "Bankr. N.D. Ala.",
         "court_url": "http://www.alnb.uscourts.gov/",
@@ -327,7 +327,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "alsb": {
         "case_types": [],
         "citation_string": "Bankr. S.D. Ala.",
         "court_url": "http://www.alsb.uscourts.gov/",
@@ -347,7 +347,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "ald": {
         "active": False,
         "appeal_to": "ca11",
         "citation_string": "D. Ala.",
@@ -367,7 +367,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "circtdal": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -389,7 +389,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtmdal": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -411,7 +411,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtndal": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -434,7 +434,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtsdal": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -455,7 +455,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "almd": {
         "appeal_to": "ca11",
         "citation_string": "M.D. Ala.",
         "court_url": "http://www.almd.uscourts.gov/",
@@ -485,7 +485,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "alnd": {
         "appeal_to": "ca11",
         "citation_string": "N.D. Ala.",
         "court_url": "http://www.alnd.uscourts.gov/",
@@ -534,7 +534,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "alsd": {
         "appeal_to": "ca11",
         "citation_string": "S.D. Ala.",
         "court_url": "https://www.alsd.uscourts.gov/",
@@ -568,7 +568,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "alaskactapp": {
         "appeal_to": None,
         "citation_string": "Alaska Ct. App.",
         "court_url": "http://courts.alaska.gov/appcts.htm",
@@ -588,7 +588,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "akdistct": {
         "appeal_to": None,
         "citation_string": "",
         "dates": [{"end": None, "start": "1959-01-01"}],
@@ -606,7 +606,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "aksuperct": {
         "appeal_to": None,
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -624,7 +624,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "alaska": {
         "citation_string": "Alaska",
         "court_url": "http://courts.alaska.gov/sp.htm",
         "dates": [{"end": None, "start": "1959-01-01"}],
@@ -641,7 +641,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "akb": {
         "case_types": [],
         "citation_string": "Bankr. D. Alaska",
         "court_url": "http://www.akb.uscourts.gov/",
@@ -655,7 +655,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "akd": {
         "citation_string": "D. Alaska",
         "court_url": "http://www.akd.uscourts.gov/",
         "dates": [{"end": None, "start": "1888-01-01"}],
@@ -695,7 +695,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "amsamoatc": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -710,7 +710,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "amsamoa": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -725,7 +725,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "arizctapp": {
         "case_types": [],
         "citation_string": "Ariz. Ct. App.",
         "court_url": "http://www.azcourts.gov/AZCourts/CourtofAppeals.aspx‎",
@@ -747,7 +747,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "azjustct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -765,7 +765,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "azsuperct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -782,7 +782,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ariz": {
         "case_types": [],
         "citation_string": "Ariz.",
         "court_url": "http://www.azcourts.gov/azsupremecourt.aspx",
@@ -803,7 +803,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ariztaxct": {
         "case_types": [],
         "citation_string": "",
         "court_url": "http://www.superiorcourt.maricopa.gov/SuperiorCourt/TaxCourt/",
@@ -817,7 +817,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ftmcdowell": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -835,7 +835,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "ftmcdowct": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -853,7 +853,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "ftmcdowctapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -871,7 +871,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "hopiappct": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -892,7 +892,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "hopitr": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -910,7 +910,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "navajoctapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -929,7 +929,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "navajochildct": {
         "citation_string": "",
         "court_url": "",
         "dates": [{"end": None, "start": None}],
@@ -945,7 +945,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "trial",
     },
-    {
+    "navajodistct": {
         "appeal_to": None,
         "citation_string": "",
         "court_url": "http://www.navajocourts.org/indexsuct.htm",
@@ -963,7 +963,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "navajofamct": {
         "citation_string": "",
         "court_url": "",
         "dates": [{"end": None, "start": None}],
@@ -979,7 +979,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "trial",
     },
-    {
+    "navajo": {
         "appeal_to": None,
         "citation_string": "",
         "court_url": "http://www.navajocourts.org/indexsuct.htm",
@@ -997,7 +997,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "arb": {
         "case_types": [],
         "citation_string": "Bankr. D. Ariz.",
         "court_url": "https://ecf.azb.uscourts.gov/",
@@ -1014,7 +1014,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "azd": {
         "appeal_to": "ca9",
         "citation_string": "D. Ariz.",
         "court_url": "http://www.azd.uscourts.gov/",
@@ -1044,7 +1044,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "circtdar": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -1066,7 +1066,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtedar": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -1088,7 +1088,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdterrar": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -1104,7 +1104,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtwdar": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -1126,7 +1126,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "ared": {
         "appeal_to": "ca8",
         "citation_string": "E.D. Ark.",
         "court_url": "http://www.are.uscourts.gov/",
@@ -1157,7 +1157,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "arwd": {
         "appeal_to": "ca8",
         "citation_string": "W.D. Ark.",
         "court_url": "http://www.arwd.uscourts.gov/",
@@ -1195,7 +1195,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "arkag": {
         "case_types": [],
         "citation_string": "Ark. Att'y Gen.",
         "court_url": "http://www.arkansasag.gov/",
@@ -1209,7 +1209,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "ag",
     },
-    {
+    "arkcirct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1819-01-01"}],
@@ -1225,7 +1225,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "arkcityct": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://courts.arkansas.gov/content/city-courts",
@@ -1243,7 +1243,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "arkctapp": {
         "case_types": [],
         "citation_string": "Ark. Ct. App.",
         "court_url": "https://courts.arkansas.gov/courts/court-of-appeals",
@@ -1259,7 +1259,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "arkdistct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -1276,7 +1276,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ark": {
         "case_types": [],
         "citation_string": "Ark.",
         "court_url": "https://courts.arkansas.gov/courts/supreme-court",
@@ -1303,7 +1303,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "arkworkcompcom": {
         "case_types": [],
         "citation_string": "Ark. Workers' Comp.",
         "court_url": "http://www.awcc.state.ar.us/",
@@ -1317,7 +1317,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "areb": {
         "case_types": [],
         "citation_string": "Bankr. E.D. Ark.",
         "court_url": "http://www.arb.uscourts.gov/",
@@ -1334,7 +1334,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "arwb": {
         "case_types": [],
         "citation_string": "Bankr. W.D. Ark.",
         "court_url": "http://www.arb.uscourts.gov/",
@@ -1351,7 +1351,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "ard": {
         "active": False,
         "citation_string": "",
         "dates": [{"end": "1851-03-03", "start": "1836-06-15"}],
@@ -1372,7 +1372,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "usberlinct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1990-09-12", "start": "1955-04-28"}],
@@ -1386,7 +1386,7 @@ courts: tuple[CourtDict] = (
         "system": "extraterritorial",
         "type": "special",
     },
-    {
+    "circtdca": {
         "active": False,
         "case_types": [],
         "citation_string": "C. Cal.",
@@ -1408,7 +1408,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtndca": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -1430,7 +1430,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtsdca": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -1451,7 +1451,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "caed": {
         "active": True,
         "appeal_to": "ca9",
         "citation_string": "E.D. Cal.",
@@ -1474,7 +1474,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "cand": {
         "active": True,
         "appeal_to": "ca9",
         "citation_string": "N.D. Cal.",
@@ -1520,7 +1520,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "casd": {
         "active": True,
         "appeal_to": "ca9",
         "citation_string": "S.D. Cal.",
@@ -1569,7 +1569,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "calag": {
         "case_types": [],
         "citation_string": "Cal. Att'y Gen.",
         "court_url": "https://oag.ca.gov/",
@@ -1583,7 +1583,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "ag",
     },
-    {
+    "calctapp": {
         "case_types": [],
         "citation_string": "Cal. Ct. App.",
         "court_url": "http://www.courts.ca.gov/courtsofappeal.htm",
@@ -1607,7 +1607,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "calctapp5d": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.courts.ca.gov/5dca.htm",
@@ -1627,7 +1627,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "calctapp1d": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.courts.ca.gov/1dca.htm",
@@ -1654,7 +1654,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "calctapp4d": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.courts.ca.gov/4dca.htm",
@@ -1671,7 +1671,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "calctapp4d1": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.courts.ca.gov/4dca.htm",
@@ -1699,7 +1699,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "calctapp4d2": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.courts.ca.gov/4dca.htm",
@@ -1727,7 +1727,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "calctapp4d3": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.courts.ca.gov/4dca.htm",
@@ -1755,7 +1755,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "calctapp2d": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.courts.ca.gov/2dca.htm",
@@ -1780,7 +1780,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "calctapp6d": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.courts.ca.gov/6dca.htm",
@@ -1797,7 +1797,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "calctapp3d": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.courts.ca.gov/3dca.htm",
@@ -1814,7 +1814,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "caldistct": {
         "citation_string": "Cal. Dist. Ct.",
         "dates": [{"end": "1879-12-31", "start": "1849-01-01"}],
         "examples": [],
@@ -1831,7 +1831,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "montereydistct": {
         "citation_string": "Monterey Dist. Ct.",
         "dates": [{"end": "1879-12-31", "start": "1849-01-01"}],
         "examples": [],
@@ -1846,7 +1846,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "placerdistct": {
         "citation_string": "Placer Dist. Ct.",
         "dates": [{"end": "1879-12-31", "start": "1849-01-01"}],
         "examples": [],
@@ -1861,7 +1861,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "sacdistct": {
         "citation_string": "Sacramento Dist. Ct.",
         "dates": [{"end": "1879-12-31", "start": "1849-01-01"}],
         "examples": [],
@@ -1876,7 +1876,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "sfdistct": {
         "citation_string": "S.F. Dist. Ct.",
         "dates": [{"end": "1879-12-31", "start": "1849-01-01"}],
         "examples": [],
@@ -1891,7 +1891,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "santacruzdistct": {
         "citation_string": "Santa Cruz Dist. Ct.",
         "dates": [{"end": "1879-12-31", "start": "1849-01-01"}],
         "examples": [],
@@ -1906,7 +1906,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "shastadistct": {
         "citation_string": "Shasta Dist. Ct.",
         "dates": [{"end": "1879-12-31", "start": "1849-01-01"}],
         "examples": [],
@@ -1921,7 +1921,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "siskiyoudistct": {
         "citation_string": "Siskiyou Dist. Ct.",
         "dates": [{"end": "1879-12-31", "start": "1849-01-01"}],
         "examples": [],
@@ -1936,7 +1936,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "trinitydistct": {
         "citation_string": "Trinity Dist. Ct.",
         "dates": [{"end": "1879-12-31", "start": "1849-01-01"}],
         "examples": [],
@@ -1951,7 +1951,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "yrekadistct": {
         "citation_string": "Yreka Dist. Ct.",
         "dates": [{"end": "1879-12-31", "start": "1849-01-01"}],
         "examples": [],
@@ -1966,7 +1966,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "yubadistct": {
         "citation_string": "Yuba Dist. Ct.",
         "dates": [{"end": "1879-12-31", "start": "1849-01-01"}],
         "examples": [],
@@ -1981,7 +1981,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "calsuperct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1879-01-01"}],
@@ -2006,7 +2006,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "calsuppctla": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -2031,7 +2031,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "calsuppctsf": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -2057,7 +2057,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "calappdeptsuper": {
         "case_types": [],
         "citation_string": "Cal. App. Dep’t Super. Ct.",
         "dates": [{"end": None, "start": "1998-01-01"}],
@@ -2113,7 +2113,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "cal": {
         "case_types": [],
         "citation_string": "Cal.",
         "court_url": "http://www.courts.ca.gov/supremecourt.htm",
@@ -2138,7 +2138,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ca9": {
         "case_types": [],
         "citation_string": "9th Cir.",
         "court_url": "http://www.ca9.uscourts.gov/",
@@ -2175,7 +2175,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "caljp": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -2192,7 +2192,7 @@ courts: tuple[CourtDict] = (
         "system": "special",
         "type": "trial",
     },
-    {
+    "bap9": {
         "active": True,
         "case_types": [],
         "citation_string": "9th Cir. BAP",
@@ -2215,7 +2215,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "cacb": {
         "case_types": [],
         "citation_string": "Bankr. C.D. Cal.",
         "court_url": "http://www.cacb.uscourts.gov/",
@@ -2232,7 +2232,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "caeb": {
         "case_types": [],
         "citation_string": "Bankr. E.D. Cal.",
         "court_url": "http://www.caeb.uscourts.gov/",
@@ -2246,7 +2246,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "canb": {
         "case_types": [],
         "citation_string": "Bankr. N.D. Cal.",
         "court_url": "http://www.canb.uscourts.gov/",
@@ -2264,7 +2264,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "casb": {
         "case_types": [],
         "citation_string": "Bankr. S.D. Cal.",
         "court_url": "http://www.casb.uscourts.gov/",
@@ -2281,7 +2281,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "cacd": {
         "active": True,
         "appeal_to": "ca9",
         "citation_string": "C.D. Cal.",
@@ -2333,7 +2333,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "californiad": {
         "active": False,
         "appeal_to": "ca9",
         "citation_string": "D. Cal.",
@@ -2354,7 +2354,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "judcoun9": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Judicial Council of The Ninth Circuit"],
@@ -2370,7 +2370,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "circtdco": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -2389,7 +2389,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "judcoun10": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Judicial Council of The Tenth Circuit"],
@@ -2402,7 +2402,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "cosuperct": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -2417,7 +2417,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "cosuperctdenver": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -2433,7 +2433,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "coloag": {
         "case_types": [],
         "citation_string": "Colo. Att'y Gen.",
         "court_url": "http://coag.gov/",
@@ -2447,7 +2447,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "ag",
     },
-    {
+    "colctyct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -2464,7 +2464,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "colctyctarapaho": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "division_type": "county",
@@ -2481,7 +2481,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "colctyctbent": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "division_type": "county",
@@ -2498,7 +2498,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "colctyctboulder": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "division_type": "county",
@@ -2515,7 +2515,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "colctyctdouglas": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "division_type": "county",
@@ -2532,7 +2532,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "colctyctfremont": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "division_type": "county",
@@ -2549,7 +2549,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "colctyctgarfiel": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "division_type": "county",
@@ -2566,7 +2566,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "colctyctlarimer": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "division_type": "county",
@@ -2583,7 +2583,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "colctyctmeyer": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "division_type": "county",
@@ -2600,7 +2600,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "colctyctotero": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "division_type": "county",
@@ -2617,7 +2617,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "colctyctpitkin": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "division_type": "county",
@@ -2634,7 +2634,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "colctyctpueblo": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "division_type": "county",
@@ -2651,7 +2651,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "colctyctteller": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "division_type": "county",
@@ -2668,7 +2668,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "coloctapp": {
         "case_types": [],
         "citation_string": "Colo. Ct. App.",
         "court_url": "http://www.courts.state.co.us/Courts/Court_of_Appeals/",
@@ -2689,7 +2689,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "coldistct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -2707,7 +2707,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "coloworkcompcom": {
         "case_types": [],
         "citation_string": "Colo. Indus. Cl. App.",
         "court_url": "https://www.colorado.gov/pacific/cdle/icao-wc",
@@ -2721,7 +2721,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "colmunict": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -2737,7 +2737,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "colo": {
         "case_types": [],
         "citation_string": "Colo.",
         "court_url": "http://www.coloradosupremecourt.com/",
@@ -2753,7 +2753,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "colwaterct": {
         "citation_string": "",
         "dates": [{"end": None, "start": "1969-01-01"}],
         "division_type": "Seven Water Basins",
@@ -2770,7 +2770,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ca10": {
         "case_types": [],
         "citation_string": "10th Cir.",
         "court_url": "http://www.ca10.uscourts.gov/",
@@ -2794,7 +2794,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "denjuvct": {
         "citation_string": "",
         "dates": [{"end": None, "start": "1907-01-01"}],
         "division_type": "local",
@@ -2811,7 +2811,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "denproct": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "division_type": "local",
@@ -2828,7 +2828,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "bap10": {
         "active": True,
         "citation_string": "10th Cir. BAP",
         "court_url": "",
@@ -2848,7 +2848,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "cob": {
         "case_types": [],
         "citation_string": "Bankr.D. Colo.",
         "court_url": "http://www.cob.uscourts.gov/",
@@ -2866,7 +2866,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "cod": {
         "appeal_to": "ca10",
         "citation_string": "D. Colo.",
         "court_url": "http://www.cod.uscourts.gov/",
@@ -2893,7 +2893,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "circtdct": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -2916,7 +2916,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "conncirct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -2930,7 +2930,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "connworkcompcom": {
         "case_types": [],
         "citation_string": "Conn. Comp. Rev. Bd.",
         "court_url": "http://wcc.state.ct.us/crb/menus/crb-opin.htm",
@@ -2944,7 +2944,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "connappct": {
         "case_types": [],
         "citation_string": "Conn. App. Ct.",
         "court_url": "http://www.jud.ct.gov/external/supapp/appellate.htm",
@@ -2971,7 +2971,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "connproct": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -2986,7 +2986,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "connsuperct": {
         "citation_string": "Conn. Super. Ct.",
         "court_url": "http://www.jud.ct.gov/external/super/‎",
         "dates": [{"end": None, "start": "1818-01-01"}],
@@ -3013,7 +3013,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "conn": {
         "active": False,
         "case_types": [],
         "citation_string": "Conn.",
@@ -3040,7 +3040,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "moheganelders": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -3056,7 +3056,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "conncpct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -3083,7 +3083,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "pequotctapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -3101,7 +3101,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "pequotct": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -3119,7 +3119,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "mohegangctapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -3137,7 +3137,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "mohegangct": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -3155,7 +3155,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "moheganct": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -3173,7 +3173,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "moheganctapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -3191,7 +3191,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "ctb": {
         "case_types": [],
         "citation_string": "Bankr. D. Conn.",
         "court_url": "http://www.ctb.uscourts.gov/",
@@ -3214,7 +3214,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "ctd": {
         "appeal_to": "ca2",
         "citation_string": "D. Conn.",
         "court_url": "http://www.ctd.uscourts.gov/",
@@ -3245,7 +3245,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "usjudconfcomdis": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [
@@ -3263,7 +3263,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "judcoundc": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Judicial Council of the District of Columbia Circuit"],
@@ -3278,7 +3278,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "dakotasup": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -3296,7 +3296,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "circtdel": {
         "active": False,
         "case_types": [],
         "citation_string": "Cir. Ct. Del.",
@@ -3321,7 +3321,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "ded": {
         "appeal_to": "ca3",
         "citation_string": "D. Del.",
         "court_url": "http://www.ded.uscourts.gov/",
@@ -3349,7 +3349,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "delgensess": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -3381,7 +3381,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "deljudct": {
         "case_types": [],
         "citation_string": "Ct. Jud. Del.",
         "court_url": "http://courts.delaware.gov/",
@@ -3398,7 +3398,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "delaldct": {
         "active": True,
         "appeal_to": "delctcompl",
         "citation_string": "",
@@ -3416,7 +3416,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "delch": {
         "active": False,
         "citation_string": "Del. Ch.",
         "court_url": "http://courts.delaware.gov/chancery/",
@@ -3444,7 +3444,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "delctcompl": {
         "active": True,
         "case_types": [],
         "citation_string": "Del. Ct. Com. Pl.",
@@ -3481,7 +3481,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "deloyerterm": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -3502,7 +3502,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "delfamct": {
         "case_types": [],
         "citation_string": "Del. Fm. Ct.",
         "court_url": "http://courts.delaware.gov/family/‎",
@@ -3519,7 +3519,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "deljustpct": {
         "active": True,
         "citation_string": "",
         "dates": [
@@ -3542,7 +3542,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "del": {
         "active": False,
         "case_types": [],
         "citation_string": "Del.",
@@ -3571,7 +3571,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "delorphct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -3592,7 +3592,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "delsuperct": {
         "active": False,
         "citation_string": "Del. Super. Ct. ",
         "court_url": "http://courts.delaware.gov/Superior/",
@@ -3618,7 +3618,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial & iac",
     },
-    {
+    "deb": {
         "case_types": [],
         "citation_string": "Bankr. D. Del.",
         "court_url": "http://www.deb.uscourts.gov/",
@@ -3639,7 +3639,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "kingsbench": {
         "case_types": [],
         "citation_string": "King's Bench",
         "court_url": "https://en.wikipedia.org/wiki/Court_of_King%27s_Bench_(England)",
@@ -3653,7 +3653,7 @@ courts: tuple[CourtDict] = (
         "system": "international",
         "type": "international",
     },
-    {
+    "highctjchuk": {
         "case_types": [],
         "citation_string": "High Ct. J. Ch.",
         "court_url": "",
@@ -3667,7 +3667,7 @@ courts: tuple[CourtDict] = (
         "system": "international",
         "type": "international",
     },
-    {
+    "houseoflordsuk": {
         "citation_string": "HL",
         "dates": [{"end": None, "start": None}],
         "examples": ["House of Lords"],
@@ -3680,7 +3680,7 @@ courts: tuple[CourtDict] = (
         "system": "international",
         "type": "international",
     },
-    {
+    "flmd": {
         "appeal_to": "ca11",
         "citation_string": "M.D. Fla.",
         "court_url": "http://www.flmd.uscourts.gov/",
@@ -3712,7 +3712,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "flnd": {
         "appeal_to": "ca11",
         "citation_string": "N.D. Fla.",
         "court_url": "http://www.flnd.uscourts.gov/",
@@ -3743,7 +3743,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "flsd": {
         "appeal_to": "ca11",
         "citation_string": "S.D. Fla.",
         "court_url": "http://www.flsd.uscourts.gov/",
@@ -3790,7 +3790,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "dadectypropbd": {
         "case_types": [],
         "citation_string": "Dade Cty. Prop. Appraisal Adjmt. Bd.",
         "court_url": "",
@@ -3807,7 +3807,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "fladepthrehabil": {
         "case_types": [],
         "citation_string": "Fla. Dep't. of H. Rehabil. Serv.",
         "court_url": "",
@@ -3824,7 +3824,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "jaxcivservbd": {
         "case_types": [],
         "citation_string": "Jax. Civ. Serv. Bd.",
         "court_url": "",
@@ -3839,7 +3839,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "fladeptenvreg": {
         "case_types": [],
         "citation_string": "Fla. Dep't. Env. Reg.",
         "court_url": "",
@@ -3856,7 +3856,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "fladeptrev": {
         "case_types": [],
         "citation_string": "Fla. Dep't Rev.",
         "court_url": "",
@@ -3871,7 +3871,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "fladivadminhrg": {
         "case_types": [],
         "citation_string": "Fla. Div. Admin. Hr'g",
         "court_url": "",
@@ -3888,7 +3888,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "superctsdfla": {
         "case_types": [],
         "citation_string": "Super. Ct. S.D. Fla.",
         "court_url": "",
@@ -3907,7 +3907,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "flaag": {
         "case_types": [],
         "citation_string": "Fla. Att'y Gen.",
         "court_url": "http://www.myfloridalegal.com/",
@@ -3921,7 +3921,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "ag",
     },
-    {
+    "flacirct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1850-01-01"}],
@@ -3938,7 +3938,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct10": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -3953,7 +3953,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct11": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -3968,7 +3968,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct12": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -3983,7 +3983,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct13": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -3998,7 +3998,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct14": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4013,7 +4013,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct15": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4028,7 +4028,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct16": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4043,7 +4043,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct17": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4058,7 +4058,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct18": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4073,7 +4073,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct19": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4088,7 +4088,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct1": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4103,7 +4103,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct20": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4118,7 +4118,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct2": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4133,7 +4133,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct3": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4148,7 +4148,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct4": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4163,7 +4163,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct5": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4178,7 +4178,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct6": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4193,7 +4193,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct7": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4208,7 +4208,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct8": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4223,7 +4223,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct9": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4238,7 +4238,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -4254,7 +4254,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct1": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4269,7 +4269,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct2": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4284,7 +4284,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct3": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4299,7 +4299,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct4": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4314,7 +4314,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct5": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4329,7 +4329,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct6": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4344,7 +4344,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct7": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4359,7 +4359,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct8": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4374,7 +4374,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct9": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4389,7 +4389,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct10": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4404,7 +4404,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct11": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4419,7 +4419,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct12": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4434,7 +4434,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct13": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4449,7 +4449,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct14": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4464,7 +4464,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct15": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4479,7 +4479,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct16": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4494,7 +4494,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct17": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4509,7 +4509,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct18": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4524,7 +4524,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct19": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4539,7 +4539,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct20": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4554,7 +4554,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct21": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4569,7 +4569,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct22": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4584,7 +4584,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct23": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4599,7 +4599,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct24": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4614,7 +4614,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct25": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4629,7 +4629,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct26": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4644,7 +4644,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct27": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4659,7 +4659,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct28": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4674,7 +4674,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct29": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4689,7 +4689,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct30": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4704,7 +4704,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct31": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4719,7 +4719,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct32": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4734,7 +4734,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct33": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4749,7 +4749,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct34": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4764,7 +4764,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct35": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4779,7 +4779,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct36": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4794,7 +4794,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct37": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4809,7 +4809,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct38": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4824,7 +4824,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct39": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4839,7 +4839,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct40": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4854,7 +4854,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct41": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4869,7 +4869,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct42": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4884,7 +4884,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct43": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4902,7 +4902,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct44": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4917,7 +4917,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct45": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4932,7 +4932,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct46": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4947,7 +4947,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct47": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4962,7 +4962,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct48": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4977,7 +4977,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct49": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -4992,7 +4992,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct50": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5007,7 +5007,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct51": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5022,7 +5022,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct52": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5037,7 +5037,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct53": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5052,7 +5052,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct54": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5067,7 +5067,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct57": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5082,7 +5082,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct58": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5097,7 +5097,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct59": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5112,7 +5112,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct55": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5127,7 +5127,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct56": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5142,7 +5142,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct60": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5157,7 +5157,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct61": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5172,7 +5172,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct62": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5187,7 +5187,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct63": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5202,7 +5202,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct64": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5217,7 +5217,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct65": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5232,7 +5232,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct66": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5247,7 +5247,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyct67": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5262,7 +5262,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "fladistctapp": {
         "case_types": [],
         "citation_string": "Fla. Dist. Ct. App.",
         "court_url": "http://www.flcourts.org/courts/dca/dca.shtml",
@@ -5309,7 +5309,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "fladistctapp5": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5327,7 +5327,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "fladistctapp1": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5345,7 +5345,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "fladistctapp4": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5363,7 +5363,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "fladistctapp6": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://6dca.flcourts.gov",
@@ -5381,7 +5381,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "fladistctapp2": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5399,7 +5399,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "fladistctapp3": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5417,7 +5417,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "flaindcommn": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5431,7 +5431,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "flajudct": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5445,7 +5445,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flajudct9": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5460,7 +5460,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flajudct1": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5475,7 +5475,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flajudct2": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5490,7 +5490,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flajudct13": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5505,7 +5505,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flajudct3": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5520,7 +5520,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flajudct8": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5535,7 +5535,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flajudct5": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5550,7 +5550,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flajudct11": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5565,7 +5565,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flajudct4": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5580,7 +5580,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flajudct12": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5595,7 +5595,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flajudct10": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5610,7 +5610,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flajudct14": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5625,7 +5625,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flajudct7": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5640,7 +5640,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flajudct6": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5655,7 +5655,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flajuv": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5669,7 +5669,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flajuv1": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5684,7 +5684,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flamunict": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5698,7 +5698,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flamunict1": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5713,7 +5713,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flamunict3": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5728,7 +5728,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flamunict2": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5743,7 +5743,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flapubserv": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5769,7 +5769,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "flarealestcommn": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5783,7 +5783,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "flasmclct": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5797,7 +5797,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flasmclct1": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5812,7 +5812,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flasmclct3": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5827,7 +5827,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flasmclct2": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5842,7 +5842,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flasmclct4": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5857,7 +5857,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "fla": {
         "case_types": [],
         "citation_string": "Fla.",
         "court_url": "http://www.floridasupremecourt.org/",
@@ -5874,7 +5874,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "flactyctrec": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5888,7 +5888,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyctrec5": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5903,7 +5903,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyctrec7": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5918,7 +5918,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyctrec6": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5936,7 +5936,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyctrec1": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5951,7 +5951,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyctrec4": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5966,7 +5966,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyctrec2": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -5981,7 +5981,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flactyctrec3": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6002,7 +6002,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flmb": {
         "case_types": [],
         "citation_string": "Bankr. M.D. Fla.",
         "court_url": "http://www.flmb.uscourts.gov/",
@@ -6024,7 +6024,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "flnb": {
         "case_types": [],
         "citation_string": "Bankr. N.D. Fla.",
         "court_url": "http://www.flnb.uscourts.gov/",
@@ -6041,7 +6041,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "flsb": {
         "case_types": [],
         "citation_string": "Bankr. S.D. Florida",
         "court_url": "http://www.flsb.uscourts.gov/",
@@ -6083,7 +6083,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtndfl": {
         "active": False,
         "case_types": [],
         "citation_string": "C.C.N.D. Fla.",
@@ -6111,7 +6111,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtsdfl": {
         "active": False,
         "case_types": [],
         "citation_string": "C.C.S.D. Fla.",
@@ -6132,7 +6132,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "fld": {
         "appeal_to": "ca11",
         "citation_string": "D. Fla.",
         "dates": [
@@ -6154,7 +6154,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "flacirct1esc": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6169,7 +6169,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct1oka": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6184,7 +6184,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct1san": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6199,7 +6199,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct1wal": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6214,7 +6214,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct10har": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6229,7 +6229,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct10hig": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6244,7 +6244,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct10pol": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6259,7 +6259,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct11mia": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6277,7 +6277,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct12des": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6292,7 +6292,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct12man": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6307,7 +6307,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct12sar": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6322,7 +6322,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct13hil": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6337,7 +6337,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct14bay": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6352,7 +6352,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct14cal": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6367,7 +6367,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct14gul": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6382,7 +6382,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct14hol": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6397,7 +6397,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct14jac": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6412,7 +6412,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct14was": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6427,7 +6427,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct15pal": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6442,7 +6442,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct16mon": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6457,7 +6457,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct17bro": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6472,7 +6472,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct18bre": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6487,7 +6487,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct18sem": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6502,7 +6502,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct19ind": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6517,7 +6517,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct19mar": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6532,7 +6532,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct19oke": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6547,7 +6547,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct19stl": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6562,7 +6562,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct2fra": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6577,7 +6577,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct2gad": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6592,7 +6592,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct2jef": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6607,7 +6607,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct2leo": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6622,7 +6622,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct2lib": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6637,7 +6637,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct2wak": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6652,7 +6652,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct20cha": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6667,7 +6667,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct20col": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6682,7 +6682,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct20gla": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6697,7 +6697,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct20hen": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6712,7 +6712,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct20lee": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6727,7 +6727,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct3col": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6742,7 +6742,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct3dix": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6757,7 +6757,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct3ham": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6772,7 +6772,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct3laf": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6787,7 +6787,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct3mad": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6802,7 +6802,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct3suw": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6820,7 +6820,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct3tay": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6835,7 +6835,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct4cla": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6850,7 +6850,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct4duv": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6865,7 +6865,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct4nas": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6880,7 +6880,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct5cit": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6895,7 +6895,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct5her": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6910,7 +6910,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct5lak": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6925,7 +6925,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct5mar": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6940,7 +6940,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct5sum": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6955,7 +6955,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct6pas": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6970,7 +6970,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct6pin": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -6985,7 +6985,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct7fla": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -7000,7 +7000,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct7put": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -7015,7 +7015,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct7stj": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -7030,7 +7030,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct7vol": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -7045,7 +7045,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct8ala": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -7060,7 +7060,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct8bak": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -7075,7 +7075,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct8bra": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -7090,7 +7090,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct8gil": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -7105,7 +7105,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct8lev": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -7120,7 +7120,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct8uni": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -7135,7 +7135,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct9ora": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -7150,7 +7150,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "flacirct9osc": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -7165,7 +7165,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "circtdga": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -7193,7 +7193,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtndga": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -7214,7 +7214,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtsdga": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -7235,7 +7235,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "gamd": {
         "appeal_to": "ca11",
         "citation_string": "M.D. Ga.",
         "court_url": "http://www.gamd.uscourts.gov/",
@@ -7256,7 +7256,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "gand": {
         "appeal_to": "ca11",
         "citation_string": "N.D. Ga.",
         "court_url": "http://www.gand.uscourts.gov/",
@@ -7295,7 +7295,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "gasd": {
         "appeal_to": "ca11",
         "citation_string": "S.D. Ga.",
         "court_url": "http://www.gasd.uscourts.gov/",
@@ -7339,7 +7339,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "judcoun11": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Judicial Council of The Eleventh Circuit"],
@@ -7352,7 +7352,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "gabizct": {
         "citation_string": "",
         "dates": [{"end": None, "start": "2020-08-01"}],
         "examples": [],
@@ -7367,7 +7367,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gactapp": {
         "case_types": [],
         "citation_string": "Ga. Ct. App.",
         "court_url": "http://www.gaappeals.us/",
@@ -7388,7 +7388,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "gaoyertermct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -7402,7 +7402,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "gajuvct": {
         "citation_string": "",
         "dates": [
             {
@@ -7423,7 +7423,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gamagct": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -7438,7 +7438,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gamunict": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -7454,7 +7454,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gaproct": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "division_type": "county",
@@ -7470,7 +7470,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gastct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -7488,7 +7488,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -7505,7 +7505,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctburke": {
         "case_types": [],
         "citation_string": "Burke Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7521,7 +7521,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctcarrol": {
         "case_types": [],
         "citation_string": "Carroll Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7537,7 +7537,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctchatha": {
         "case_types": [],
         "citation_string": "Chatham Superior Court",
         "dates": [{"end": None, "start": None}],
@@ -7556,7 +7556,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctclark": {
         "case_types": [],
         "citation_string": "Clark Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7572,7 +7572,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctclarke": {
         "case_types": [],
         "citation_string": "Clarke Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7588,7 +7588,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctcobb": {
         "case_types": [],
         "citation_string": "Cobb Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7604,7 +7604,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctcolumb": {
         "case_types": [],
         "citation_string": "Columbia Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7620,7 +7620,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctcoweta": {
         "case_types": [],
         "citation_string": "Coweta Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7636,7 +7636,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctdekalb": {
         "case_types": [],
         "citation_string": "DeKalb Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7652,7 +7652,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctdecatu": {
         "case_types": [],
         "citation_string": "Decatur Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7668,7 +7668,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctearl": {
         "case_types": [],
         "citation_string": "Early Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7684,7 +7684,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctelbert": {
         "case_types": [],
         "citation_string": "Elbert Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7700,7 +7700,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctfay": {
         "case_types": [],
         "citation_string": "Fayette Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7716,7 +7716,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctfrankl": {
         "case_types": [],
         "citation_string": "Franklin Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7732,7 +7732,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctgwin": {
         "case_types": [],
         "citation_string": "Gwinnett Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7748,7 +7748,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasupercthabers": {
         "case_types": [],
         "citation_string": "Habersham Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7764,7 +7764,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasupercthall": {
         "case_types": [],
         "citation_string": "Hall Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7780,7 +7780,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasupercthancoc": {
         "case_types": [],
         "citation_string": "Hancock Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7796,7 +7796,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctharris": {
         "case_types": [],
         "citation_string": "Harris Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7812,7 +7812,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctheard": {
         "case_types": [],
         "citation_string": "Heard Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7828,7 +7828,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasupercthous": {
         "case_types": [],
         "citation_string": "Houston Superior Court",
         "dates": [{"end": None, "start": None}],
@@ -7844,7 +7844,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctlee": {
         "case_types": [],
         "citation_string": "Lee Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7860,7 +7860,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctliber": {
         "case_types": [],
         "citation_string": "Liberty Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7879,7 +7879,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctlincol": {
         "case_types": [],
         "citation_string": "Lincoln Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7895,7 +7895,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctmacon": {
         "case_types": [],
         "citation_string": "Macon Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7911,7 +7911,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctmari": {
         "case_types": [],
         "citation_string": "Marion Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7927,7 +7927,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctmeriw": {
         "case_types": [],
         "citation_string": "Meriwether Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7943,7 +7943,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctmuscog": {
         "case_types": [],
         "citation_string": "Muscogee Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7959,7 +7959,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctogleth": {
         "case_types": [],
         "citation_string": "Oglethorpe Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -7975,7 +7975,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctpike": {
         "case_types": [],
         "citation_string": "Pike Superior Court",
         "dates": [{"end": None, "start": None}],
@@ -7991,7 +7991,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctrand": {
         "case_types": [],
         "citation_string": "Randolph Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -8007,7 +8007,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctrichm": {
         "case_types": [],
         "citation_string": "Richmond Superior Court",
         "dates": [{"end": None, "start": None}],
@@ -8026,7 +8026,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctserive": {
         "case_types": [],
         "citation_string": "Seriven Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -8042,7 +8042,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctsumter": {
         "case_types": [],
         "citation_string": "Sumter Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -8058,7 +8058,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasupercttalb": {
         "case_types": [],
         "citation_string": "Talbot Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -8074,7 +8074,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasupercttallia": {
         "case_types": [],
         "citation_string": "Talliaferro Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -8090,7 +8090,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasupercttroup": {
         "case_types": [],
         "citation_string": "Troup Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -8106,7 +8106,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctwalton": {
         "case_types": [],
         "citation_string": "Walton Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -8122,7 +8122,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctwashin": {
         "case_types": [],
         "citation_string": "Washington Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -8138,7 +8138,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "gasuperctwilkes": {
         "case_types": [],
         "citation_string": "Wilkes Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -8154,7 +8154,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ga": {
         "case_types": [],
         "citation_string": "Ga.",
         "court_url": "http://www.gasupreme.us/",
@@ -8177,7 +8177,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "gamb": {
         "case_types": [],
         "citation_string": "Bankr. M.D. Ga.",
         "court_url": "http://www.gamb.uscourts.gov/",
@@ -8201,7 +8201,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "ganb": {
         "case_types": [],
         "citation_string": "Bankr. N.D. Ga.",
         "court_url": "http://www.ganb.uscourts.gov/",
@@ -8219,7 +8219,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "gasb": {
         "case_types": [],
         "citation_string": "Bankr. S.D. Ga.",
         "court_url": "http://www.gasb.uscourts.gov/",
@@ -8236,7 +8236,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "ca11": {
         "appeal_to": "scotus",
         "citation_string": "11th Cir.",
         "court_url": "http://www.ca11.uscourts.gov/",
@@ -8277,7 +8277,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "gad": {
         "appeal_to": "ca11",
         "citation_string": "D. Ga.",
         "dates": [
@@ -8299,7 +8299,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "gud": {
         "case_types": [],
         "citation_string": "D. Guam",
         "court_url": "http://www.gud.uscourts.gov/",
@@ -8325,7 +8325,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "superctguam": {
         "case_types": [],
         "citation_string": "Super. Ct. Guam",
         "dates": [{"end": None, "start": None}],
@@ -8340,7 +8340,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "guam": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -8355,7 +8355,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "gub": {
         "case_types": [],
         "citation_string": "Bankr. D. Guam",
         "court_url": "https://en.wikipedia.org/wiki/District_Court_of_Guam",
@@ -8369,7 +8369,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "hawcirct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1959-01-01"}],
@@ -8386,7 +8386,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "hawdistct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1959-01-01"}],
@@ -8403,7 +8403,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "hawfamct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1959-01-01"}],
@@ -8420,7 +8420,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "hawapp": {
         "case_types": [],
         "citation_string": "Haw. App.",
         "court_url": "http://www.courts.state.hi.us/",
@@ -8440,7 +8440,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "hawtax": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -8454,7 +8454,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "hawlandct": {
         "citation_string": "",
         "dates": [{"end": None, "start": "1903-01-01"}],
         "examples": [],
@@ -8468,7 +8468,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "haw": {
         "case_types": [],
         "citation_string": "Haw.",
         "court_url": "http://www.courts.state.hi.us/",
@@ -8495,7 +8495,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "hib": {
         "case_types": [],
         "citation_string": "Bankr. D. Haw.",
         "court_url": "http://www.hib.uscourts.gov/",
@@ -8513,7 +8513,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "hid": {
         "appeal_to": "ca9",
         "citation_string": "D. Haw.",
         "court_url": "http://www.hid.uscourts.gov/",
@@ -8550,7 +8550,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "circtdid": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -8573,7 +8573,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "idahoctapp": {
         "case_types": [],
         "citation_string": "Idaho Ct. App.",
         "court_url": "http://www.isc.idaho.gov/",
@@ -8590,7 +8590,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "iddistct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -8607,7 +8607,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "iddrugct": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -8621,7 +8621,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "idmagdiv": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -8641,7 +8641,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "idmhct": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -8655,7 +8655,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "idaho": {
         "case_types": [],
         "citation_string": "Idaho",
         "court_url": "http://www.isc.idaho.gov/",
@@ -8676,7 +8676,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "idb": {
         "case_types": [],
         "citation_string": "Bankr. D. Idaho",
         "court_url": "http://www.id.uscourts.gov/",
@@ -8694,7 +8694,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "idd": {
         "appeal_to": "ca9",
         "citation_string": "D. Idaho",
         "court_url": "http://www.id.uscourts.gov/",
@@ -8724,7 +8724,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "circtdil": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -8746,7 +8746,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtedil": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -8767,7 +8767,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtndil": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -8788,7 +8788,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtsdil": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -8809,7 +8809,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "ilnd": {
         "case_types": [],
         "citation_string": "N.D. Ill.",
         "court_url": "http://www.ilnd.uscourts.gov/",
@@ -8886,7 +8886,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "ilsd": {
         "case_types": [],
         "citation_string": "S.D. Ill.",
         "court_url": "http://www.ilsd.uscourts.gov/",
@@ -8907,7 +8907,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "judcoun7": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Judicial Council of The Seventh Circuit"],
@@ -8923,7 +8923,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "illappct": {
         "citation_string": "Ill. App. Ct.",
         "court_url": "http://www.state.il.us/court/appellatecourt/",
         "dates": [{"end": None, "start": "1877-01-01"}],
@@ -8953,7 +8953,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ca7": {
         "case_types": [],
         "citation_string": "7th Cir.",
         "court_url": "http://www.ca7.uscourts.gov/",
@@ -8980,7 +8980,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "ilclaimsct": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -8997,7 +8997,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ilcd": {
         "case_types": [],
         "citation_string": "C.D. Ill.",
         "court_url": "http://www.ilcd.uscourts.gov/",
@@ -9015,7 +9015,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "illinoisd": {
         "case_types": [],
         "citation_string": "D. Ill.",
         "court_url": "http://www.uscourts.gov/",
@@ -9033,7 +9033,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "illinoised": {
         "case_types": [],
         "citation_string": "E.D. Ill.",
         "court_url": "https://en.wikipedia.org/wiki/United_States_District_Court_for_the_Eastern_District_of_Illinois",
@@ -9055,7 +9055,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "illcirct": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -9069,7 +9069,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ill": {
         "case_types": [],
         "citation_string": "Ill.",
         "court_url": "http://www.state.il.us/court/",
@@ -9084,7 +9084,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ilcb": {
         "case_types": [],
         "citation_string": "Bankr. C.D. Ill.",
         "court_url": "http://www.ilcb.uscourts.gov/",
@@ -9101,7 +9101,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "ilnb": {
         "case_types": [],
         "citation_string": "Bankr. N.D. Ill.",
         "court_url": "http://www.ilnb.uscourts.gov/",
@@ -9118,7 +9118,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "ilsb": {
         "case_types": [],
         "citation_string": "Bankr. S.D. Ill.",
         "court_url": "http://www.ilsb.uscourts.gov/",
@@ -9135,7 +9135,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtdin": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -9154,7 +9154,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "innd": {
         "case_types": [],
         "citation_string": "N.D. Ind.",
         "court_url": "http://www.innd.uscourts.gov/",
@@ -9184,7 +9184,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "insd": {
         "case_types": [],
         "citation_string": "S.D. Ind.",
         "court_url": "http://www.insd.uscourts.gov/",
@@ -9203,7 +9203,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "indcirct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1819-01-01"}],
@@ -9217,7 +9217,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "indctapp": {
         "case_types": [],
         "citation_string": "Ind. Ct. App.",
         "court_url": "http://www.in.gov/judiciary/appeals/",
@@ -9237,7 +9237,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "indsuperct": {
         "case_types": [],
         "citation_string": "Ind. Super Ct.",
         "court_url": "",
@@ -9251,7 +9251,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ind": {
         "case_types": [],
         "citation_string": "Ind.",
         "court_url": "http://www.in.gov/judiciary/supreme/",
@@ -9269,7 +9269,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "indtc": {
         "case_types": [],
         "citation_string": "",
         "court_url": "http://www.in.gov/judiciary/tax/",
@@ -9283,7 +9283,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "innb": {
         "case_types": [],
         "citation_string": "Bankr. N.D. Ind.",
         "court_url": "http://www.innb.uscourts.gov/",
@@ -9300,7 +9300,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "insb": {
         "case_types": [],
         "citation_string": "Bankr. S.D. Ind.",
         "court_url": "http://www.insb.uscourts.gov/",
@@ -9318,7 +9318,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "indianad": {
         "case_types": [],
         "citation_string": "D. Ind.",
         "court_url": "http://www.insd.uscourts.gov/",
@@ -9337,7 +9337,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "circtdia": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -9365,7 +9365,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtnia": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -9388,7 +9388,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtsdia": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -9409,7 +9409,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "iand": {
         "case_types": [],
         "citation_string": "N.D. Iowa",
         "court_url": "http://www.iand.uscourts.gov/",
@@ -9440,7 +9440,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "iasd": {
         "case_types": [],
         "citation_string": "S.D. Iowa",
         "court_url": "http://www.iasd.uscourts.gov/",
@@ -9462,7 +9462,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "iowactapp": {
         "case_types": [],
         "citation_string": "Iowa Ct. App.",
         "court_url": "http://www.iowacourts.gov/court_of_appeals/",
@@ -9480,7 +9480,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "iadistct": {
         "case_types": [],
         "citation_string": "Iowa Dist. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -9493,7 +9493,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "iowadistct": {
         "case_types": [],
         "citation_string": "Iowa Dist. Ct., Lee Cty",
         "dates": [{"end": None, "start": None}],
@@ -9507,7 +9507,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "iowa": {
         "case_types": [],
         "citation_string": "Iowa",
         "court_url": "http://www.iowacourts.gov/supreme_court/",
@@ -9521,7 +9521,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ianb": {
         "case_types": [],
         "citation_string": "Bankr. D. Iowa",
         "court_url": "http://www.ianb.uscourts.gov/",
@@ -9538,7 +9538,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "iasb": {
         "case_types": [],
         "citation_string": "Bankr. S.D. Iowa",
         "court_url": "http://www.iasb.uscourts.gov/",
@@ -9555,7 +9555,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "iad": {
         "appeal_to": "ca8",
         "citation_string": "D. Iowa",
         "dates": [
@@ -9576,7 +9576,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "circtdks": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -9596,7 +9596,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "ksd": {
         "case_types": [],
         "citation_string": "D. Kan.",
         "court_url": "http://www.ksd.uscourts.gov/",
@@ -9637,7 +9637,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "kanctapp": {
         "case_types": [],
         "citation_string": "Kan. Ct. App.",
         "court_url": "http://www.kscourts.org/kansas-courts/court-of-appeals/",
@@ -9656,7 +9656,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "kanag": {
         "case_types": [],
         "citation_string": "Kan. Att'y Gen.",
         "court_url": "http://ag.ks.gov/about-the-office/contact-us",
@@ -9670,7 +9670,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "ag",
     },
-    {
+    "kan": {
         "case_types": [],
         "citation_string": "Kan.",
         "court_url": "http://www.kscourts.org/kansas-courts/supreme-court/",
@@ -9687,7 +9687,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ksb": {
         "case_types": [],
         "citation_string": "Bankr. D. Kan.",
         "court_url": "http://www.ksb.uscourts.gov/",
@@ -9704,7 +9704,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtedky": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -9720,7 +9720,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdky": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -9742,7 +9742,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtwdky": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -9763,7 +9763,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "kyed": {
         "case_types": [],
         "citation_string": "E.D. Ky.",
         "court_url": "http://www.kyed.uscourts.gov/",
@@ -9787,7 +9787,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "kywd": {
         "case_types": [],
         "citation_string": "W.D. Ky.",
         "court_url": "http://www.kywd.uscourts.gov/",
@@ -9821,7 +9821,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "kyctapp": {
         "case_types": [],
         "citation_string": "Ky. Ct. App.",
         "court_url": "http://courts.ky.gov/courts/coa/Pages/coa.aspx",
@@ -9840,7 +9840,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "kycirct": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct.",
         "court_url": "",
@@ -9855,7 +9855,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct1": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 1",
         "court_url": "",
@@ -9871,7 +9871,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct10": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 10",
         "court_url": "",
@@ -9887,7 +9887,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct11": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 11",
         "court_url": "",
@@ -9903,7 +9903,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct12": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 12",
         "court_url": "",
@@ -9919,7 +9919,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct13": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 13",
         "court_url": "",
@@ -9935,7 +9935,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct14": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 14",
         "court_url": "",
@@ -9951,7 +9951,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct15": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 15",
         "court_url": "",
@@ -9967,7 +9967,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct16": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 16",
         "court_url": "",
@@ -9983,7 +9983,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct17": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 17",
         "court_url": "",
@@ -9999,7 +9999,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct18": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 18",
         "court_url": "",
@@ -10015,7 +10015,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct19": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 19",
         "court_url": "",
@@ -10031,7 +10031,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct2": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 2",
         "court_url": "",
@@ -10047,7 +10047,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct20": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 20",
         "court_url": "",
@@ -10063,7 +10063,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct21": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 21",
         "court_url": "",
@@ -10079,7 +10079,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct22": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 22",
         "court_url": "",
@@ -10095,7 +10095,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct23": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 23",
         "court_url": "",
@@ -10111,7 +10111,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct24": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 24",
         "court_url": "",
@@ -10127,7 +10127,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct25": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 25",
         "court_url": "",
@@ -10143,7 +10143,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct26": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 26",
         "court_url": "",
@@ -10159,7 +10159,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct27": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 27",
         "court_url": "",
@@ -10175,7 +10175,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct28": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 28",
         "court_url": "",
@@ -10191,7 +10191,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct29": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 29",
         "court_url": "",
@@ -10207,7 +10207,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct3": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 3",
         "court_url": "",
@@ -10223,7 +10223,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct30": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 30",
         "court_url": "",
@@ -10239,7 +10239,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct31": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 31",
         "court_url": "",
@@ -10255,7 +10255,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct32": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 32",
         "court_url": "",
@@ -10271,7 +10271,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct33": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 33",
         "court_url": "",
@@ -10287,7 +10287,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct34": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 34",
         "court_url": "",
@@ -10303,7 +10303,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct35": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 35",
         "court_url": "",
@@ -10319,7 +10319,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct36": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 36",
         "court_url": "",
@@ -10335,7 +10335,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct37": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 37",
         "court_url": "",
@@ -10351,7 +10351,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct38": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 38",
         "court_url": "",
@@ -10367,7 +10367,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct39": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 39",
         "court_url": "",
@@ -10383,7 +10383,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct4": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 4",
         "court_url": "",
@@ -10399,7 +10399,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct40": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 40",
         "court_url": "",
@@ -10415,7 +10415,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct41": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 41",
         "court_url": "",
@@ -10431,7 +10431,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct42": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 42",
         "court_url": "",
@@ -10447,7 +10447,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct43": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 43",
         "court_url": "",
@@ -10463,7 +10463,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct44": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 44",
         "court_url": "",
@@ -10479,7 +10479,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct45": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 45",
         "court_url": "",
@@ -10495,7 +10495,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct46": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 46",
         "court_url": "",
@@ -10511,7 +10511,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct47": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 47",
         "court_url": "",
@@ -10527,7 +10527,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct48": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 48",
         "court_url": "",
@@ -10543,7 +10543,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct49": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 49",
         "court_url": "",
@@ -10559,7 +10559,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct5": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 5",
         "court_url": "",
@@ -10575,7 +10575,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct50": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 50",
         "court_url": "",
@@ -10591,7 +10591,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct51": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 51",
         "court_url": "",
@@ -10607,7 +10607,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct52": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 52",
         "court_url": "",
@@ -10623,7 +10623,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct53": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 53",
         "court_url": "",
@@ -10639,7 +10639,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct54": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 54",
         "court_url": "",
@@ -10655,7 +10655,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct55": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 55",
         "court_url": "",
@@ -10671,7 +10671,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct56": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 56",
         "court_url": "",
@@ -10687,7 +10687,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct57": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 57",
         "court_url": "",
@@ -10703,7 +10703,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct6": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 6",
         "court_url": "",
@@ -10719,7 +10719,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct7": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 7",
         "court_url": "",
@@ -10735,7 +10735,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct8": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 8",
         "court_url": "",
@@ -10751,7 +10751,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirct9": {
         "case_types": [],
         "citation_string": "Ky. Circ. Ct., 9",
         "court_url": "",
@@ -10767,7 +10767,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ky": {
         "case_types": [],
         "citation_string": "Ky.",
         "court_url": "http://courts.ky.gov/courts/supreme/‎",
@@ -10784,7 +10784,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "kyeb": {
         "case_types": [],
         "citation_string": "Bankr. E.D. Ky.",
         "court_url": "http://www.kyeb.uscourts.gov/",
@@ -10801,7 +10801,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "kywb": {
         "case_types": [],
         "citation_string": "Bankr. W.D. Ky.",
         "court_url": "http://www.kywb.uscourts.gov/",
@@ -10821,7 +10821,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "kyd": {
         "appeal_to": "ca6",
         "citation_string": "D. Ky.",
         "dates": [
@@ -10843,7 +10843,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "kycirctballard": {
         "case_types": [],
         "citation_string": "Ballard Circ. Ct., Ky.",
         "court_url": "",
@@ -10859,7 +10859,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctcarlisle": {
         "case_types": [],
         "citation_string": "Carlisle Circ. Ct., Ky.",
         "court_url": "",
@@ -10875,7 +10875,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctfulton": {
         "case_types": [],
         "citation_string": "Fulton Circ. Ct., Ky.",
         "court_url": "",
@@ -10891,7 +10891,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycircthickman": {
         "case_types": [],
         "citation_string": "Hickman Circ. Ct., Ky.",
         "court_url": "",
@@ -10907,7 +10907,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycircthart": {
         "case_types": [],
         "citation_string": "Hart Circ. Ct., Ky.",
         "court_url": "",
@@ -10923,7 +10923,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctlarue": {
         "case_types": [],
         "citation_string": "LaRue Circ. Ct., Ky.",
         "court_url": "",
@@ -10939,7 +10939,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctnelson": {
         "case_types": [],
         "citation_string": "Nelson Circ. Ct., Ky.",
         "court_url": "",
@@ -10955,7 +10955,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctgreen": {
         "case_types": [],
         "citation_string": "Green Circ. Ct., Ky.",
         "court_url": "",
@@ -10971,7 +10971,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmarion": {
         "case_types": [],
         "citation_string": "Marion Circ. Ct., Ky.",
         "court_url": "",
@@ -10987,7 +10987,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycircttaylor": {
         "case_types": [],
         "citation_string": "Taylor Circ. Ct., Ky.",
         "court_url": "",
@@ -11003,7 +11003,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctwashingt": {
         "case_types": [],
         "citation_string": "Washington Circ. Ct., Ky.",
         "court_url": "",
@@ -11019,7 +11019,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycircthenry": {
         "case_types": [],
         "citation_string": "Henry Circ. Ct., Ky.",
         "court_url": "",
@@ -11035,7 +11035,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctoldham": {
         "case_types": [],
         "citation_string": "Oldham Circ. Ct., Ky.",
         "court_url": "",
@@ -11051,7 +11051,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycircttrimble": {
         "case_types": [],
         "citation_string": "Trimble Circ. Ct., Ky.",
         "court_url": "",
@@ -11067,7 +11067,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctgarrard": {
         "case_types": [],
         "citation_string": "Garrard Circ. Ct., Ky.",
         "court_url": "",
@@ -11083,7 +11083,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctjessamin": {
         "case_types": [],
         "citation_string": "Jessamine Circ. Ct., Ky.",
         "court_url": "",
@@ -11099,7 +11099,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctbourbon": {
         "case_types": [],
         "citation_string": "Bourbon Circ. Ct., Ky.",
         "court_url": "",
@@ -11115,7 +11115,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctscott": {
         "case_types": [],
         "citation_string": "Scott Circ. Ct., Ky.",
         "court_url": "",
@@ -11131,7 +11131,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctwoodford": {
         "case_types": [],
         "citation_string": "Woodford Circ. Ct., Ky.",
         "court_url": "",
@@ -11147,7 +11147,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctcarroll": {
         "case_types": [],
         "citation_string": "Carroll Circ. Ct., Ky.",
         "court_url": "",
@@ -11163,7 +11163,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctgrant": {
         "case_types": [],
         "citation_string": "Grant Circ. Ct., Ky.",
         "court_url": "",
@@ -11179,7 +11179,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctowen": {
         "case_types": [],
         "citation_string": "Owen Circ. Ct., Ky.",
         "court_url": "",
@@ -11195,7 +11195,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctkenton": {
         "case_types": [],
         "citation_string": "Kenton Circ. Ct., Ky.",
         "court_url": "",
@@ -11211,7 +11211,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctcampbell": {
         "case_types": [],
         "citation_string": "Campbell Circ. Ct., Ky.",
         "court_url": "",
@@ -11227,7 +11227,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctharrison": {
         "case_types": [],
         "citation_string": "Harrison Circ. Ct., Ky.",
         "court_url": "",
@@ -11243,7 +11243,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctnicholas": {
         "case_types": [],
         "citation_string": "Nicholas Circ. Ct., Ky.",
         "court_url": "",
@@ -11259,7 +11259,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctpendleto": {
         "case_types": [],
         "citation_string": "Pendleton Circ. Ct., Ky.",
         "court_url": "",
@@ -11275,7 +11275,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctrobertso": {
         "case_types": [],
         "citation_string": "Robertson Circ. Ct., Ky.",
         "court_url": "",
@@ -11291,7 +11291,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctbracken": {
         "case_types": [],
         "citation_string": "Bracken Circ. Ct., Ky.",
         "court_url": "",
@@ -11307,7 +11307,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctfleming": {
         "case_types": [],
         "citation_string": "Fleming Circ. Ct., Ky.",
         "court_url": "",
@@ -11323,7 +11323,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmason": {
         "case_types": [],
         "citation_string": "Mason Circ. Ct., Ky.",
         "court_url": "",
@@ -11339,7 +11339,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmccracke": {
         "case_types": [],
         "citation_string": "McCracken Circ. Ct., Ky.",
         "court_url": "",
@@ -11355,7 +11355,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctgreenup": {
         "case_types": [],
         "citation_string": "Greenup Circ. Ct., Ky.",
         "court_url": "",
@@ -11371,7 +11371,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctlewis": {
         "case_types": [],
         "citation_string": "Lewis Circ. Ct., Ky.",
         "court_url": "",
@@ -11387,7 +11387,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctbath": {
         "case_types": [],
         "citation_string": "Bath Circ. Ct., Ky.",
         "court_url": "",
@@ -11403,7 +11403,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmenifee": {
         "case_types": [],
         "citation_string": "Menifee Circ. Ct., Ky.",
         "court_url": "",
@@ -11419,7 +11419,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmontgome": {
         "case_types": [],
         "citation_string": "Montgomery Circ. Ct., Ky.",
         "court_url": "",
@@ -11435,7 +11435,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctrowan": {
         "case_types": [],
         "citation_string": "Rowan Circ. Ct., Ky.",
         "court_url": "",
@@ -11451,7 +11451,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctfayette": {
         "case_types": [],
         "citation_string": "Fayette Circ. Ct., Ky.",
         "court_url": "",
@@ -11467,7 +11467,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctestill": {
         "case_types": [],
         "citation_string": "Estill Circ. Ct., Ky.",
         "court_url": "",
@@ -11483,7 +11483,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctlee": {
         "case_types": [],
         "citation_string": "Lee Circ. Ct., Ky.",
         "court_url": "",
@@ -11499,7 +11499,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctowsley": {
         "case_types": [],
         "citation_string": "Owsley Circ. Ct., Ky.",
         "court_url": "",
@@ -11515,7 +11515,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctjohnson": {
         "case_types": [],
         "citation_string": "Johnson Circ. Ct., Ky.",
         "court_url": "",
@@ -11531,7 +11531,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctlawrence": {
         "case_types": [],
         "citation_string": "Lawrence Circ. Ct., Ky.",
         "court_url": "",
@@ -11547,7 +11547,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmartin": {
         "case_types": [],
         "citation_string": "Martin Circ. Ct., Ky.",
         "court_url": "",
@@ -11563,7 +11563,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctclark": {
         "case_types": [],
         "citation_string": "Clark Circ. Ct., Ky.",
         "court_url": "",
@@ -11579,7 +11579,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmadison": {
         "case_types": [],
         "citation_string": "Madison Circ. Ct., Ky.",
         "court_url": "",
@@ -11595,7 +11595,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctharlan": {
         "case_types": [],
         "citation_string": "Harlan Circ. Ct., Ky.",
         "court_url": "",
@@ -11611,7 +11611,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctknox": {
         "case_types": [],
         "citation_string": "Knox Circ. Ct., Ky.",
         "court_url": "",
@@ -11627,7 +11627,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctlaurel": {
         "case_types": [],
         "citation_string": "Laurel Circ. Ct., Ky.",
         "court_url": "",
@@ -11643,7 +11643,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctlincoln": {
         "case_types": [],
         "citation_string": "Lincoln Circ. Ct., Ky.",
         "court_url": "",
@@ -11659,7 +11659,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctpulaski": {
         "case_types": [],
         "citation_string": "Pulaski Circ. Ct., Ky.",
         "court_url": "",
@@ -11675,7 +11675,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctrockcast": {
         "case_types": [],
         "citation_string": "Rockcastle Circ. Ct., Ky.",
         "court_url": "",
@@ -11691,7 +11691,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctadair": {
         "case_types": [],
         "citation_string": "Adair Circ. Ct., Ky.",
         "court_url": "",
@@ -11707,7 +11707,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctcasey": {
         "case_types": [],
         "citation_string": "Casey Circ. Ct., Ky.",
         "court_url": "",
@@ -11723,7 +11723,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctchristia": {
         "case_types": [],
         "citation_string": "Christian Circ. Ct., Ky.",
         "court_url": "",
@@ -11739,7 +11739,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctjefferso": {
         "case_types": [],
         "citation_string": "Jefferson Circ. Ct., Ky.",
         "court_url": "",
@@ -11755,7 +11755,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctfloyd": {
         "case_types": [],
         "citation_string": "Floyd Circ. Ct., Ky.",
         "court_url": "",
@@ -11771,7 +11771,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctboyd": {
         "case_types": [],
         "citation_string": "Boyd Circ. Ct., Ky.",
         "court_url": "",
@@ -11787,7 +11787,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctperry": {
         "case_types": [],
         "citation_string": "Perry Circ. Ct., Ky.",
         "court_url": "",
@@ -11803,7 +11803,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmccreary": {
         "case_types": [],
         "citation_string": "McCreary Circ. Ct., Ky.",
         "court_url": "",
@@ -11819,7 +11819,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctwhitley": {
         "case_types": [],
         "citation_string": "Whitley Circ. Ct., Ky.",
         "court_url": "",
@@ -11835,7 +11835,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctpike": {
         "case_types": [],
         "citation_string": "Pike Circ. Ct., Ky.",
         "court_url": "",
@@ -11851,7 +11851,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctknott": {
         "case_types": [],
         "citation_string": "Knott Circ. Ct., Ky.",
         "court_url": "",
@@ -11867,7 +11867,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmagoffin": {
         "case_types": [],
         "citation_string": "Magoffin Circ. Ct., Ky.",
         "court_url": "",
@@ -11883,7 +11883,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctcarter": {
         "case_types": [],
         "citation_string": "Carter Circ. Ct., Ky.",
         "court_url": "",
@@ -11899,7 +11899,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctelliott": {
         "case_types": [],
         "citation_string": "Elliott Circ. Ct., Ky.",
         "court_url": "",
@@ -11915,7 +11915,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmorgan": {
         "case_types": [],
         "citation_string": "Morgan Circ. Ct., Ky.",
         "court_url": "",
@@ -11931,7 +11931,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctbutler": {
         "case_types": [],
         "citation_string": "Butler Circ. Ct., Ky.",
         "court_url": "",
@@ -11947,7 +11947,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctedmonson": {
         "case_types": [],
         "citation_string": "Edmonson Circ. Ct., Ky.",
         "court_url": "",
@@ -11963,7 +11963,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycircthancock": {
         "case_types": [],
         "citation_string": "Hancock Circ. Ct., Ky.",
         "court_url": "",
@@ -11979,7 +11979,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctohio": {
         "case_types": [],
         "citation_string": "Ohio Circ. Ct., Ky.",
         "court_url": "",
@@ -11995,7 +11995,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctbreathit": {
         "case_types": [],
         "citation_string": "Breathitt Circ. Ct., Ky.",
         "court_url": "",
@@ -12011,7 +12011,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctpowell": {
         "case_types": [],
         "citation_string": "Powell Circ. Ct., Ky.",
         "court_url": "",
@@ -12027,7 +12027,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctwolfe": {
         "case_types": [],
         "citation_string": "Wolfe Circ. Ct., Ky.",
         "court_url": "",
@@ -12043,7 +12043,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycircthopkins": {
         "case_types": [],
         "citation_string": "Hopkins Circ. Ct., Ky.",
         "court_url": "",
@@ -12059,7 +12059,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctclinton": {
         "case_types": [],
         "citation_string": "Clinton Circ. Ct., Ky.",
         "court_url": "",
@@ -12075,7 +12075,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctcumberla": {
         "case_types": [],
         "citation_string": "Cumberland Circ. Ct., Ky.",
         "court_url": "",
@@ -12091,7 +12091,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmonroe": {
         "case_types": [],
         "citation_string": "Monroe Circ. Ct., Ky.",
         "court_url": "",
@@ -12107,7 +12107,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctclay": {
         "case_types": [],
         "citation_string": "Clay Circ. Ct., Ky.",
         "court_url": "",
@@ -12123,7 +12123,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctjackson": {
         "case_types": [],
         "citation_string": "Jackson Circ. Ct., Ky.",
         "court_url": "",
@@ -12139,7 +12139,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctleslie": {
         "case_types": [],
         "citation_string": "Leslie Circ. Ct., Ky.",
         "court_url": "",
@@ -12155,7 +12155,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctcalloway": {
         "case_types": [],
         "citation_string": "Calloway Circ. Ct., Ky.",
         "court_url": "",
@@ -12171,7 +12171,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmarshall": {
         "case_types": [],
         "citation_string": "Marshall Circ. Ct., Ky.",
         "court_url": "",
@@ -12187,7 +12187,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctbarren": {
         "case_types": [],
         "citation_string": "Barren Circ. Ct., Ky.",
         "court_url": "",
@@ -12203,7 +12203,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmetcalfe": {
         "case_types": [],
         "citation_string": "Metcalfe Circ. Ct., Ky.",
         "court_url": "",
@@ -12219,7 +12219,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctbell": {
         "case_types": [],
         "citation_string": "Bell Circ. Ct., Ky.",
         "court_url": "",
@@ -12235,7 +12235,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmclean": {
         "case_types": [],
         "citation_string": "Mclean Circ. Ct., Ky.",
         "court_url": "",
@@ -12251,7 +12251,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmuhlenbe": {
         "case_types": [],
         "citation_string": "Muhlenberg Circ. Ct., Ky.",
         "court_url": "",
@@ -12267,7 +12267,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctbreckinr": {
         "case_types": [],
         "citation_string": "Breckinridge Circ. Ct., Ky.",
         "court_url": "",
@@ -12283,7 +12283,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctgrayson": {
         "case_types": [],
         "citation_string": "Grayson Circ. Ct., Ky.",
         "court_url": "",
@@ -12299,7 +12299,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmeade": {
         "case_types": [],
         "citation_string": "Meade Circ. Ct., Ky.",
         "court_url": "",
@@ -12315,7 +12315,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctletcher": {
         "case_types": [],
         "citation_string": "Letcher Circ. Ct., Ky.",
         "court_url": "",
@@ -12331,7 +12331,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctfranklin": {
         "case_types": [],
         "citation_string": "Franklin Circ. Ct., Ky.",
         "court_url": "",
@@ -12347,7 +12347,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctallen": {
         "case_types": [],
         "citation_string": "Allen Circ. Ct., Ky.",
         "court_url": "",
@@ -12363,7 +12363,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctsimpson": {
         "case_types": [],
         "citation_string": "Simpson Circ. Ct., Ky.",
         "court_url": "",
@@ -12379,7 +12379,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctcrittend": {
         "case_types": [],
         "citation_string": "Crittenden Circ. Ct., Ky.",
         "court_url": "",
@@ -12395,7 +12395,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctunion": {
         "case_types": [],
         "citation_string": "Union Circ. Ct., Ky.",
         "court_url": "",
@@ -12411,7 +12411,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctwebster": {
         "case_types": [],
         "citation_string": "Webster Circ. Ct., Ky.",
         "court_url": "",
@@ -12427,7 +12427,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctboyle": {
         "case_types": [],
         "citation_string": "Boyle Circ. Ct., Ky.",
         "court_url": "",
@@ -12443,7 +12443,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctmercer": {
         "case_types": [],
         "citation_string": "Mercer Circ. Ct., Ky.",
         "court_url": "",
@@ -12459,7 +12459,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycircthenderso": {
         "case_types": [],
         "citation_string": "Henderson Circ. Ct., Ky.",
         "court_url": "",
@@ -12475,7 +12475,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctgraves": {
         "case_types": [],
         "citation_string": "Graves Circ. Ct., Ky.",
         "court_url": "",
@@ -12491,7 +12491,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctanderson": {
         "case_types": [],
         "citation_string": "Anderson Circ. Ct., Ky.",
         "court_url": "",
@@ -12507,7 +12507,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctshelby": {
         "case_types": [],
         "citation_string": "Shelby Circ. Ct., Ky.",
         "court_url": "",
@@ -12523,7 +12523,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctspencer": {
         "case_types": [],
         "citation_string": "Spencer Circ. Ct., Ky.",
         "court_url": "",
@@ -12539,7 +12539,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctboone": {
         "case_types": [],
         "citation_string": "Boone Circ. Ct., Ky.",
         "court_url": "",
@@ -12555,7 +12555,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctgallatin": {
         "case_types": [],
         "citation_string": "Gallatin Circ. Ct., Ky.",
         "court_url": "",
@@ -12571,7 +12571,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctbullitt": {
         "case_types": [],
         "citation_string": "Bullitt Circ. Ct., Ky.",
         "court_url": "",
@@ -12587,7 +12587,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctcaldwell": {
         "case_types": [],
         "citation_string": "Caldwell Circ. Ct., Ky.",
         "court_url": "",
@@ -12603,7 +12603,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctlivingst": {
         "case_types": [],
         "citation_string": "Livingston Circ. Ct., Ky.",
         "court_url": "",
@@ -12619,7 +12619,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctlyon": {
         "case_types": [],
         "citation_string": "Lyon Circ. Ct., Ky.",
         "court_url": "",
@@ -12635,7 +12635,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycircttrigg": {
         "case_types": [],
         "citation_string": "Trigg Circ. Ct., Ky.",
         "court_url": "",
@@ -12651,7 +12651,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctrussell": {
         "case_types": [],
         "citation_string": "Russell Circ. Ct., Ky.",
         "court_url": "",
@@ -12667,7 +12667,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctwayne": {
         "case_types": [],
         "citation_string": "Wayne Circ. Ct., Ky.",
         "court_url": "",
@@ -12683,7 +12683,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctdaviess": {
         "case_types": [],
         "citation_string": "Daviess Circ. Ct., Ky.",
         "court_url": "",
@@ -12699,7 +12699,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctlogan": {
         "case_types": [],
         "citation_string": "Logan Circ. Ct., Ky.",
         "court_url": "",
@@ -12715,7 +12715,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycircttodd": {
         "case_types": [],
         "citation_string": "Todd Circ. Ct., Ky.",
         "court_url": "",
@@ -12731,7 +12731,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycirctwarren": {
         "case_types": [],
         "citation_string": "Warren Circ. Ct., Ky.",
         "court_url": "",
@@ -12747,7 +12747,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "kycircthardin": {
         "case_types": [],
         "citation_string": "Hardin Circ. Ct., Ky.",
         "court_url": "",
@@ -12763,7 +12763,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "circtedla": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -12784,7 +12784,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdla": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -12806,7 +12806,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtwdla": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -12822,7 +12822,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "lamd": {
         "case_types": [],
         "citation_string": "M.D. La.",
         "court_url": "http://www.lamd.uscourts.gov/",
@@ -12841,7 +12841,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "lawd": {
         "case_types": [],
         "citation_string": "W.D. La.",
         "court_url": "http://www.lawd.uscourts.gov/",
@@ -12867,7 +12867,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "laed": {
         "case_types": [],
         "citation_string": "E.D. La.",
         "court_url": "http://www.laed.uscourts.gov/",
@@ -12897,7 +12897,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "judcoun5": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Judicial Council of The Fifth Circuit"],
@@ -12910,7 +12910,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "chitctapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -12928,7 +12928,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "ca5": {
         "case_types": [],
         "citation_string": "5th Cir.",
         "court_url": "http://www.ca5.uscourts.gov/",
@@ -12963,7 +12963,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "coushct": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -12981,7 +12981,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "orld": {
         "case_types": [],
         "citation_string": "D. Orleans",
         "court_url": "https://en.wikipedia.org/wiki/United_States_District_Court_for_the_District_of_Orleans",
@@ -12995,7 +12995,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "laag": {
         "case_types": [],
         "citation_string": "La. Att'y Gen.",
         "court_url": "https://www.ag.state.la.us/",
@@ -13009,7 +13009,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "ag",
     },
-    {
+    "lactapp": {
         "case_types": [],
         "citation_string": "La. Ct. App.",
         "court_url": "http://louisiana.gov/Government/Judicial_Branch/#courtsofappeal",
@@ -13039,7 +13039,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "lacterrapp": {
         "case_types": ["criminal appeals"],
         "citation_string": "",
         "dates": [{"end": "1846-12-31", "start": "1843-01-01"}],
@@ -13052,7 +13052,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "lasuperct": {
         "case_types": [],
         "citation_string": "Super. Ct. La.",
         "dates": [{"end": None, "start": None}],
@@ -13072,7 +13072,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "la": {
         "case_types": [],
         "citation_string": "La.",
         "court_url": "http://www.lasc.org/",
@@ -13102,7 +13102,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "tunicabct": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -13120,7 +13120,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "laeb": {
         "case_types": [],
         "citation_string": "Bankr. E.D. La.",
         "court_url": "http://www.laeb.uscourts.gov/",
@@ -13138,7 +13138,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "lamb": {
         "case_types": [],
         "citation_string": "Bankr. M.D. La.",
         "court_url": "http://www.lamb.uscourts.gov/",
@@ -13155,7 +13155,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "lawb": {
         "case_types": [],
         "citation_string": "Bankr. W.D. La.",
         "court_url": "http://www.lawb.uscourts.gov/",
@@ -13172,7 +13172,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "lad": {
         "appeal_to": "ca5",
         "citation_string": "D. La.",
         "dates": [
@@ -13207,7 +13207,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "usprovctla": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -13219,7 +13219,7 @@ courts: tuple[CourtDict] = (
         "system": "",
         "type": "",
     },
-    {
+    "circtdme": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -13238,7 +13238,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "med": {
         "case_types": [],
         "citation_string": "D. Me.",
         "court_url": "http://www.med.uscourts.gov/",
@@ -13262,7 +13262,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "passamactapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -13280,7 +13280,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "mesuperct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -13293,7 +13293,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "mesuperctknox": {
         "case_types": [],
         "citation_string": "Super. Ct. Me. Knox Cty.",
         "dates": [{"end": None, "start": None}],
@@ -13307,7 +13307,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "me": {
         "case_types": [],
         "citation_string": "Me.",
         "court_url": "http://www.courts.state.me.us/maine_courts/supreme/",
@@ -13332,7 +13332,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "meb": {
         "case_types": [],
         "citation_string": "Bankr. D. Me.",
         "court_url": "http://www.meb.uscourts.gov/",
@@ -13346,7 +13346,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtdmd": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -13369,7 +13369,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "mdcityctbalt": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -13385,7 +13385,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "mdsuperctbalt": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1982-12-31", "start": "1851-01-01"}],
@@ -13398,7 +13398,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "mdcirct": {
         "case_types": [],
         "citation_string": "Cir. Ct. Md.",
         "dates": [{"end": None, "start": None}],
@@ -13421,7 +13421,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "md": {
         "case_types": [],
         "citation_string": "Md.",
         "court_url": "http://www.courts.state.md.us/coappeals/",
@@ -13444,7 +13444,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "mdctspecapp": {
         "case_types": [],
         "citation_string": "Md. Ct. Spec. App.",
         "court_url": "http://www.courts.state.md.us/cosappeals/",
@@ -13464,7 +13464,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "mdch": {
         "case_types": [],
         "citation_string": "Md. Ch.",
         "court_url": "",
@@ -13481,7 +13481,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "mdd": {
         "case_types": [],
         "citation_string": "D. Md.",
         "court_url": "https://www.mdd.uscourts.gov/",
@@ -13505,7 +13505,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "mdag": {
         "case_types": [],
         "citation_string": "Md. Att'y Gen.",
         "court_url": "https://www.oag.state.md.us/",
@@ -13519,7 +13519,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "ag",
     },
-    {
+    "mdcirctct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1789-09-24"}],
@@ -13532,7 +13532,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "mdcirctctbalt": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1789-09-24"}],
@@ -13546,7 +13546,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "mdorphanct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -13559,7 +13559,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "mdorphanctbalt": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -13573,7 +13573,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "mdtc": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -13586,7 +13586,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "supbenbaltcty": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1983-12-31", "start": "1867-01-01"}],
@@ -13600,7 +13600,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "mdb": {
         "case_types": [],
         "citation_string": "Bankr. D. Md.",
         "court_url": "http://www.mdb.uscourts.gov/",
@@ -13628,7 +13628,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtdma": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -13658,7 +13658,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "judcoun1": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Judicial Council of The First Circuit"],
@@ -13671,7 +13671,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "ca1": {
         "case_types": [],
         "citation_string": "1st Cir.",
         "court_url": "http://www.ca1.uscourts.gov/",
@@ -13694,7 +13694,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "mad": {
         "case_types": [],
         "citation_string": "D. Mass.",
         "court_url": "http://www.mad.uscourts.gov/",
@@ -13722,7 +13722,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "massappct": {
         "case_types": [],
         "citation_string": "Mass. App. Ct.",
         "court_url": "http://www.mass.gov/courts/appealscourt/",
@@ -13748,7 +13748,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "masstaxbd": {
         "case_types": [],
         "citation_string": "Mass. App. Tax. Bd.",
         "court_url": "https://www.mass.gov/orgs/appellate-tax-board/",
@@ -13762,7 +13762,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "maworkcompcom": {
         "case_types": [],
         "citation_string": "Mass. Dep't Indus. Accid.",
         "court_url": "http://www.mass.gov/lwd/workers-compensation/",
@@ -13780,7 +13780,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "massdistct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -13793,7 +13793,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "massdistctbos": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -13807,7 +13807,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "massdistctbrook": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -13824,7 +13824,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "massdistctapp": {
         "case_types": [],
         "citation_string": "Mass. Dist. Ct.",
         "court_url": "http://www.mass.gov/courts/court-info/trial-court/dc/",
@@ -13841,7 +13841,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "masshserep": {
         "citation_string": "Mass. House of Rep.",
         "dates": [{"end": None, "start": "1692-01-01"}],
         "examples": ["Massachusetts House of Representatives"],
@@ -13854,7 +13854,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "mahousct": {
         "case_types": [],
         "citation_string": "Mass. Hous. Ct.",
         "court_url": "https://www.mass.gov/orgs/housing-court",
@@ -13868,7 +13868,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "masslandct": {
         "case_types": [],
         "citation_string": "Mass. Land. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -13881,7 +13881,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "maprobct": {
         "case_types": [],
         "citation_string": "Mass. Prob. Fam. Ct.",
         "court_url": "https://www.mass.gov/orgs/probate-and-family-court",
@@ -13895,7 +13895,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "masssuperct": {
         "case_types": [],
         "citation_string": "Mass. Super. Ct.",
         "court_url": "http://www.mass.gov/courts/court-info/trial-court/sc/",
@@ -13913,7 +13913,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "masssuperctbarn": {
         "case_types": [],
         "citation_string": "Barnstable Mass. Super. Ct.",
         "court_url": "http://www.mass.gov/courts/court-info/trial-court/sc/",
@@ -13931,7 +13931,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "masssuperctberk": {
         "case_types": [],
         "citation_string": "Berkshire Mass. Super. Ct.",
         "court_url": "http://www.mass.gov/courts/court-info/trial-court/sc/",
@@ -13949,7 +13949,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "masssuperctmid": {
         "case_types": [],
         "citation_string": "Middlesex Mass. Super. Ct.",
         "court_url": "http://www.mass.gov/courts/court-info/trial-court/sc/",
@@ -13967,7 +13967,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "masssuperctsuff": {
         "case_types": [],
         "citation_string": "Suffolk Mass. Super. Ct.",
         "court_url": "http://www.mass.gov/courts/court-info/trial-court/sc/",
@@ -13985,7 +13985,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "masssuperctworc": {
         "case_types": [],
         "citation_string": "Worcester Mass. Super. Ct.",
         "court_url": "http://www.mass.gov/courts/court-info/trial-court/sc/",
@@ -14006,7 +14006,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "mass": {
         "case_types": ["All"],
         "citation_string": "Mass.",
         "court_url": "http://www.mass.gov/courts/sjc/",
@@ -14040,7 +14040,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "bap1": {
         "active": True,
         "case_types": [],
         "citation_string": "1st Cir. BAP",
@@ -14058,7 +14058,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "mab": {
         "case_types": [],
         "citation_string": "Bankr. D. Mass.",
         "court_url": "http://www.mab.uscourts.gov/",
@@ -14091,7 +14091,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtedmi": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -14112,7 +14112,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdmi": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -14131,7 +14131,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtwdmi": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -14153,7 +14153,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "mied": {
         "case_types": [],
         "citation_string": "E.D. Mich.",
         "court_url": "http://www.mied.uscourts.gov/",
@@ -14175,7 +14175,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "miwd": {
         "case_types": [],
         "citation_string": "W.D. Mich.",
         "court_url": "http://www.miwd.uscourts.gov/",
@@ -14201,7 +14201,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "michrecdetroit": {
         "case_types": [],
         "citation_string": "Detroit Recorder's Court",
         "court_url": "",
@@ -14215,7 +14215,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "michd": {
         "case_types": [],
         "citation_string": "D. Mich.",
         "dates": [
@@ -14234,7 +14234,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "grtravbandctapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -14256,7 +14256,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "grtravbandct": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -14274,7 +14274,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "lrbottawact": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -14292,7 +14292,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "lrbottawactapp": {
         "appeal_to": None,
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -14308,7 +14308,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "odawactapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -14332,7 +14332,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "odawact": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -14356,7 +14356,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "micirct": {
         "case_types": [],
         "citation_string": "Michigan Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -14371,7 +14371,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct10": {
         "case_types": [],
         "citation_string": "Mich. 10th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14387,7 +14387,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct11": {
         "case_types": [],
         "citation_string": "Mich. 11th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14408,7 +14408,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct12": {
         "case_types": [],
         "citation_string": "Mich. 12th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14428,7 +14428,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct13": {
         "case_types": [],
         "citation_string": "Mich. 13th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14449,7 +14449,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct14": {
         "case_types": [],
         "citation_string": "Mich. 14th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14465,7 +14465,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct15": {
         "case_types": [],
         "citation_string": "Mich. 15th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14481,7 +14481,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct16": {
         "case_types": [],
         "citation_string": "Mich. 16th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14497,7 +14497,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct17": {
         "case_types": [],
         "citation_string": "Mich. 17th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14513,7 +14513,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct18": {
         "case_types": [],
         "citation_string": "Mich. 18th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14529,7 +14529,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct19": {
         "case_types": [],
         "citation_string": "Mich. 19th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14548,7 +14548,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct1": {
         "case_types": [],
         "citation_string": "Mich. 1st Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14564,7 +14564,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct20": {
         "case_types": [],
         "citation_string": "Mich. 20th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14580,7 +14580,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct21": {
         "case_types": [],
         "citation_string": "Mich. 21st Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14596,7 +14596,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct22": {
         "case_types": [],
         "citation_string": "Mich. 22nd Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14612,7 +14612,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct23": {
         "case_types": [],
         "citation_string": "Mich. 23rd Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14634,7 +14634,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct24": {
         "case_types": [],
         "citation_string": "Mich. 24th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14650,7 +14650,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct25": {
         "case_types": [],
         "citation_string": "Mich. 25th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14666,7 +14666,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct26": {
         "case_types": [],
         "citation_string": "Mich. 26th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14685,7 +14685,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct27": {
         "case_types": [],
         "citation_string": "Mich. 27th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14704,7 +14704,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct28": {
         "case_types": [],
         "citation_string": "Mich. 28th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14723,7 +14723,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct29": {
         "case_types": [],
         "citation_string": "Mich. 29th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14742,7 +14742,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct2": {
         "case_types": [],
         "citation_string": "Mich. 2nd Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14758,7 +14758,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct30": {
         "case_types": [],
         "citation_string": "Mich. 30th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14774,7 +14774,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct31": {
         "case_types": [],
         "citation_string": "Mich. 31st Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14790,7 +14790,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct32": {
         "case_types": [],
         "citation_string": "Mich. 32nd Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14809,7 +14809,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct33": {
         "case_types": [],
         "citation_string": "Mich. 33rd Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14825,7 +14825,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct34": {
         "case_types": [],
         "citation_string": "Mich. 34th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14844,7 +14844,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct35": {
         "case_types": [],
         "citation_string": "Mich. 35th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14860,7 +14860,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct36": {
         "case_types": [],
         "citation_string": "Mich. 36th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14876,7 +14876,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct37": {
         "case_types": [],
         "citation_string": "Mich. 37th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14892,7 +14892,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct38": {
         "case_types": [],
         "citation_string": "Mich. 38th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14908,7 +14908,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct39": {
         "case_types": [],
         "citation_string": "Mich. 39th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14924,7 +14924,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct3": {
         "case_types": [],
         "citation_string": "Mich. 3rd Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14940,7 +14940,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct40": {
         "case_types": [],
         "citation_string": "Mich. 40th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14956,7 +14956,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct41": {
         "case_types": [],
         "citation_string": "Mich. 41st Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14976,7 +14976,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct42": {
         "case_types": [],
         "citation_string": "Mich. 42nd Cir.",
         "dates": [{"end": None, "start": None}],
@@ -14992,7 +14992,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct43": {
         "case_types": [],
         "citation_string": "Mich. 43rd Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15008,7 +15008,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct44": {
         "case_types": [],
         "citation_string": "Mich. 44th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15024,7 +15024,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct45": {
         "case_types": [],
         "citation_string": "Mich. 45th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15040,7 +15040,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct46": {
         "case_types": [],
         "citation_string": "Mich. 46th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15060,7 +15060,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct47": {
         "case_types": [],
         "citation_string": "Mich. 47th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15076,7 +15076,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct48": {
         "case_types": [],
         "citation_string": "Mich. 48th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15092,7 +15092,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct49": {
         "case_types": [],
         "citation_string": "Mich. 49th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15111,7 +15111,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct4": {
         "case_types": [],
         "citation_string": "Mich. 4th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15127,7 +15127,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct50": {
         "case_types": [],
         "citation_string": "Mich. 50th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15143,7 +15143,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct51": {
         "case_types": [],
         "citation_string": "Mich. 51st Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15162,7 +15162,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct52": {
         "case_types": [],
         "citation_string": "Mich. 52nd Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15178,7 +15178,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct53": {
         "case_types": [],
         "citation_string": "Mich. 53rd Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15197,7 +15197,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct54": {
         "case_types": [],
         "citation_string": "Mich. 54th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15213,7 +15213,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct55": {
         "case_types": [],
         "citation_string": "Mich. 55th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15232,7 +15232,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct56": {
         "case_types": [],
         "citation_string": "Mich. 56th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15248,7 +15248,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct57": {
         "case_types": [],
         "citation_string": "Mich. 57th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15264,7 +15264,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct5": {
         "case_types": [],
         "citation_string": "Mich. 5th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15280,7 +15280,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct6": {
         "case_types": [],
         "citation_string": "Mich. 6th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15296,7 +15296,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct7": {
         "case_types": [],
         "citation_string": "Mich. 7th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15312,7 +15312,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct8": {
         "case_types": [],
         "citation_string": "Mich. 8th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15331,7 +15331,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "micirct9": {
         "case_types": [],
         "citation_string": "Mich. 9th Cir.",
         "dates": [{"end": None, "start": None}],
@@ -15347,7 +15347,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "michctapp": {
         "case_types": [],
         "citation_string": "Mich. Ct. App.",
         "court_url": "http://courts.mi.gov/courts/coa/pages/default.aspx",
@@ -15364,7 +15364,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "michsuperct": {
         "case_types": [],
         "citation_string": "Mich. Super. Ct.",
         "court_url": "",
@@ -15378,7 +15378,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "michsuperctdetr": {
         "case_types": [],
         "citation_string": "Mich. Super. Ct., Detroit",
         "court_url": "",
@@ -15393,7 +15393,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "michsuperctgrap": {
         "case_types": [],
         "citation_string": "Mich. Super. Ct., Grand Rapids",
         "court_url": "",
@@ -15408,7 +15408,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "mich": {
         "case_types": [],
         "citation_string": "Mich.",
         "court_url": "http://courts.mi.gov/",
@@ -15425,7 +15425,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "michchanct": {
         "case_types": [],
         "citation_string": "MI Ct. Ch.",
         "court_url": "",
@@ -15439,7 +15439,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "mieb": {
         "case_types": [],
         "citation_string": "Bankr. E.D. Mich.",
         "court_url": "http://www.mieb.uscourts.gov/",
@@ -15459,7 +15459,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "miwb": {
         "case_types": [],
         "citation_string": "Bankr. W.D. Mich.",
         "court_url": "http://www.miwb.uscourts.gov/",
@@ -15473,7 +15473,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "micirct37cal": {
         "case_types": [],
         "citation_string": "Mich. 37th Cir., Calhoun Cty.",
         "dates": [{"end": None, "start": None}],
@@ -15489,7 +15489,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "circtdmn": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -15508,7 +15508,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "mnd": {
         "case_types": [],
         "citation_string": "D. Minn.",
         "court_url": "http://www.mnd.uscourts.gov/",
@@ -15535,7 +15535,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "minnctapp": {
         "case_types": [],
         "citation_string": "Minn. Ct. App.",
         "court_url": "http://www.mncourts.gov/?page=551",
@@ -15549,7 +15549,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "leechojibtr": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -15564,7 +15564,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "ojibwectapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -15583,7 +15583,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "minndistct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -15609,7 +15609,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "mntax": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -15622,7 +15622,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "minn": {
         "case_types": [],
         "citation_string": "Minn.",
         "court_url": "http://www.mncourts.gov/?page=550",
@@ -15640,7 +15640,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "mnb": {
         "case_types": [],
         "citation_string": "Bankr. D. Minn.",
         "court_url": "http://www.mnb.uscourts.gov/",
@@ -15660,7 +15660,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "webchippewatr": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -15676,7 +15676,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "circtdms": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -15696,7 +15696,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtndms": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -15717,7 +15717,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtsdms": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -15738,7 +15738,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtmissterr": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -15752,7 +15752,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "msnd": {
         "case_types": [],
         "citation_string": "N.D. Miss.",
         "court_url": "http://www.msnd.uscourts.gov/",
@@ -15776,7 +15776,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "mssd": {
         "case_types": [],
         "citation_string": "S.D. Miss.",
         "court_url": "http://www.mssd.uscourts.gov/",
@@ -15796,7 +15796,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "missctapp": {
         "case_types": [],
         "citation_string": "Miss. Ct. App.",
         "court_url": "http://courts.ms.gov/appellate_courts/coa/coa.html",
@@ -15814,7 +15814,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "missd": {
         "case_types": [],
         "citation_string": "D. Miss.",
         "dates": [{"end": "1838-06-18", "start": "1818-04-03"}],
@@ -15835,7 +15835,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "misschanceryct": {
         "case_types": [],
         "citation_string": "Miss. Chanc. Ct.",
         "court_url": "",
@@ -15852,7 +15852,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "miss": {
         "case_types": [],
         "citation_string": "Miss.",
         "court_url": "http://courts.ms.gov/appellate_courts/sc/sc.html",
@@ -15874,7 +15874,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "msnb": {
         "case_types": [],
         "citation_string": "Bankr. N.D. Miss.",
         "court_url": "http://www.msnb.uscourts.gov/",
@@ -15891,7 +15891,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "mssb": {
         "case_types": [],
         "citation_string": "Bankr. S.D. Miss.",
         "court_url": "http://www.mssb.uscourts.gov/",
@@ -15911,7 +15911,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtedmo": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -15934,7 +15934,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdmo": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -15959,7 +15959,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtwdmo": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -15984,7 +15984,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "mowd": {
         "case_types": [],
         "citation_string": "W.D. Mo.",
         "court_url": "http://www.mow.uscourts.gov/",
@@ -16016,7 +16016,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "judcoun8": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Judicial Council of The Eighth Circuit"],
@@ -16029,7 +16029,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "ca8": {
         "case_types": [],
         "citation_string": "8th Cir.",
         "court_url": "http://www.ca8.uscourts.gov/",
@@ -16058,7 +16058,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "mod": {
         "case_types": [],
         "citation_string": "D. Mo.",
         "dates": [{"end": "1857-03-03", "start": "1822-03-16"}],
@@ -16071,7 +16071,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "moed": {
         "case_types": [],
         "citation_string": "E.D. Mo.",
         "court_url": "http://www.moed.uscourts.gov/",
@@ -16103,7 +16103,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "moag": {
         "case_types": [],
         "citation_string": "Mo. Att'y Gen.",
         "court_url": "https://www.ago.mo.gov/",
@@ -16117,7 +16117,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "ag",
     },
-    {
+    "moctapp": {
         "case_types": [],
         "citation_string": "Mo. Ct. App.",
         "court_url": "http://www.courts.mo.gov/page.jsp?id=261",
@@ -16143,7 +16143,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "moctapped": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.courts.mo.gov/page.jsp?id=99",
@@ -16165,7 +16165,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "moctappsd": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.courts.mo.gov/page.jsp?id=208",
@@ -16181,7 +16181,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "moctappwd": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.courts.mo.gov/page.jsp?id=227",
@@ -16197,7 +16197,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "mo": {
         "case_types": [],
         "citation_string": "Mo.",
         "court_url": "http://www.courts.mo.gov/page.jsp?id=27",
@@ -16215,7 +16215,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "bap8": {
         "active": True,
         "case_types": [],
         "citation_string": "8th Cir. BAP",
@@ -16233,7 +16233,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "moeb": {
         "case_types": [],
         "citation_string": "Bankr. E.D. Mo.",
         "court_url": "http://www.moeb.uscourts.gov/",
@@ -16253,7 +16253,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "mowb": {
         "case_types": [],
         "citation_string": "Bankr. W.D. Mo.",
         "court_url": "http://www.mow.uscourts.gov/bankruptcy/",
@@ -16273,7 +16273,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtdmt": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -16292,7 +16292,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "salishctapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -16315,7 +16315,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "crowctapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -16333,7 +16333,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "mtd": {
         "case_types": [],
         "citation_string": "D. Mont.",
         "court_url": "http://www.mtd.uscourts.gov/",
@@ -16355,7 +16355,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "ftpeckctapp": {
         "appeal_to": None,
         "citation_string": "",
         "court_url": "https://fptc.org",
@@ -16376,7 +16376,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "ftpecktrialct": {
         "appeal_to": None,
         "citation_string": "",
         "court_url": "https://fptc.org",
@@ -16394,7 +16394,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "mtjdct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -16411,7 +16411,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "mtjdcttreasure": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -16431,7 +16431,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "mtjdctFergus": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -16447,7 +16447,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "mtjdctbighorn": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -16467,7 +16467,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "mont": {
         "case_types": [],
         "citation_string": "Mont.",
         "court_url": "http://courts.mt.gov/supreme/default.mcpx",
@@ -16486,7 +16486,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "monttc": {
         "case_types": [],
         "citation_string": "Mont.T.A.B.",
         "court_url": "http://mtab.mt.gov/",
@@ -16500,7 +16500,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "mtb": {
         "case_types": [],
         "citation_string": "Bankr. D. Mont.",
         "court_url": "http://www.mtb.uscourts.gov/",
@@ -16514,7 +16514,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "mtwaterct": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Water Court of The State of Montana"],
@@ -16532,7 +16532,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "circtdne": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -16556,7 +16556,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "ned": {
         "case_types": [],
         "citation_string": "D. Neb.",
         "court_url": "http://www.ned.uscourts.gov/",
@@ -16580,7 +16580,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "nebag": {
         "case_types": [],
         "citation_string": "Neb. Att'y Gen.",
         "court_url": "https://ago.nebraska.gov/",
@@ -16594,7 +16594,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "ag",
     },
-    {
+    "nebctapp": {
         "case_types": [],
         "citation_string": "Neb. Ct. App.",
         "court_url": "http://supremecourt.ne.gov/",
@@ -16611,7 +16611,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "neb": {
         "case_types": [],
         "citation_string": "Neb.",
         "court_url": "http://supremecourt.ne.gov/",
@@ -16630,7 +16630,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nebraskab": {
         "case_types": [],
         "citation_string": "Bankr. D. Neb.",
         "court_url": "http://www.neb.uscourts.gov/",
@@ -16647,7 +16647,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtdnv": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -16666,7 +16666,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "nevapp": {
         "case_types": [],
         "citation_string": "Ct. App. Nev.",
         "court_url": "",
@@ -16680,7 +16680,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nvd": {
         "case_types": [],
         "citation_string": "D. Nev.",
         "court_url": "http://www.nvd.uscourts.gov/",
@@ -16698,7 +16698,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "hualactapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -16716,7 +16716,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "nevdistct": {
         "case_types": [],
         "citation_string": "Nev. Dist. Ct.",
         "court_url": "",
@@ -16730,7 +16730,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nevdistct7": {
         "case_types": [],
         "citation_string": "Nev. Dist. Ct., 7th Jud. Dist.",
         "court_url": "",
@@ -16745,7 +16745,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nev": {
         "case_types": [],
         "citation_string": "Nev.",
         "court_url": "http://www.nevadajudiciary.us/index.php/supremecourt",
@@ -16764,7 +16764,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nvb": {
         "case_types": [],
         "citation_string": "Bankr. D. Nev.",
         "court_url": "http://www.nvb.uscourts.gov/",
@@ -16778,7 +16778,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "nevdistct7eur": {
         "case_types": [],
         "citation_string": "Nev. Dist. Ct., Eureka Cty.",
         "court_url": "",
@@ -16793,7 +16793,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "circtdnh": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -16814,7 +16814,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "nhd": {
         "case_types": [],
         "citation_string": "D.N.H.",
         "court_url": "http://www.nhd.uscourts.gov/",
@@ -16835,7 +16835,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "nhsuperct": {
         "case_types": [],
         "citation_string": "",
         "court_url": "http://www.courts.state.nh.us/supreme/",
@@ -16853,7 +16853,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nh": {
         "case_types": [],
         "citation_string": "N.H.",
         "cites": ["nh"],
@@ -16871,7 +16871,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nhb": {
         "case_types": [],
         "citation_string": "Bankr. D.N.H.",
         "court_url": "http://www.nhb.uscourts.gov/",
@@ -16885,7 +16885,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtdnj": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -16907,7 +16907,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "njcommned": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -16921,7 +16921,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "njctcompl": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -16942,7 +16942,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "njoytermct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -16959,7 +16959,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "njqrtsess": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1947-12-31", "start": "1675-01-01"}],
@@ -16976,7 +16976,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njd": {
         "case_types": [],
         "citation_string": "D.N.J.",
         "court_url": "http://www.njd.uscourts.gov/",
@@ -17008,7 +17008,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "njqrtsessessex": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1947-12-31", "start": "1675-01-01"}],
@@ -17025,7 +17025,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njqrtsessmorris": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1947-12-31", "start": "1675-01-01"}],
@@ -17038,7 +17038,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njmunict": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -17058,7 +17058,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "njmunictdumont": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -17072,7 +17072,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njmunictprince": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -17086,7 +17086,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njmunictbyram": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -17100,7 +17100,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njmunicthacken": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -17114,7 +17114,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njmunictnewark": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -17131,7 +17131,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njmunictsussex": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -17145,7 +17145,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njcirct": {
         "case_types": [],
         "citation_string": "N.J. Circuit. Ct.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17159,7 +17159,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctatlantic": {
         "case_types": [],
         "citation_string": "Atlantic Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17174,7 +17174,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctbergen": {
         "case_types": [],
         "citation_string": "Bergen Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17189,7 +17189,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctburlingt": {
         "case_types": [],
         "citation_string": "Burlington Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17204,7 +17204,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctcamden": {
         "case_types": [],
         "citation_string": "Camden Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17219,7 +17219,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctcapemay": {
         "case_types": [],
         "citation_string": "Cape May Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17234,7 +17234,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctcumberla": {
         "case_types": [],
         "citation_string": "Cumberland Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17249,7 +17249,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctessex": {
         "case_types": [],
         "citation_string": "Essex Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17264,7 +17264,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctgloucest": {
         "case_types": [],
         "citation_string": "Gloucester Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17279,7 +17279,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcircthudson": {
         "case_types": [],
         "citation_string": "Hudson Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17294,7 +17294,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcircthunterdo": {
         "case_types": [],
         "citation_string": "Hunterdon Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17309,7 +17309,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctmercer": {
         "case_types": [],
         "citation_string": "Mercer Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17324,7 +17324,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctmiddlese": {
         "case_types": [],
         "citation_string": "Middlesex Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17339,7 +17339,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctmonmouth": {
         "case_types": [],
         "citation_string": "Monmouth Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17354,7 +17354,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctmorris": {
         "case_types": [],
         "citation_string": "Morris Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17369,7 +17369,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctocean": {
         "case_types": [],
         "citation_string": "Ocean Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17384,7 +17384,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctpassaic": {
         "case_types": [],
         "citation_string": "Passaic Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17402,7 +17402,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctsalem": {
         "case_types": [],
         "citation_string": "Salem Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17417,7 +17417,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctsomerset": {
         "case_types": [],
         "citation_string": "Somerset Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17432,7 +17432,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctsussex": {
         "case_types": [],
         "citation_string": "Sussex Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17447,7 +17447,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctunion": {
         "case_types": [],
         "citation_string": "Union Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17462,7 +17462,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njcirctwarren": {
         "case_types": [],
         "citation_string": "Warren Cty. Cir. Ct., N.J.",
         "dates": [{"end": "1947-12-31", "start": "1789-01-01"}],
@@ -17477,7 +17477,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njctpardons": {
         "citation_string": "",
         "court_url": "",
         "dates": [{"end": None, "start": None}],
@@ -17490,7 +17490,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "njlaborcomp": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -17514,7 +17514,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamct": {
         "case_types": [],
         "citation_string": "N.J. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17527,7 +17527,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctatlantic": {
         "case_types": [],
         "citation_string": "Atlantic Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17541,7 +17541,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctbergen": {
         "case_types": [],
         "citation_string": "Bergen Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17558,7 +17558,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctburlingt": {
         "case_types": [],
         "citation_string": "Burlington Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17572,7 +17572,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctcamden": {
         "case_types": [],
         "citation_string": "Camden Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17589,7 +17589,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctcapemay": {
         "case_types": [],
         "citation_string": "Cape May Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17606,7 +17606,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctcumberla": {
         "case_types": [],
         "citation_string": "Cumberland Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17623,7 +17623,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctessex": {
         "case_types": [],
         "citation_string": "Essex Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17641,7 +17641,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctgloucest": {
         "case_types": [],
         "citation_string": "Gloucester Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17655,7 +17655,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamcthudson": {
         "case_types": [],
         "citation_string": "Hudson Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17672,7 +17672,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamcthunterdo": {
         "case_types": [],
         "citation_string": "Hunterdon Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17686,7 +17686,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctmercer": {
         "case_types": [],
         "citation_string": "Mercer Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17700,7 +17700,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctmiddlese": {
         "case_types": [],
         "citation_string": "Middlesex Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17717,7 +17717,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctmonmouth": {
         "case_types": [],
         "citation_string": "Monmouth Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17734,7 +17734,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctmorris": {
         "case_types": [],
         "citation_string": "Morris Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17751,7 +17751,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctocean": {
         "case_types": [],
         "citation_string": "Ocean Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17765,7 +17765,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctpassaic": {
         "case_types": [],
         "citation_string": "Passaic Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17783,7 +17783,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctsalem": {
         "case_types": [],
         "citation_string": "Salem Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17800,7 +17800,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctsomerset": {
         "case_types": [],
         "citation_string": "Somerset Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17817,7 +17817,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctsussex": {
         "case_types": [],
         "citation_string": "Sussex Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17834,7 +17834,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctunion": {
         "case_types": [],
         "citation_string": "Union Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17851,7 +17851,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njfamctwarren": {
         "case_types": [],
         "citation_string": "Warren Cty. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17865,7 +17865,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njlawbkconf": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -17881,7 +17881,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "njpuc": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -17898,7 +17898,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njspecstatct": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -17916,7 +17916,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "njsuper": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -17935,7 +17935,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsuperatlantic": {
         "case_types": [],
         "citation_string": "Atlantic Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17952,7 +17952,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsuperbergen": {
         "case_types": [],
         "citation_string": "Bergen Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17971,7 +17971,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsuperburlingt": {
         "case_types": [],
         "citation_string": "Burlington Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -17989,7 +17989,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsupercamden": {
         "case_types": [],
         "citation_string": "Camden Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18007,7 +18007,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsupercapemay": {
         "case_types": [],
         "citation_string": "Cape May Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18024,7 +18024,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsupercumberla": {
         "case_types": [],
         "citation_string": "Cumberland Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18041,7 +18041,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsuperessex": {
         "case_types": [],
         "citation_string": "Essex Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18060,7 +18060,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsupergloucest": {
         "case_types": [],
         "citation_string": "Gloucester Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18079,7 +18079,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsuperhudson": {
         "case_types": [],
         "citation_string": "Hudson Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18098,7 +18098,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsuperhunterdo": {
         "case_types": [],
         "citation_string": "Hunterdon Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18115,7 +18115,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsupermercer": {
         "case_types": [],
         "citation_string": "Mercer Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18132,7 +18132,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsupermiddlese": {
         "case_types": [],
         "citation_string": "Middlesex Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18149,7 +18149,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsupermonmouth": {
         "case_types": [],
         "citation_string": "Monmouth Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18167,7 +18167,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsupermorris": {
         "case_types": [],
         "citation_string": "Morris Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18184,7 +18184,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsuperocean": {
         "case_types": [],
         "citation_string": "Ocean Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18201,7 +18201,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsuperpassaic": {
         "case_types": [],
         "citation_string": "Passaic Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18218,7 +18218,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsupersalem": {
         "case_types": [],
         "citation_string": "Salem Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18235,7 +18235,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsupersomerset": {
         "case_types": [],
         "citation_string": "Somerset Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18252,7 +18252,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsupersussex": {
         "case_types": [],
         "citation_string": "Sussex Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18269,7 +18269,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsuperunion": {
         "case_types": [],
         "citation_string": "Union Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18286,7 +18286,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsuperwarren": {
         "case_types": [],
         "citation_string": "Warren Cty. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18303,7 +18303,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsuperctappdiv": {
         "case_types": [],
         "citation_string": "N.J. Super. Ct. App. Div.",
         "court_url": "http://www.judiciary.state.nj.us/appdiv/index.htm",
@@ -18324,7 +18324,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrct": {
         "case_types": [],
         "citation_string": "N.J. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18340,7 +18340,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctatlanti": {
         "case_types": [],
         "citation_string": "Atlantic Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18357,7 +18357,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctbergen": {
         "case_types": [],
         "citation_string": "Bergen Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18374,7 +18374,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctburling": {
         "case_types": [],
         "citation_string": "Burlington Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18391,7 +18391,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctcamden": {
         "case_types": [],
         "citation_string": "Camden Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18408,7 +18408,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctcapemay": {
         "case_types": [],
         "citation_string": "Cape May Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18425,7 +18425,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctcumberl": {
         "case_types": [],
         "citation_string": "Cumberland Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18442,7 +18442,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctessex": {
         "case_types": [],
         "citation_string": "Essex Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18459,7 +18459,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctglouces": {
         "case_types": [],
         "citation_string": "Gloucester Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18476,7 +18476,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrcthudson": {
         "case_types": [],
         "citation_string": "Hudson Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18493,7 +18493,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrcthunterd": {
         "case_types": [],
         "citation_string": "Hunterdon Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18510,7 +18510,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctmercer": {
         "case_types": [],
         "citation_string": "Mercer Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18527,7 +18527,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctmiddles": {
         "case_types": [],
         "citation_string": "Middlesex Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18544,7 +18544,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctmonmout": {
         "case_types": [],
         "citation_string": "Monmouth Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18561,7 +18561,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctmorris": {
         "case_types": [],
         "citation_string": "Morris Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18578,7 +18578,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctocean": {
         "case_types": [],
         "citation_string": "Ocean Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18595,7 +18595,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctpassaic": {
         "case_types": [],
         "citation_string": "Passaic Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18612,7 +18612,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctsalem": {
         "case_types": [],
         "citation_string": "Salem Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18629,7 +18629,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctsomerse": {
         "case_types": [],
         "citation_string": "Somerset Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18646,7 +18646,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctsussex": {
         "case_types": [],
         "citation_string": "Sussex Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18663,7 +18663,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctunion": {
         "case_types": [],
         "citation_string": "Union Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18680,7 +18680,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njsurrctwarren": {
         "case_types": [],
         "citation_string": "Warren Cty. Surr. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -18697,7 +18697,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njtaxct": {
         "case_types": [],
         "citation_string": "",
         "court_url": "http://www.judiciary.state.nj.us/taxcourt/‎",
@@ -18734,7 +18734,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njrecct": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -18749,7 +18749,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "njreccthoboken": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -18765,7 +18765,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "njrecctmontcl": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -18781,7 +18781,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nj": {
         "case_types": [],
         "citation_string": "N.J.",
         "court_url": "http://www.judiciary.state.nj.us/supreme/",
@@ -18809,7 +18809,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "njch": {
         "case_types": [],
         "citation_string": "N.J. Ch.",
         "dates": [{"end": "1947-12-31", "start": "1743-01-01"}],
@@ -18828,7 +18828,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "njb": {
         "case_types": [],
         "citation_string": "Bankr. D.N.J.",
         "court_url": "http://www.njb.uscourts.gov/",
@@ -18848,7 +18848,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "nmd": {
         "case_types": [],
         "citation_string": "D.N.M.",
         "court_url": "https://www.nmd.uscourts.gov/",
@@ -18869,7 +18869,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "nmctapp": {
         "case_types": [],
         "citation_string": "N.M. Ct. App.",
         "court_url": "https://coa.nmcourts.gov/index.php",
@@ -18886,7 +18886,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nm": {
         "case_types": [],
         "citation_string": "N.M.",
         "court_url": "https://nmsupremecourt.nmcourts.gov/index.php",
@@ -18905,7 +18905,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nmb": {
         "case_types": [],
         "citation_string": "Bankr. D.N.M.",
         "court_url": "http://www.nmb.uscourts.gov/",
@@ -18923,7 +18923,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtny": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -18942,7 +18942,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdalbanyny": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -18961,7 +18961,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtedny": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -18983,7 +18983,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtndny": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -19007,7 +19007,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtsdny": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -19033,7 +19033,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtwdny": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -19055,7 +19055,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "nyed": {
         "case_types": [],
         "citation_string": "E.D.N.Y.",
         "court_url": "http://www.nyed.uscourts.gov/",
@@ -19108,7 +19108,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "nynd": {
         "case_types": [],
         "citation_string": "N.D.N.Y.",
         "court_url": "http://www.nynd.uscourts.gov/",
@@ -19145,7 +19145,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "nysd": {
         "case_types": [],
         "citation_string": "S.D.N.Y.",
         "court_url": "http://www.nysd.uscourts.gov/",
@@ -19197,7 +19197,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "nywd": {
         "case_types": [],
         "citation_string": "W.D.N.Y.",
         "court_url": "http://www.nywd.uscourts.gov/",
@@ -19218,7 +19218,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "judcoun2": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Judicial Council of The Second Circuit"],
@@ -19231,7 +19231,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "nyappterm": {
         "case_types": [],
         "citation_string": "N.Y. App. Term.",
         "court_url": "https://www.nycourts.gov/courts/1jd/supctmanh/appellate_term.shtml",
@@ -19270,7 +19270,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nycityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-CITY.shtml",
@@ -19347,7 +19347,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyalbanycityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Albany",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19370,7 +19370,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyamsterdcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Amsterdam",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19391,7 +19391,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyauburncityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Auburn",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19414,7 +19414,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nybataviacityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Batavia",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19431,7 +19431,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nybingcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Binghamton",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19448,7 +19448,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nybuffalocityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Buffalo",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19471,7 +19471,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycanandcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Canandaigua",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19492,7 +19492,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycityctlittlef": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Little Falls",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19516,7 +19516,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nywestchcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Westchester",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19537,7 +19537,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycityctclinton": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Clinton",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19554,7 +19554,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycohoescityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Cohoes",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19576,7 +19576,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycortlcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Cortland",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19597,7 +19597,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nydunkirkcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Dunkirk",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19618,7 +19618,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyelmiracityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Elmira",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19635,7 +19635,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfultoncityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Fulton",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19652,7 +19652,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nygenevacityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Geneva",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19669,7 +19669,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyglensfcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Glens Falls",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19693,7 +19693,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nygloverscityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Gloversville",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19714,7 +19714,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyhornellcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Hornell",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19731,7 +19731,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyhudsoncityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Hudson",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19752,7 +19752,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyithacacityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Ithaca",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19776,7 +19776,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjamescityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Jamestown",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19797,7 +19797,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nykingstcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Kington",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19814,7 +19814,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nylackawcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Lackawanna",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19831,7 +19831,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nylockpcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Lockport",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19848,7 +19848,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nylbccityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Long Beach",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19871,7 +19871,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nymiddletcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Middletown",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19894,7 +19894,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nymtverncityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Mt. Vernon",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19924,7 +19924,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nynassaucityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Nassau",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19941,7 +19941,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nynewroccityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., New Rochelle",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19965,7 +19965,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nynyccityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., NYC",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -19987,7 +19987,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nynewburcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Newburgh",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20004,7 +20004,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyniagaracityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Niagara Falls",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20021,7 +20021,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycityctnorw": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Norwich",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20045,7 +20045,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyoneidacityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Oneida",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20062,7 +20062,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyoswegocityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Oswego",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20083,7 +20083,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nypeekskcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Peekskill",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20109,7 +20109,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyplattscityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Plattsburgh",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20130,7 +20130,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyportjercityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Pt. Jervis",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20147,7 +20147,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nypoughcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Poughkeepsie",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20171,7 +20171,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycityctrenss": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Rensselaer",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20191,7 +20191,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyroccityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Rochester",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20216,7 +20216,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyromecityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Rome",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20241,7 +20241,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyryecityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Rye",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20268,7 +20268,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysaratocityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Saratoga Springs",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20291,7 +20291,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyschencityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Schenectady",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20308,7 +20308,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysyrcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Syracuse",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20330,7 +20330,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycitycttomp": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Tompkins",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20350,7 +20350,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nytonacityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Tonawanda",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20367,7 +20367,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nytroycityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Troy",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20390,7 +20390,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyuticacityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Utica",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20411,7 +20411,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nywatertcityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Watertown",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20435,7 +20435,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nywhplncityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., White Plains",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20456,7 +20456,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyyonkerscityct": {
         "case_types": [],
         "citation_string": "N.Y. City Ct., Yonkers",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -20477,7 +20477,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycivct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1962-09-01"}],
@@ -20520,7 +20520,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycivctbronx": {
         "case_types": [],
         "citation_string": "Civ. Ct. NYC, Bronx Cty.",
         "dates": [{"end": None, "start": "1962-09-01"}],
@@ -20544,7 +20544,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycivctkings": {
         "case_types": [],
         "citation_string": "Civ. Ct. NYC, Kings Cty.",
         "dates": [{"end": None, "start": "1962-09-01"}],
@@ -20568,7 +20568,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycivctny": {
         "case_types": [],
         "citation_string": "Civ. Ct. NYC, NY Cty.",
         "dates": [{"end": None, "start": "1962-09-01"}],
@@ -20595,7 +20595,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycivctqueens": {
         "case_types": [],
         "citation_string": "Civ. Ct. NYC, Queens Cty.",
         "dates": [{"end": None, "start": "1962-09-01"}],
@@ -20620,7 +20620,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycivctrichm": {
         "case_types": [],
         "citation_string": "Civ. Ct. NYC, Richmond Cty.",
         "dates": [{"end": None, "start": "1962-09-01"}],
@@ -20640,7 +20640,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyconct": {
         "active": True,
         "case_types": [],
         "citation_string": "",
@@ -20656,7 +20656,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "nyjudct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -20672,7 +20672,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyimpct": {
         "active": True,
         "case_types": [],
         "citation_string": "",
@@ -20696,7 +20696,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nycterr": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -20719,7 +20719,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ca2": {
         "case_types": [],
         "citation_string": "2d Cir.",
         "court_url": "http://www.ca2.uscourts.gov/",
@@ -20754,7 +20754,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "nyarbct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -20779,7 +20779,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nyoytermct": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -20799,7 +20799,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyoytermctalb": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1895-12-31", "start": "1788-01-01"}],
@@ -20813,7 +20813,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyoytermctmon": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -20828,7 +20828,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyoytermctnyc": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -20843,7 +20843,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyoyctsteuben": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -20858,7 +20858,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyoytermcttomp": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -20873,7 +20873,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyoyqueens": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -20888,7 +20888,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyoytermctwash": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -20903,7 +20903,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyoytermctren": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -20918,7 +20918,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysessct": {
         "citation_string": "",
         "dates": [{"end": "1688-12-31", "start": "1684-01-01"}],
         "examples": [],
@@ -20935,7 +20935,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysessctalbany": {
         "citation_string": "",
         "dates": [{"end": "1688-12-31", "start": "1684-01-01"}],
         "examples": [],
@@ -20954,7 +20954,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysessctchauta": {
         "citation_string": "",
         "dates": [{"end": "1688-12-31", "start": "1684-01-01"}],
         "examples": [],
@@ -20972,7 +20972,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysessctgenesee": {
         "citation_string": "",
         "dates": [{"end": "1688-12-31", "start": "1684-01-01"}],
         "examples": [],
@@ -20987,7 +20987,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysessctlewis": {
         "citation_string": "",
         "dates": [{"end": "1688-12-31", "start": "1684-01-01"}],
         "examples": ["Court of Sessions, Lewis County"],
@@ -21002,7 +21002,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysessctnyc": {
         "citation_string": "",
         "dates": [{"end": "1688-12-31", "start": "1684-01-01"}],
         "examples": ["Court of Sessions, New York County"],
@@ -21017,7 +21017,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysessctulster": {
         "citation_string": "",
         "dates": [{"end": "1688-12-31", "start": "1684-01-01"}],
         "examples": [
@@ -21038,7 +21038,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysessctorange": {
         "citation_string": "",
         "dates": [{"end": "1688-12-31", "start": "1684-01-01"}],
         "examples": [],
@@ -21053,7 +21053,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysessctqueens": {
         "citation_string": "",
         "dates": [{"end": "1688-12-31", "start": "1684-01-01"}],
         "examples": [],
@@ -21068,7 +21068,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysessctren": {
         "citation_string": "",
         "dates": [{"end": "1688-12-31", "start": "1684-01-01"}],
         "examples": [],
@@ -21083,7 +21083,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysessctrock": {
         "citation_string": "",
         "dates": [{"end": "1688-12-31", "start": "1684-01-01"}],
         "examples": [],
@@ -21098,7 +21098,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyag": {
         "case_types": [],
         "citation_string": "N.Y. Att'y Gen.",
         "court_url": "http://www.ag.ny.gov/",
@@ -21112,7 +21112,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "ag",
     },
-    {
+    "nycommnapp": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -21130,7 +21130,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nycountyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty Ct.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21151,7 +21151,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyalbanyctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Albany Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21172,7 +21172,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyalleganyctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Allegany Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21193,7 +21193,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nybronxctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Bronx Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21213,7 +21213,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nybroomectyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Broome Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21234,7 +21234,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycattctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Cattaraugus Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21255,7 +21255,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycayugactyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Cayuga Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21276,7 +21276,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nychautctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Chautauqua Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21293,7 +21293,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nychemungctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Chemung Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21314,7 +21314,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nychenangoctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Chenango Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21331,7 +21331,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyclintonctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Clinton Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21351,7 +21351,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycolumctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Columbia Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21373,7 +21373,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycortlandctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Cortland Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21393,7 +21393,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyputnamctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Putnam Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21414,7 +21414,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysenctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Seneca Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21435,7 +21435,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nydelawarectyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Delaware Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21452,7 +21452,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nydutchessctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Dutchess Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21474,7 +21474,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyeriectyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Erie Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21498,7 +21498,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyessexctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Essex Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21521,7 +21521,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfrankctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Franklin Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21543,7 +21543,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfultonctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Fulton Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21563,7 +21563,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nygenessctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Genesee Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21584,7 +21584,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyhamilctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Hamilton Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21605,7 +21605,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nygreenectyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Greene Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21626,7 +21626,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyherkimerctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Herkimer Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21646,7 +21646,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjeffctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Jefferson Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21667,7 +21667,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nykingsctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Kings Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21684,7 +21684,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nylewisctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Lewis Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21704,7 +21704,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nylivingstctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Livingston Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21727,7 +21727,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nymadctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Madison Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21748,7 +21748,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nymonroectyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Monroe Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21771,7 +21771,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nymontctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Montgomery Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21792,7 +21792,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nynassctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Nassau Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21814,7 +21814,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nykingctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., King Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21831,7 +21831,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycountyctny": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., New York Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21852,7 +21852,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyoneidactyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Oneida Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21875,7 +21875,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysaratogactyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Saratoga Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21897,7 +21897,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyniagaractyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Niagara Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21918,7 +21918,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyonondagactyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Onondaga Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21942,7 +21942,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyontarioctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Ontario Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21964,7 +21964,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyorangectyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Orange Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -21986,7 +21986,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyorleansctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Orleans Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22003,7 +22003,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyoswegoctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Oswego Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22023,7 +22023,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyotsegoctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Otsego Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22044,7 +22044,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyqueensctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Queens Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22061,7 +22061,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyrensctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Rensselaer Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22082,7 +22082,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyrocklandctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Rockland Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22104,7 +22104,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyschenctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Schenectady Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22125,7 +22125,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyschoharctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Schoharie Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22145,7 +22145,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyschuylerctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Schuyler Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22168,7 +22168,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nystlawctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., St. Lawrence Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22191,7 +22191,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysteubenctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Steuben Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22214,7 +22214,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysuffolkctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Suffolk Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22236,7 +22236,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysullivanctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Sullivan Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22258,7 +22258,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nytiogactyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Tioga Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22278,7 +22278,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nytompkinsctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Tompkins Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22300,7 +22300,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyulsterctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Ulster Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22321,7 +22321,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nywarrenctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Warren Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22344,7 +22344,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nywashctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Washington Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22365,7 +22365,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nywaynectyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Wayne Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22387,7 +22387,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nywestchcty": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Westchester Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22410,7 +22410,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nywyomingctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Wyoming Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22432,7 +22432,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyyatesctyct": {
         "case_types": [],
         "citation_string": "N.Y. Cty. Ct., Yates Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-COUNTY.shtml",
@@ -22455,7 +22455,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ny": {
         "case_types": [],
         "citation_string": "NY",
         "court_url": "http://www.nycourts.gov/ctapps/",
@@ -22473,7 +22473,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nyctassizes": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -22488,7 +22488,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nychanct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1846-12-31", "start": "1683-01-01"}],
@@ -22513,7 +22513,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nychanctsara": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -22529,7 +22529,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nyctcompl": {
         "citation_string": "",
         "dates": [{"end": "1895-12-31", "start": "1686-01-01"}],
         "examples": ["New York Court of Common Pleas"],
@@ -22555,7 +22555,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyspecsessct": {
         "citation_string": "",
         "dates": [
             {
@@ -22583,7 +22583,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyalbspecsess": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -22599,7 +22599,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nynycspecsess": {
         "citation_string": "",
         "dates": [
             {
@@ -22624,7 +22624,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyspecsessyonk": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -22637,7 +22637,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nydistct": {
         "case_types": [],
         "citation_string": "",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-DISTRICT.shtml",
@@ -22652,7 +22652,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nydistctsuffolk": {
         "case_types": [],
         "citation_string": "",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-DISTRICT.shtml",
@@ -22703,7 +22703,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nydistctnassau": {
         "case_types": [],
         "citation_string": "",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-DISTRICT.shtml",
@@ -22756,7 +22756,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyexecchamber": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -22771,7 +22771,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "nyfamct": {
         "case_types": [],
         "citation_string": "N.Y. Fam. Ct.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-FAMILY.shtml",
@@ -22835,7 +22835,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctdel": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Delaware Children's Court"],
@@ -22851,7 +22851,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycfamct": {
         "citation_string": "N.Y.C. Fam. Ct.",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -22868,7 +22868,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctalbany": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Albany County"],
@@ -22884,7 +22884,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctalleg": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Allegany County"],
@@ -22900,7 +22900,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctbronx": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -22916,7 +22916,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctchauta": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Chautauqua County"],
@@ -22932,7 +22932,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctchemung": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Chemung County"],
@@ -22948,7 +22948,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctclinton": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -22964,7 +22964,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctdutch": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -22980,7 +22980,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamcterie": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -22996,7 +22996,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctessex": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -23012,7 +23012,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctfrank": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Franklin County"],
@@ -23028,7 +23028,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctgenesee": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Genesee County"],
@@ -23044,7 +23044,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctgreene": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Greene County"],
@@ -23060,7 +23060,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctjeff": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Jefferson County"],
@@ -23076,7 +23076,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctkings": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Kings County"],
@@ -23092,7 +23092,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctmadison": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Madison County"],
@@ -23108,7 +23108,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctmonroe": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -23124,7 +23124,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctmontg": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Montgomery County"],
@@ -23140,7 +23140,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctnassau": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Nassau County"],
@@ -23156,7 +23156,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctniagara": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Niagara County"],
@@ -23172,7 +23172,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctoneida": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -23188,7 +23188,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctontario": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -23204,7 +23204,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctonond": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -23220,7 +23220,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctorange": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Orange County"],
@@ -23236,7 +23236,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctoswego": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Oswego County"],
@@ -23252,7 +23252,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctotsego": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Otsego County"],
@@ -23268,7 +23268,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctqueens": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -23284,7 +23284,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctrenss": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Rensselaer County"],
@@ -23300,7 +23300,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctrich": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Richmond County"],
@@ -23316,7 +23316,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctrockl": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Rockland County"],
@@ -23332,7 +23332,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctstl": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, St. Lawrence County"],
@@ -23348,7 +23348,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctsaratoga": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Saratoga County"],
@@ -23364,7 +23364,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctschuyler": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Schuyler County"],
@@ -23380,7 +23380,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctseneca": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Seneca County"],
@@ -23396,7 +23396,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctsteuben": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Steuben County"],
@@ -23412,7 +23412,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctsuffolk": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Suffolk County"],
@@ -23428,7 +23428,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctsull": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Sullivan County"],
@@ -23445,7 +23445,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamcttompkins": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Tompkins County"],
@@ -23461,7 +23461,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctulster": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Ulster County"],
@@ -23477,7 +23477,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctwarren": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Family Court, Warren County"],
@@ -23493,7 +23493,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctwashing": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -23509,7 +23509,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctwayne": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -23525,7 +23525,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctwestch": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -23542,7 +23542,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyfamctyates": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -23558,7 +23558,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nymagct": {
         "citation_string": "",
         "dates": [{"end": "1962-09-01", "start": None}],
         "examples": [
@@ -23574,7 +23574,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nynycmagct": {
         "citation_string": "",
         "dates": [{"end": "1962-09-01", "start": None}],
         "examples": [],
@@ -23602,7 +23602,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyprobsolvct": {
         "citation_string": "",
         "dates": [{"end": None, "start": "1998-01-01"}],
         "examples": [],
@@ -23614,7 +23614,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nystateassembly": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -23629,7 +23629,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "nyclaimsct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1817-01-01"}],
@@ -23650,7 +23650,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyhospcommn": {
         "case_types": [],
         "citation_string": "N.Y. St. Hosp. Comm'n",
         "court_url": "",
@@ -23681,7 +23681,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nysupct": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -23716,7 +23716,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctnewyork": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., NYC Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -23754,7 +23754,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctoneida": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Oneida Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -23774,7 +23774,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctsntlw": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., St. Lawrence Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -23795,7 +23795,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctstbn": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Steuben Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -23813,7 +23813,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctschuy": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Schuyler Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -23833,7 +23833,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctulster": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Ulster Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -23853,7 +23853,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctalbany": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Albany Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -23873,7 +23873,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctalgny": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Allegany Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -23892,7 +23892,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctbrnx": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Bronx Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -23915,7 +23915,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctbrm": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Broome Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -23935,7 +23935,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctctrgs": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Cattaraugus Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -23950,7 +23950,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctcayuga": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Cayuga Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -23970,7 +23970,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctchtq": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Chautauqua Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -23990,7 +23990,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctchmng": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Chemung Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24008,7 +24008,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctchenango": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Chenango Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24026,7 +24026,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctclinton": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Clinton Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24045,7 +24045,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctclmb": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Columbia Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24065,7 +24065,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctcrtlnd": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Cortland Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24085,7 +24085,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctdlwr": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Delaware Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24106,7 +24106,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctdtchss": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Dutchess Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24128,7 +24128,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupcterie": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Erie Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24149,7 +24149,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctessex": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Essex Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24169,7 +24169,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctfrnkln": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Franklin Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24189,7 +24189,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctfltn": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Fulton Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24209,7 +24209,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctgnss": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Genesee Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24229,7 +24229,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctgrn": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Greene Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24249,7 +24249,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupcthamilton": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Hamilton Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24269,7 +24269,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupcthrkmr": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Herkimer Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24289,7 +24289,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctjffrsn": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Jefferson Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24309,7 +24309,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctkings": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Kings Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24341,7 +24341,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctlewis": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Lewis Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24360,7 +24360,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctlvngstn": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Livingston Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24380,7 +24380,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctmdsn": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Madison Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24399,7 +24399,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctmonroe": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Monroe Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24420,7 +24420,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctmntgmry": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Montgomery Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24439,7 +24439,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctnss": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Nassau Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24471,7 +24471,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctniagra": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Niagara Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24492,7 +24492,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctnndg": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Onondaga Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24519,7 +24519,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctntr": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Ontario Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24539,7 +24539,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctorange": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Orange Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24559,7 +24559,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctrlns": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Orleans Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24578,7 +24578,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctswg": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Oswego Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24599,7 +24599,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctostego": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Otsego Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24618,7 +24618,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctptnm": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Putnam Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24639,7 +24639,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctren": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Rensselaer Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24659,7 +24659,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctrichmond": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Richmond Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24680,7 +24680,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctrcklnd": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Rockland Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24700,7 +24700,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctsrtg": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Saratoga Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24720,7 +24720,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctschnec": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Schenectady Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24740,7 +24740,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctsnc": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Seneca Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24760,7 +24760,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctscho": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Schoharie Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24779,7 +24779,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysuprctfflk": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Suffolk Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24804,7 +24804,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctsllvn": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Sullivan Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24824,7 +24824,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupcttioga": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Tioga Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24844,7 +24844,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupcttmpkns": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Tompkins Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24864,7 +24864,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctwarren": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Warren Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24882,7 +24882,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctwash": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Wash. Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24897,7 +24897,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctwayne": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Wayne Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24917,7 +24917,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctwyom": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Wyoming Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24932,7 +24932,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctqueens": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Queens Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24954,7 +24954,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctwster": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Wchstr. Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24974,7 +24974,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysupctyates": {
         "case_types": [],
         "citation_string": "N.Y. Sup. Ct., Yates Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SUPREME.shtml",
@@ -24993,7 +24993,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysurct": {
         "active": True,
         "case_types": [],
         "citation_string": "",
@@ -25044,7 +25044,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysurctalbany": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Albany Cty.",
         "court_url": "",
@@ -25062,7 +25062,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctbronx": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Bronx, Cty.",
         "court_url": "http://www.nycourts.gov/courts/cts-outside-nyc-SURROGATES.shtml",
@@ -25080,7 +25080,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctbroome": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Broome Cty.",
         "court_url": "",
@@ -25098,7 +25098,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctcattar": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Cattaraugus Cty.",
         "court_url": "",
@@ -25116,7 +25116,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctchauta": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Chautauqua Cty.",
         "court_url": "",
@@ -25134,7 +25134,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctcortland": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Cortland Cty.",
         "court_url": "",
@@ -25152,7 +25152,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctdelaware": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Delaware Cty.",
         "court_url": "",
@@ -25170,7 +25170,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctdutchess": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Dutchess Cty.",
         "court_url": "",
@@ -25188,7 +25188,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurcterie": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Erie Cty.",
         "court_url": "",
@@ -25207,7 +25207,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctessex": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Essex Cty.",
         "court_url": "",
@@ -25225,7 +25225,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctfranklin": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Franklin Cty.",
         "court_url": "",
@@ -25243,7 +25243,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctgenesee": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Genesee Cty.",
         "court_url": "",
@@ -25261,7 +25261,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctjefferso": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Jefferson Cty.",
         "court_url": "",
@@ -25279,7 +25279,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctkings": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Kings Cty.",
         "court_url": "",
@@ -25297,7 +25297,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctmadison": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Madison Cty.",
         "court_url": "",
@@ -25315,7 +25315,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctmonroe": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Monroe Cty.",
         "court_url": "",
@@ -25333,7 +25333,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctnassau": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Nassau Cty.",
         "court_url": "",
@@ -25355,7 +25355,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctnyc": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., New York Cty.",
         "court_url": "",
@@ -25376,7 +25376,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctoneida": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Oneida Cty.",
         "court_url": "",
@@ -25394,7 +25394,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctonond": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Onondaga Cty.",
         "court_url": "",
@@ -25412,7 +25412,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctorange": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Orange Cty.",
         "court_url": "",
@@ -25430,7 +25430,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctputnam": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Putnam Cty.",
         "court_url": "",
@@ -25448,7 +25448,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctqueens": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Queens Cty.",
         "court_url": "",
@@ -25466,7 +25466,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctrenssela": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Rensselaer Cty.",
         "court_url": "",
@@ -25484,7 +25484,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctrichmond": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Richmond Cty.",
         "court_url": "",
@@ -25502,7 +25502,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctrockland": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Rockland Cty.",
         "court_url": "",
@@ -25520,7 +25520,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctsaratoga": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Saratoga Cty.",
         "court_url": "",
@@ -25538,7 +25538,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctschenect": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Schenectady Cty.",
         "court_url": "",
@@ -25556,7 +25556,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctsuffolk": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Suffolk Cty.",
         "court_url": "",
@@ -25574,7 +25574,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctsullivan": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Sullivan Cty.",
         "court_url": "",
@@ -25592,7 +25592,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurcttompkins": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Tompkins Cty.",
         "court_url": "",
@@ -25610,7 +25610,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctulster": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Ulster Cty.",
         "court_url": "",
@@ -25628,7 +25628,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctwarren": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Warren Cty.",
         "court_url": "",
@@ -25646,7 +25646,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctwayne": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Wayne Cty.",
         "court_url": "",
@@ -25664,7 +25664,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctwestches": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Westchester Cty.",
         "court_url": "",
@@ -25683,7 +25683,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctwyo": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Wyoming Cty.",
         "court_url": "",
@@ -25701,7 +25701,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nysurctyates": {
         "case_types": [],
         "citation_string": "N.Y. Surr. Ct., Yates Cty.",
         "court_url": "",
@@ -25719,7 +25719,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "nyrecctnewburgh": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -25731,7 +25731,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "oneidactapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -25749,7 +25749,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "oneidact": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -25767,7 +25767,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "oneidatrialct": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -25783,7 +25783,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "strmohawkct": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -25802,7 +25802,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "nygensess": {
         "citation_string": "",
         "dates": [
             {
@@ -25838,7 +25838,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nygensesskings": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -25852,7 +25852,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nygensesslewis": {
         "citation_string": "",
         "dates": [
             {
@@ -25877,7 +25877,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycrimct": {
         "citation_string": "",
         "dates": [{"end": None, "start": "1962-09-01"}],
         "examples": ["New York City Criminal Court"],
@@ -25898,7 +25898,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycrimctbronx": {
         "citation_string": "",
         "dates": [{"end": None, "start": "1962-09-01"}],
         "examples": ["Criminal Court Bronx County"],
@@ -25922,7 +25922,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycrimctkings": {
         "citation_string": "",
         "dates": [{"end": None, "start": "1962-09-01"}],
         "examples": ["Criminal Court Kings County"],
@@ -25948,7 +25948,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycrimctnyc": {
         "citation_string": "",
         "dates": [{"end": None, "start": "1962-09-01"}],
         "examples": [
@@ -25974,7 +25974,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycrimctqueens": {
         "citation_string": "",
         "dates": [{"end": None, "start": "1962-09-01"}],
         "examples": ["Criminal Court Queens County"],
@@ -25995,7 +25995,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycrimctrichm": {
         "citation_string": "",
         "dates": [{"end": None, "start": "1962-09-01"}],
         "examples": [
@@ -26017,7 +26017,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyappdiv": {
         "case_types": [],
         "citation_string": "N.Y. App. Div.",
         "court_url": "http://www.courts.state.ny.us/courts/appellatedivisions.shtml",
@@ -26050,7 +26050,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nymarct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1883-12-31", "start": "1807-01-01"}],
@@ -26072,7 +26072,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycirct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1846-12-31", "start": "1821-01-01"}],
@@ -26086,7 +26086,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyciralbanycty": {
         "case_types": [],
         "citation_string": "N.Y. Circ. Ct., Albany Cty",
         "dates": [{"end": "1846-12-31", "start": "1821-01-01"}],
@@ -26102,7 +26102,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycircolcty": {
         "case_types": [],
         "citation_string": "N.Y. Cir. Ct., Columbia Cty.",
         "dates": [{"end": "1846-12-31", "start": "1821-01-01"}],
@@ -26118,7 +26118,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycirdelcty": {
         "case_types": [],
         "citation_string": "N.Y. Cir. Ct., Delaware Cty.",
         "dates": [{"end": "1846-12-31", "start": "1821-01-01"}],
@@ -26134,7 +26134,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycirdutchcty": {
         "case_types": [],
         "citation_string": "N.Y. Cir. Ct., Dutchess Cty.",
         "dates": [{"end": "1846-12-31", "start": "1821-01-01"}],
@@ -26150,7 +26150,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycirkingscty": {
         "case_types": [],
         "citation_string": "N.Y. Cir. Ct., Kings Cty.",
         "dates": [{"end": "1846-12-31", "start": "1821-01-01"}],
@@ -26166,7 +26166,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycirmonroecty": {
         "case_types": [],
         "citation_string": "N.Y. Cir. Ct., Monroe Cty.",
         "dates": [{"end": "1846-12-31", "start": "1821-01-01"}],
@@ -26182,7 +26182,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycironeidacty": {
         "case_types": [],
         "citation_string": "N.Y. Cir. Ct., Oneida Cty.",
         "dates": [{"end": "1846-12-31", "start": "1821-01-01"}],
@@ -26198,7 +26198,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyciroswegocty": {
         "case_types": [],
         "citation_string": "N.Y. Cir. Ct., Oswego Cty.",
         "dates": [{"end": "1846-12-31", "start": "1821-01-01"}],
@@ -26214,7 +26214,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyadmct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1789-12-31", "start": "1775-01-01"}],
@@ -26227,7 +26227,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyproct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1823-12-31", "start": "1778-01-01"}],
@@ -26240,7 +26240,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "superctny": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1894-12-31", "start": "1828-01-01"}],
@@ -26257,7 +26257,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysuperctbuf": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Superior Court City of Buffalo New York Special Term"],
@@ -26275,7 +26275,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nysuperctnyc": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [
@@ -26298,7 +26298,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "bap2": {
         "active": True,
         "case_types": [],
         "citation_string": "2nd Cir. BAP",
@@ -26318,7 +26318,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "nyeb": {
         "case_types": [],
         "citation_string": "Bankr. E.D.N.Y.",
         "court_url": "http://www.nyeb.uscourts.gov/",
@@ -26336,7 +26336,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "nynb": {
         "case_types": [],
         "citation_string": "Bankr. N.D.N.Y.",
         "court_url": "http://www.nynb.uscourts.gov/",
@@ -26353,7 +26353,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "nysb": {
         "case_types": [],
         "citation_string": "Bankr. S.D.N.Y.",
         "court_url": "http://www.nysb.uscourts.gov/",
@@ -26372,7 +26372,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "nywb": {
         "case_types": [],
         "citation_string": "Bankr. W.D.N.Y.",
         "court_url": "http://www.nywb.uscourts.gov/",
@@ -26389,7 +26389,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "cit": {
         "case_types": [],
         "citation_string": "Ct. Intl. Trade",
         "court_url": "http://www.cit.uscourts.gov/",
@@ -26406,7 +26406,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "nyd": {
         "appeal_to": "ca2",
         "citation_string": "D. N.Y.",
         "dates": [
@@ -26431,7 +26431,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "nyjustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court",
         "court_url": "http://www.nycourts.gov/courts/townandvillage/",
@@ -26463,7 +26463,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyalbanyjustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Albany",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26483,7 +26483,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyamherstjustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Amherst",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26500,7 +26500,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctamsterd": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26516,7 +26516,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctarcadia": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26532,7 +26532,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctaurora": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26548,7 +26548,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nybedfordjustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Bedford",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26569,7 +26569,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctbethl": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26588,7 +26588,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctbrighto": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26612,7 +26612,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctcamillu": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26628,7 +26628,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctcanaan": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26644,7 +26644,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctcanton": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26660,7 +26660,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctcayugah": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26682,7 +26682,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctcheekto": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26704,7 +26704,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctchenang": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26720,7 +26720,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctchili": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26736,7 +26736,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctclarks": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26752,7 +26752,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctclifton": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26771,7 +26771,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctcohoes": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26787,7 +26787,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nycoloniejustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Colonie",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26808,7 +26808,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctcornwal": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26824,7 +26824,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctcortlan": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26843,7 +26843,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctdewitt": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26863,7 +26863,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctdepew": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26879,7 +26879,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctdickins": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26895,7 +26895,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctdix": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26911,7 +26911,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctdobbsfe": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26933,7 +26933,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustcteastroc": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26952,7 +26952,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustcteastche": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26968,7 +26968,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctelma": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -26984,7 +26984,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctfrankfo": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27000,7 +27000,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nygardjust": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Gardent City",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27023,7 +27023,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctgates": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27039,7 +27039,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctgeneseo": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27055,7 +27055,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctgeneva": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27074,7 +27074,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nygtnkpljustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Great Neck",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27097,7 +27097,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctgreece": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27123,7 +27123,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctharriso": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27139,7 +27139,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustcthaverst": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27155,7 +27155,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyhempjustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Hempstead",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27175,7 +27175,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustcthenriet": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27199,7 +27199,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctherkime": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27218,7 +27218,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustcthighlan": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27234,7 +27234,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustcthorsehe": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27256,7 +27256,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyhunterjustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Hunter",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27283,7 +27283,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustcthunting": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27305,7 +27305,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyhydepkjustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Hyde Park",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27326,7 +27326,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctirondeq": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27351,7 +27351,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctcambria": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27370,7 +27370,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctefishk": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27393,7 +27393,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustcthampt": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27414,7 +27414,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctnewscot": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27435,7 +27435,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctstuyv": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27459,7 +27459,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctoysterb": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27482,7 +27482,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctroslynh": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27506,7 +27506,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctscarsda": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27531,7 +27531,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustcttarryt": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27550,7 +27550,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustcttonawan": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27574,7 +27574,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctcarmel": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27590,7 +27590,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctchatam": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27610,7 +27610,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctfishkil": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27632,7 +27632,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nygreenbjustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Greenburgh",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27657,7 +27657,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctlockpor": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27686,7 +27686,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctnewburg": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27711,7 +27711,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctossinin": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27737,7 +27737,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctpendl": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27761,7 +27761,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctperinto": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27785,7 +27785,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctramapo": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27811,7 +27811,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctrhinebe": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27835,7 +27835,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctyork": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27854,7 +27854,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctardsley": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27870,7 +27870,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctblasdel": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27886,7 +27886,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctbriarcl": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27902,7 +27902,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctbronxvi": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27921,7 +27921,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctelmsfor": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27937,7 +27937,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctfairpor": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27953,7 +27953,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctfleisch": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27969,7 +27969,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustcthasting": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -27998,7 +27998,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctkingspo": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28026,7 +28026,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctlarchmo": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28042,7 +28042,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctlindenh": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28058,7 +28058,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctmassape": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28078,7 +28078,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctmonroe": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28100,7 +28100,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctmonte": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28119,7 +28119,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctmontice": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28141,7 +28141,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctmutton": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28173,7 +28173,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctnewark": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28198,7 +28198,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctnorthhi": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28222,7 +28222,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctoceanbe": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28244,7 +28244,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctorchard": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28260,7 +28260,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctparma": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28280,7 +28280,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctportche": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28296,7 +28296,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctportwa": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28318,7 +28318,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctpoundri": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28340,7 +28340,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctredhook": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28377,7 +28377,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctrockvil": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28401,7 +28401,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctsleepyh": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28425,7 +28425,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctsouthny": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28447,7 +28447,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctspringv": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28472,7 +28472,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctsuffern": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28488,7 +28488,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustcttuckaho": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28524,7 +28524,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctwells": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28540,7 +28540,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctwestbur": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28569,7 +28569,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctwoodsto": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28585,7 +28585,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctclinton": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28604,7 +28604,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctdeerp": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28623,7 +28623,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctniska": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28646,7 +28646,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctsomers": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28667,7 +28667,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctbellp": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28688,7 +28688,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctfarmi": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28711,7 +28711,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctnorthp": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28732,7 +28732,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctthenyac": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28748,7 +28748,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctpierm": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28769,7 +28769,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nykensjustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Kensington",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28792,7 +28792,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nykinderjustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Kinderhook",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28817,7 +28817,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctkingsbu": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28833,7 +28833,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nylagrjustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, LaGrange",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28850,7 +28850,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctlatting": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28870,7 +28870,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctlloydha": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28886,7 +28886,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctlowvill": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28902,7 +28902,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctmamaron": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28921,7 +28921,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nymassapkjustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Massapequa Pk.",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28947,7 +28947,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctmassena": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28963,7 +28963,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctmaybroo": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28979,7 +28979,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctmendon": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -28995,7 +28995,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctmillert": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29011,7 +29011,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctmills": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29027,7 +29027,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctmountki": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29043,7 +29043,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctnewpalt": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29062,7 +29062,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctnewwind": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29078,7 +29078,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctnorthca": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29098,7 +29098,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctnorthgr": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29114,7 +29114,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctoakfiel": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29130,7 +29130,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctogden": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29150,7 +29150,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctonondag": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29166,7 +29166,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctorange": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29182,7 +29182,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctowego": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29201,7 +29201,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctpenfiel": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29230,7 +29230,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctpleasan": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29254,7 +29254,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctpoughke": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29273,7 +29273,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctsandlak": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29293,7 +29293,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctschuyle": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29309,7 +29309,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctseaclif": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29325,7 +29325,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctspringc": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29341,7 +29341,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctstarkey": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29357,7 +29357,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nytaghjustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Taghkanic",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29374,7 +29374,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctgreenpo": {
         "case_types": [],
         "citation_string": "Greenport Just. Ct.",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29393,7 +29393,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nytroyjustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Troy",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29410,7 +29410,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustcttuxedo": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29429,7 +29429,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctulster": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29445,7 +29445,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyvalstrjustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Valley Stream",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29467,7 +29467,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctlynbroo": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29483,7 +29483,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctwapping": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29502,7 +29502,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nywebsterjustct": {
         "case_types": [],
         "citation_string": "N.Y. Just. Court, Webster",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29529,7 +29529,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctwoodbur": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29545,7 +29545,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nyjustctyonkers": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.nycourts.gov/courts/townandvillage/",
@@ -29561,7 +29561,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "circtdalb": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1872-12-31", "start": "1801-01-01"}],
@@ -29576,7 +29576,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtcapefearnc": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1872-12-31", "start": "1801-01-01"}],
@@ -29591,7 +29591,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdedenton": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1797-12-31", "start": "1794-01-01"}],
@@ -29606,7 +29606,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdnewbern": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1797-12-31", "start": "1794-01-01"}],
@@ -29621,7 +29621,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdpamptico": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1872-12-31", "start": "1801-01-01"}],
@@ -29636,7 +29636,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdwilm": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1797-12-31", "start": "1794-01-01"}],
@@ -29651,7 +29651,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtednc": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -29672,7 +29672,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtnc": {
         "active": False,
         "case_types": [],
         "citation_string": "Cir. Ct. N.C.",
@@ -29694,7 +29694,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtwdnc": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -29715,7 +29715,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "nced": {
         "case_types": [],
         "citation_string": "E.D.N.C.",
         "court_url": "http://www.nced.uscourts.gov/",
@@ -29742,7 +29742,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "ncmd": {
         "case_types": [],
         "citation_string": "M.D.N.C.",
         "court_url": "http://www.ncmd.uscourts.gov/",
@@ -29767,7 +29767,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "ncwd": {
         "case_types": [],
         "citation_string": "W.D.N.C.",
         "court_url": "http://www.ncwd.uscourts.gov/",
@@ -29789,7 +29789,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "ncctapp": {
         "case_types": [],
         "citation_string": "N.C. Ct. App.",
         "court_url": "http://www.nccourts.org/courts/appellate/appeal/",
@@ -29806,7 +29806,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "echerkokee": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -29826,7 +29826,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "echerokeect": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -29847,7 +29847,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "ncbizct": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -29862,7 +29862,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ncdistct": {
         "citation_string": "N.C. Dist. Ct.",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -29876,7 +29876,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ncworkcompcom": {
         "case_types": [],
         "citation_string": "N.C. Indus. Comm.",
         "court_url": "http://www.ic.nc.gov/",
@@ -29890,7 +29890,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ncsuperct": {
         "case_types": [],
         "citation_string": "Sup. Ct. N.C.",
         "court_url": "http://www.nccourts.org/Courts/Trial/Superior/",
@@ -29909,7 +29909,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nc": {
         "case_types": [],
         "citation_string": "N.C.",
         "court_url": "http://www.nccourts.org/courts/appellate/supreme/",
@@ -29928,7 +29928,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nceb": {
         "case_types": [],
         "citation_string": "Bankr. E.D.N.C.",
         "court_url": "https://ecf.nceb.uscourts.gov/",
@@ -29970,7 +29970,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "ncmb": {
         "case_types": [],
         "citation_string": "Bankr. M.D.N.C.",
         "court_url": "http://www.ncmb.uscourts.gov/",
@@ -29996,7 +29996,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "ncwb": {
         "case_types": [],
         "citation_string": "Bankr. W.D.N.C.",
         "court_url": "http://www.ncwb.uscourts.gov/",
@@ -30019,7 +30019,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "ncd": {
         "appeal_to": "ca4",
         "citation_string": "D.N.C.",
         "dates": [
@@ -30050,7 +30050,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "circtdnd": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -30071,7 +30071,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "ndd": {
         "case_types": [],
         "citation_string": "D.N.D.",
         "court_url": "http://www.ndd.uscourts.gov/",
@@ -30088,7 +30088,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "ndctapp": {
         "case_types": [],
         "citation_string": "N.D. Ct. App.",
         "court_url": "http://www.ndcourts.gov/default.htm",
@@ -30102,7 +30102,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nd": {
         "case_types": [],
         "citation_string": "N.D.",
         "court_url": "http://www.ndcourts.gov/default.htm",
@@ -30119,7 +30119,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "turtlemtnctapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -30137,7 +30137,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "ndb": {
         "case_types": [],
         "citation_string": "Bankr. D.N.D.",
         "court_url": "http://www.ndd.uscourts.gov/",
@@ -30151,7 +30151,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "nmid": {
         "active": True,
         "case_types": [],
         "citation_string": "D. N. Mar. I.",
@@ -30188,7 +30188,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "cnmisuperct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -30201,7 +30201,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "cnmitrialct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -30214,7 +30214,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "nmi": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -30238,7 +30238,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "nmib": {
         "case_types": [],
         "citation_string": "Bankr. N. Mar. I.",
         "court_url": "http://www.nmid.uscourts.gov/",
@@ -30252,7 +30252,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtndoh": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -30273,7 +30273,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdoh": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -30300,7 +30300,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtsdoh": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -30322,7 +30322,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "ohnd": {
         "case_types": [],
         "citation_string": "N.D. Ohio",
         "court_url": "http://www.ohnd.uscourts.gov/",
@@ -30371,7 +30371,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "ohsd": {
         "case_types": [],
         "citation_string": "S.D. Ohio",
         "court_url": "http://www.ohsd.uscourts.gov/",
@@ -30406,7 +30406,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "judcoun6": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Judicial Council of The Sixth Circuit"],
@@ -30419,7 +30419,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "ohiobar": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -30445,7 +30445,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohiotax": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -30462,7 +30462,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "ohioctcompl": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1787-01-01"}],
@@ -30484,7 +30484,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcompladams": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Adams",
         "court_url": "",
@@ -30501,7 +30501,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplallen": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Allen",
         "court_url": "",
@@ -30518,7 +30518,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplashlan": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Ashland",
         "court_url": "",
@@ -30535,7 +30535,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplashtab": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Ashtabula",
         "court_url": "",
@@ -30552,7 +30552,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplathens": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Athens",
         "court_url": "",
@@ -30569,7 +30569,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplauglai": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Auglaize",
         "court_url": "",
@@ -30586,7 +30586,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplbelmon": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Belmont",
         "court_url": "",
@@ -30603,7 +30603,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplboss": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Boss",
         "court_url": "",
@@ -30620,7 +30620,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplbrown": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Brown",
         "court_url": "",
@@ -30637,7 +30637,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplbutler": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Butler",
         "court_url": "",
@@ -30654,7 +30654,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplcarrol": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Carroll",
         "court_url": "",
@@ -30671,7 +30671,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplchampa": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Champaign",
         "court_url": "",
@@ -30688,7 +30688,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplclark": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Clark",
         "court_url": "",
@@ -30705,7 +30705,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplclarke": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Clarke",
         "court_url": "",
@@ -30728,7 +30728,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplclermo": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Clermont",
         "court_url": "",
@@ -30751,7 +30751,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplclinto": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Clinton",
         "court_url": "",
@@ -30768,7 +30768,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplcolumb": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Columbiana",
         "court_url": "",
@@ -30785,7 +30785,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplcoshoc": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Coshocton",
         "court_url": "",
@@ -30802,7 +30802,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplfrankl": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Franklin  Civil Division",
         "court_url": "",
@@ -30827,7 +30827,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplhamilt": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Hamilton",
         "court_url": "",
@@ -30850,7 +30850,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplcrawfo": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Crawford",
         "court_url": "",
@@ -30867,7 +30867,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplcuyaho": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Cuyahoga",
         "court_url": "",
@@ -30890,7 +30890,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcompldarke": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Darke",
         "court_url": "",
@@ -30907,7 +30907,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcompldefian": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Defiance",
         "court_url": "",
@@ -30924,7 +30924,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcompldelawa": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Delaware",
         "court_url": "",
@@ -30941,7 +30941,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplerie": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Erie",
         "court_url": "",
@@ -30958,7 +30958,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplfairfi": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Fairfield",
         "court_url": "",
@@ -30975,7 +30975,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplfayett": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Fayette",
         "court_url": "",
@@ -30992,7 +30992,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplfulton": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Fulton",
         "court_url": "",
@@ -31009,7 +31009,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplgalia": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Galia",
         "court_url": "",
@@ -31026,7 +31026,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplgallia": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Gallia",
         "court_url": "",
@@ -31043,7 +31043,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplgeauga": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Geauga",
         "court_url": "",
@@ -31060,7 +31060,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplgreen": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Green",
         "court_url": "",
@@ -31077,7 +31077,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplgreene": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Greene",
         "court_url": "",
@@ -31094,7 +31094,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplguerns": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Guernsey",
         "court_url": "",
@@ -31111,7 +31111,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplhancoc": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Hancock",
         "court_url": "",
@@ -31131,7 +31131,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplhardin": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Hardin",
         "court_url": "",
@@ -31148,7 +31148,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplharris": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Harrison",
         "court_url": "",
@@ -31165,7 +31165,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplhenry": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Henry",
         "court_url": "",
@@ -31182,7 +31182,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplhighla": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Highland",
         "court_url": "",
@@ -31199,7 +31199,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplhockin": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Hocking",
         "court_url": "",
@@ -31216,7 +31216,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplholmes": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Holmes",
         "court_url": "",
@@ -31233,7 +31233,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplhuron": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Huron",
         "court_url": "",
@@ -31250,7 +31250,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcompljackso": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Jackson",
         "court_url": "",
@@ -31267,7 +31267,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcompljeffer": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Jefferson",
         "court_url": "",
@@ -31284,7 +31284,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplknox": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Knox",
         "court_url": "",
@@ -31301,7 +31301,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcompllake": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Lake",
         "court_url": "",
@@ -31318,7 +31318,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcompllawren": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Lawrence",
         "court_url": "",
@@ -31341,7 +31341,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcompllickin": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Licking",
         "court_url": "",
@@ -31358,7 +31358,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcompllogan": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Logan",
         "court_url": "",
@@ -31375,7 +31375,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcompllorain": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Lorain",
         "court_url": "",
@@ -31392,7 +31392,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcompllucas": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Lucas",
         "court_url": "",
@@ -31409,7 +31409,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplmadiso": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Madison",
         "court_url": "",
@@ -31426,7 +31426,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplmahoni": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Mahoning",
         "court_url": "",
@@ -31443,7 +31443,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplmarion": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Marion",
         "court_url": "",
@@ -31460,7 +31460,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplmedina": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Medina",
         "court_url": "",
@@ -31477,7 +31477,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplmeigs": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Meigs",
         "court_url": "",
@@ -31494,7 +31494,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplmercer": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Mercer",
         "court_url": "",
@@ -31514,7 +31514,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplmiami": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Miami",
         "court_url": "",
@@ -31531,7 +31531,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplmonroe": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Monroe",
         "court_url": "",
@@ -31548,7 +31548,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplmontgo": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Montgomery",
         "court_url": "",
@@ -31565,7 +31565,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplmorgan": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Morgan",
         "court_url": "",
@@ -31582,7 +31582,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplmorrow": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Morrow",
         "court_url": "",
@@ -31599,7 +31599,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplmuskin": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Muskingum",
         "court_url": "",
@@ -31616,7 +31616,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplnoble": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Noble",
         "court_url": "",
@@ -31633,7 +31633,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplottawa": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Ottawa",
         "court_url": "",
@@ -31650,7 +31650,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplpauldi": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Paulding",
         "court_url": "",
@@ -31667,7 +31667,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplpickaw": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Pickaway",
         "court_url": "",
@@ -31684,7 +31684,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplpike": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Pike",
         "court_url": "",
@@ -31701,7 +31701,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplportag": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Portage",
         "court_url": "",
@@ -31718,7 +31718,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplpreble": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Preble",
         "court_url": "",
@@ -31735,7 +31735,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplputnam": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Putnam",
         "court_url": "",
@@ -31752,7 +31752,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplrichla": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Richland",
         "court_url": "",
@@ -31769,7 +31769,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplross": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Ross",
         "court_url": "",
@@ -31786,7 +31786,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplsandus": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Sandusky",
         "court_url": "",
@@ -31803,7 +31803,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplscioto": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Scioto",
         "court_url": "",
@@ -31823,7 +31823,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplseneca": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Seneca",
         "court_url": "",
@@ -31840,7 +31840,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplshelby": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Shelby",
         "court_url": "",
@@ -31857,7 +31857,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplstark": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Stark",
         "court_url": "",
@@ -31874,7 +31874,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplsummit": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Summit",
         "court_url": "",
@@ -31891,7 +31891,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcompltascar": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Tascarawas",
         "court_url": "",
@@ -31908,7 +31908,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcompltrumbu": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Trumbull",
         "court_url": "",
@@ -31925,7 +31925,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcompltuscar": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Tuscarawas",
         "court_url": "",
@@ -31942,7 +31942,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplunion": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Union",
         "court_url": "",
@@ -31959,7 +31959,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplvanwe": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Van Wert",
         "court_url": "",
@@ -31976,7 +31976,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplvinton": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Vinton",
         "court_url": "",
@@ -31993,7 +31993,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplwarren": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Warren",
         "court_url": "",
@@ -32010,7 +32010,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplwashin": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Washington",
         "court_url": "",
@@ -32027,7 +32027,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplwayne": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Wayne",
         "court_url": "",
@@ -32044,7 +32044,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplwillia": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Williams",
         "court_url": "",
@@ -32061,7 +32061,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplwood": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Wood",
         "court_url": "",
@@ -32078,7 +32078,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctcomplwyando": {
         "case_types": [],
         "citation_string": "Oh. Ct. Com. Pl., Wyandot",
         "court_url": "",
@@ -32095,7 +32095,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohiod": {
         "case_types": [],
         "citation_string": "D. Ohio",
         "court_url": "http://www.uscourts.gov/",
@@ -32112,7 +32112,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "ohjuvct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -32125,7 +32125,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohjuvctallen": {
         "case_types": [],
         "citation_string": "Oh. Juv. Ct., Allen",
         "court_url": "",
@@ -32142,7 +32142,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohjuvctcolumbia": {
         "case_types": [],
         "citation_string": "Oh. Juv. Ct., Columbiana",
         "court_url": "",
@@ -32165,7 +32165,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohjuvctcuyahoga": {
         "case_types": [],
         "citation_string": "Oh. Juv. Ct., Cuyahoga",
         "court_url": "",
@@ -32182,7 +32182,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohjuvctgreene": {
         "case_types": [],
         "citation_string": "Oh. Juv. Ct., Greene",
         "court_url": "",
@@ -32199,7 +32199,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohjuvcthamilton": {
         "case_types": [],
         "citation_string": "Oh. Juv. Ct., Hamilton",
         "court_url": "",
@@ -32216,7 +32216,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohjuvcthuron": {
         "case_types": [],
         "citation_string": "Oh. Juv. Ct., Huron",
         "court_url": "",
@@ -32233,7 +32233,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohjuvctlicking": {
         "case_types": [],
         "citation_string": "Oh. Juv. Ct., Licking",
         "court_url": "",
@@ -32250,7 +32250,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohjuvctlucas": {
         "case_types": [],
         "citation_string": "Oh. Juv. Ct., Lucas",
         "court_url": "",
@@ -32267,7 +32267,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohjuvctmarion": {
         "case_types": [],
         "citation_string": "Oh. Juv. Ct., Marion",
         "court_url": "",
@@ -32284,7 +32284,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohjuvctmuskingu": {
         "case_types": [],
         "citation_string": "Oh. Juv. Ct., Muskingum",
         "court_url": "",
@@ -32301,7 +32301,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohjuvctnoble": {
         "case_types": [],
         "citation_string": "Oh. Juv. Ct., Noble",
         "court_url": "",
@@ -32318,7 +32318,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohjuvctpreble": {
         "case_types": [],
         "citation_string": "Oh. Juv. Ct., Preble",
         "court_url": "",
@@ -32335,7 +32335,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohjuvcttuscaraw": {
         "case_types": [],
         "citation_string": "Oh. Juv. Ct., Tuscarawas",
         "court_url": "",
@@ -32352,7 +32352,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohjuvctwarren": {
         "case_types": [],
         "citation_string": "Oh. Juv. Ct., Warren",
         "court_url": "",
@@ -32369,7 +32369,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohjuvctwayne": {
         "case_types": [],
         "citation_string": "Oh. Juv. Ct., Wayne",
         "court_url": "",
@@ -32386,7 +32386,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunict": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -32402,7 +32402,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictakron": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Akron",
         "court_url": "",
@@ -32419,7 +32419,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictashland": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Ashland",
         "court_url": "",
@@ -32436,7 +32436,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictashtabu": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Ashtabula",
         "court_url": "",
@@ -32453,7 +32453,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictathens": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Athens",
         "court_url": "",
@@ -32470,7 +32470,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictauglaiz": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Auglaize",
         "court_url": "",
@@ -32487,7 +32487,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictavonlak": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Avon Lake",
         "court_url": "",
@@ -32504,7 +32504,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictbarbert": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Barberton",
         "court_url": "",
@@ -32521,7 +32521,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictbedford": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Bedford",
         "court_url": "",
@@ -32538,7 +32538,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictbellefo": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Bellefontaine",
         "court_url": "",
@@ -32555,7 +32555,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictberea": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Berea",
         "court_url": "",
@@ -32572,7 +32572,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictbowling": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Bowling Green",
         "court_url": "",
@@ -32595,7 +32595,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictcanton": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Canton",
         "court_url": "",
@@ -32615,7 +32615,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictcelina": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Celina",
         "court_url": "",
@@ -32632,7 +32632,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictchardon": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Chardon",
         "court_url": "",
@@ -32649,7 +32649,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictchillic": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Chillicothe",
         "court_url": "",
@@ -32666,7 +32666,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictcincinn": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Cincinnati",
         "court_url": "",
@@ -32683,7 +32683,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictcirclev": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Circleville",
         "court_url": "",
@@ -32700,7 +32700,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictclevela": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Cleveland",
         "court_url": "",
@@ -32731,7 +32731,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictcolumbu": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Columbus",
         "court_url": "",
@@ -32754,7 +32754,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictdayton": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Dayton",
         "court_url": "",
@@ -32782,7 +32782,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictclark": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Clark",
         "court_url": "",
@@ -32799,7 +32799,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictclermon": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Clermont",
         "court_url": "",
@@ -32822,7 +32822,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictcrawfor": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Crawford",
         "court_url": "",
@@ -32839,7 +32839,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictcuyahog": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Cuyahoga",
         "court_url": "",
@@ -32862,7 +32862,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictcuyfall": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Cuyahoga Falls",
         "court_url": "",
@@ -32879,7 +32879,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictdarke": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Darke",
         "court_url": "",
@@ -32896,7 +32896,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunicteastliv": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., East Liverpool",
         "court_url": "",
@@ -32913,7 +32913,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictelyria": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Elyria",
         "court_url": "",
@@ -32930,7 +32930,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunicteuclidc": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Euclid City",
         "court_url": "",
@@ -32947,7 +32947,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunicteuclid": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Euclid",
         "court_url": "",
@@ -32964,7 +32964,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictfindlay": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Findlay",
         "court_url": "",
@@ -32981,7 +32981,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictfostori": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Fostoria",
         "court_url": "",
@@ -32998,7 +32998,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictfrankli": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Franklin",
         "court_url": "",
@@ -33021,7 +33021,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictfremont": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Fremont",
         "court_url": "",
@@ -33038,7 +33038,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictgallipo": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Gallipolis",
         "court_url": "",
@@ -33055,7 +33055,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictgirard": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Girard",
         "court_url": "",
@@ -33072,7 +33072,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunicthamilto": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Hamilton",
         "court_url": "",
@@ -33095,7 +33095,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunicthighlan": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Highland",
         "court_url": "",
@@ -33112,7 +33112,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunicthocking": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Hocking",
         "court_url": "",
@@ -33129,7 +33129,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictketteri": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Kettering",
         "court_url": "",
@@ -33146,7 +33146,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictlakewoo": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Lakewood",
         "court_url": "",
@@ -33163,7 +33163,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictlancast": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Lancaster",
         "court_url": "",
@@ -33180,7 +33180,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictlawrenc": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Lawrence",
         "court_url": "",
@@ -33197,7 +33197,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictlicking": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Licking",
         "court_url": "",
@@ -33214,7 +33214,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictlima": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Lima",
         "court_url": "",
@@ -33231,7 +33231,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictlorain": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Lorain",
         "court_url": "",
@@ -33248,7 +33248,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictlucas": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Lucas",
         "court_url": "",
@@ -33265,7 +33265,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictmansfie": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Mansfield",
         "court_url": "",
@@ -33282,7 +33282,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictmarion": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Marion",
         "court_url": "",
@@ -33305,7 +33305,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictmarysvi": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Marysville",
         "court_url": "",
@@ -33322,7 +33322,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictmassill": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Massillon",
         "court_url": "",
@@ -33339,7 +33339,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictmaumee": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Maumee",
         "court_url": "",
@@ -33356,7 +33356,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictmedina": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Medina",
         "court_url": "",
@@ -33373,7 +33373,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictmiamisb": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Miamisburg",
         "court_url": "",
@@ -33390,7 +33390,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictmiddlet": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Middletown",
         "court_url": "",
@@ -33407,7 +33407,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictmorrow": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Morrow",
         "court_url": "",
@@ -33424,7 +33424,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictvandali": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Vandalia",
         "court_url": "",
@@ -33447,7 +33447,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictnewphil": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., New Philadelphia",
         "court_url": "",
@@ -33464,7 +33464,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictnewtonf": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Newton Falls",
         "court_url": "",
@@ -33481,7 +33481,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictoberlin": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Oberlin",
         "court_url": "",
@@ -33498,7 +33498,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictparma": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Parma",
         "court_url": "",
@@ -33515,7 +33515,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictperrysb": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Perrysburg",
         "court_url": "",
@@ -33532,7 +33532,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictpiqua": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Piqua",
         "court_url": "",
@@ -33549,7 +33549,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictportcli": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Port Clinton",
         "court_url": "",
@@ -33566,7 +33566,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictportage": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Portage",
         "court_url": "",
@@ -33583,7 +33583,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictportsmo": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Portsmouth",
         "court_url": "",
@@ -33600,7 +33600,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictravenna": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Ravenna",
         "court_url": "",
@@ -33617,7 +33617,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictrockyri": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Rocky River",
         "court_url": "",
@@ -33634,7 +33634,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictshakerh": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Shaker Heights",
         "court_url": "",
@@ -33651,7 +33651,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictsidney": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Sidney",
         "court_url": "",
@@ -33668,7 +33668,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictsoutheu": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., South Euclid",
         "court_url": "",
@@ -33685,7 +33685,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictspringf": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Springfield",
         "court_url": "",
@@ -33705,7 +33705,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictstruthe": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Struthers",
         "court_url": "",
@@ -33722,7 +33722,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictsummit": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Summit",
         "court_url": "",
@@ -33739,7 +33739,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictsylvani": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Sylvania",
         "court_url": "",
@@ -33756,7 +33756,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunicttiffin": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Tiffin",
         "court_url": "",
@@ -33773,7 +33773,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunicttoledo": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Toledo",
         "court_url": "",
@@ -33790,7 +33790,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunicttrumbul": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Trumbull",
         "court_url": "",
@@ -33807,7 +33807,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictuppersa": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Upper Sandusky",
         "court_url": "",
@@ -33824,7 +33824,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictvanwert": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Van Wert",
         "court_url": "",
@@ -33847,7 +33847,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictwadswor": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Wadsworth",
         "court_url": "",
@@ -33864,7 +33864,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictwarren": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Warren",
         "court_url": "",
@@ -33881,7 +33881,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictwayne": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Wayne",
         "court_url": "",
@@ -33898,7 +33898,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictwilloug": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Willoughby",
         "court_url": "",
@@ -33915,7 +33915,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictxenia": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Xenia",
         "court_url": "",
@@ -33932,7 +33932,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmunictzanesvi": {
         "case_types": [],
         "citation_string": "Oh. Muni. Ct., Zanesville",
         "court_url": "",
@@ -33949,7 +33949,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohiocirct": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct.",
         "dates": [{"end": "1912-12-31", "start": "1883-01-01"}],
@@ -33965,7 +33965,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctadams": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Adams",
         "court_url": "",
@@ -33985,7 +33985,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctallen": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Allen",
         "court_url": "",
@@ -34005,7 +34005,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctashland": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Ashland",
         "court_url": "",
@@ -34025,7 +34025,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctashtabul": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Ashtabula",
         "court_url": "",
@@ -34048,7 +34048,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctathens": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Athens",
         "court_url": "",
@@ -34065,7 +34065,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctauglaize": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Auglaize",
         "court_url": "",
@@ -34088,7 +34088,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctbelmont": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Belmont",
         "court_url": "",
@@ -34108,7 +34108,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctbrown": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Brown",
         "court_url": "",
@@ -34128,7 +34128,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctbutler": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Butler",
         "court_url": "",
@@ -34148,7 +34148,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctcarroll": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Carroll",
         "court_url": "",
@@ -34168,7 +34168,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctchampaig": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Champaign",
         "court_url": "",
@@ -34191,7 +34191,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctclark": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Clark",
         "court_url": "",
@@ -34211,7 +34211,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctclermont": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Clermont",
         "court_url": "",
@@ -34234,7 +34234,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctclinton": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Clinton",
         "court_url": "",
@@ -34254,7 +34254,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctcolumbia": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Columbiana",
         "court_url": "",
@@ -34277,7 +34277,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctcoshocto": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Coshocton",
         "court_url": "",
@@ -34300,7 +34300,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctcrawford": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Crawford",
         "court_url": "",
@@ -34323,7 +34323,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctcuyahoga": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Cuyahoga",
         "court_url": "",
@@ -34346,7 +34346,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctdarke": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Darke",
         "court_url": "",
@@ -34366,7 +34366,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctdefiance": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Defiance",
         "court_url": "",
@@ -34389,7 +34389,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctdelaware": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Delaware",
         "court_url": "",
@@ -34412,7 +34412,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcircterie": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Erie",
         "court_url": "",
@@ -34432,7 +34432,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctfairfiel": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Fairfield",
         "court_url": "",
@@ -34455,7 +34455,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctfayette": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Fayette",
         "court_url": "",
@@ -34475,7 +34475,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctfranklin": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Franklin",
         "court_url": "",
@@ -34498,7 +34498,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctfulton": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Fulton",
         "court_url": "",
@@ -34518,7 +34518,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctgeauga": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Geauga",
         "court_url": "",
@@ -34538,7 +34538,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctgreene": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Greene",
         "court_url": "",
@@ -34558,7 +34558,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctguernsey": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Guernsey",
         "court_url": "",
@@ -34581,7 +34581,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcircthamilton": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Hamilton",
         "court_url": "",
@@ -34604,7 +34604,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcircthancock": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Hancock",
         "court_url": "",
@@ -34624,7 +34624,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcircthancook": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Hancook",
         "court_url": "",
@@ -34641,7 +34641,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcircthardin": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Hardin",
         "court_url": "",
@@ -34661,7 +34661,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctharrison": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Harrison",
         "court_url": "",
@@ -34684,7 +34684,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcircthenry": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Henry",
         "court_url": "",
@@ -34704,7 +34704,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcircthighland": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Highland",
         "court_url": "",
@@ -34727,7 +34727,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctholmes": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Holmes",
         "court_url": "",
@@ -34747,7 +34747,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcircthuron": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Huron",
         "court_url": "",
@@ -34767,7 +34767,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctjackson": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Jackson",
         "court_url": "",
@@ -34787,7 +34787,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctjefferso": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Jefferson",
         "court_url": "",
@@ -34810,7 +34810,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctknox": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Knox",
         "court_url": "",
@@ -34827,7 +34827,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctlake": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Lake",
         "court_url": "",
@@ -34844,7 +34844,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctlawrence": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Lawrence",
         "court_url": "",
@@ -34867,7 +34867,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctlicking": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Licking",
         "court_url": "",
@@ -34887,7 +34887,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctlogan": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Logan",
         "court_url": "",
@@ -34907,7 +34907,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctlorain": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Lorain",
         "court_url": "",
@@ -34927,7 +34927,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctlucas": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Lucas",
         "court_url": "",
@@ -34947,7 +34947,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctmadison": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Madison",
         "court_url": "",
@@ -34967,7 +34967,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctmahoning": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Mahoning",
         "court_url": "",
@@ -34990,7 +34990,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctmarion": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Marion",
         "court_url": "",
@@ -35010,7 +35010,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctmedina": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Medina",
         "court_url": "",
@@ -35030,7 +35030,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctmeigs": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Meigs",
         "court_url": "",
@@ -35050,7 +35050,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctmercer": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Mercer",
         "court_url": "",
@@ -35070,7 +35070,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctmiami": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Miami",
         "court_url": "",
@@ -35090,7 +35090,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctmonroe": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Monroe",
         "court_url": "",
@@ -35110,7 +35110,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctmontgome": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Montgomery",
         "court_url": "",
@@ -35133,7 +35133,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctmorgan": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Morgan",
         "court_url": "",
@@ -35153,7 +35153,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctmorrow": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Morrow",
         "court_url": "",
@@ -35173,7 +35173,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctmuskingu": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Muskingum",
         "court_url": "",
@@ -35196,7 +35196,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctnoble": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Noble",
         "court_url": "",
@@ -35216,7 +35216,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctottawa": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Ottawa",
         "court_url": "",
@@ -35236,7 +35236,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctpaulding": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Paulding",
         "court_url": "",
@@ -35259,7 +35259,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctperry": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Perry",
         "court_url": "",
@@ -35279,7 +35279,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctpickaway": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Pickaway",
         "court_url": "",
@@ -35302,7 +35302,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctpike": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Pike",
         "court_url": "",
@@ -35322,7 +35322,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctportage": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Portage",
         "court_url": "",
@@ -35342,7 +35342,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctpreble": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Preble",
         "court_url": "",
@@ -35362,7 +35362,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctputnam": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Putnam",
         "court_url": "",
@@ -35382,7 +35382,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctrichland": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Richland",
         "court_url": "",
@@ -35405,7 +35405,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctross": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Ross",
         "court_url": "",
@@ -35425,7 +35425,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctsandusky": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Sandusky",
         "court_url": "",
@@ -35448,7 +35448,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctscioto": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Scioto",
         "court_url": "",
@@ -35468,7 +35468,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctseneca": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Seneca",
         "court_url": "",
@@ -35488,7 +35488,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctshelby": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Shelby",
         "court_url": "",
@@ -35508,7 +35508,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctstark": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Stark",
         "court_url": "",
@@ -35528,7 +35528,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctsummit": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Summit",
         "court_url": "",
@@ -35548,7 +35548,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcircttaggart": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Taggart",
         "court_url": "",
@@ -35565,7 +35565,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcircttrumbull": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Trumbull",
         "court_url": "",
@@ -35588,7 +35588,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcircttuscaraw": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Tuscarawas",
         "court_url": "",
@@ -35611,7 +35611,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctunion": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Union",
         "court_url": "",
@@ -35628,7 +35628,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctvanwert": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Van Wert",
         "court_url": "",
@@ -35651,7 +35651,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctvinton": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Vinton",
         "court_url": "",
@@ -35668,7 +35668,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctwarren": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Warren",
         "court_url": "",
@@ -35688,7 +35688,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctwayne": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Wayne",
         "court_url": "",
@@ -35708,7 +35708,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctwilliams": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Williams",
         "court_url": "",
@@ -35731,7 +35731,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctwood": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Wood",
         "court_url": "",
@@ -35751,7 +35751,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctwyandot": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Wyandot",
         "court_url": "",
@@ -35771,7 +35771,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohcirctwyandott": {
         "case_types": [],
         "citation_string": "Oh. Circ. Ct., Wyandotte",
         "court_url": "",
@@ -35788,7 +35788,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohiocivright": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -35801,7 +35801,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "",
     },
-    {
+    "ohiocountyct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -35818,7 +35818,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctadams": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -35832,7 +35832,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctashtab": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -35846,7 +35846,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctbelmon": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -35860,7 +35860,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctbrown": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -35874,7 +35874,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctbutler": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -35889,7 +35889,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctclark": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -35903,7 +35903,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctcolum": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -35917,7 +35917,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctcosh": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -35931,7 +35931,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctfrank": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -35948,7 +35948,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctfulton": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -35962,7 +35962,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctharris": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -35976,7 +35976,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctycthighla": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -35990,7 +35990,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctjeffer": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36004,7 +36004,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctmahoni": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36018,7 +36018,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctmeigs": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36032,7 +36032,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctmonroe": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36046,7 +36046,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctmorgan": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36060,7 +36060,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctmuskin": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36074,7 +36074,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctnoble": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36088,7 +36088,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctpauldi": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36102,7 +36102,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctperry": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36116,7 +36116,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctpike": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36130,7 +36130,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctputnam": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36144,7 +36144,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctsandus": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36158,7 +36158,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctstark": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36172,7 +36172,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctycttrumbu": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36186,7 +36186,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctycttuscar": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36200,7 +36200,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctvinton": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36214,7 +36214,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctyctwarren": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1841-01-01"}],
@@ -36228,7 +36228,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctapp": {
         "case_types": [],
         "citation_string": "Ohio Ct. App.",
         "court_url": "http://www.supremecourt.ohio.gov/JudSystem/districtCourts/",
@@ -36247,7 +36247,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ohctapp8": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 8th Dist.",
         "court_url": "",
@@ -36267,7 +36267,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp11": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 11th Dist.",
         "court_url": "",
@@ -36287,7 +36287,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp5": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 5th Dist.",
         "court_url": "",
@@ -36307,7 +36307,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp1": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 1st Dist.",
         "court_url": "",
@@ -36327,7 +36327,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp4": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 4th Dist.",
         "court_url": "",
@@ -36347,7 +36347,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp9": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 9th Dist.",
         "court_url": "",
@@ -36367,7 +36367,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp2": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 2nd Dist.",
         "court_url": "",
@@ -36387,7 +36387,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp7": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 7th Dist.",
         "court_url": "",
@@ -36407,7 +36407,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp6": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 6th Dist",
         "court_url": "",
@@ -36427,7 +36427,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp10": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 10th Dist",
         "court_url": "",
@@ -36447,7 +36447,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist",
         "court_url": "",
@@ -36467,7 +36467,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp12": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 12th Dist.",
         "court_url": "",
@@ -36487,7 +36487,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohioctcl": {
         "case_types": [],
         "citation_string": "Ohio Ct. Cl.",
         "court_url": "http://www.cco.state.oh.us/",
@@ -36506,7 +36506,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ohctinsolv": {
         "case_types": [],
         "citation_string": "Oh. Ct. Insolv.",
         "court_url": "",
@@ -36522,7 +36522,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctinsolvcuyah": {
         "case_types": [],
         "citation_string": "Cuyahoga Cty. Ct. of Insolv.",
         "court_url": "",
@@ -36539,7 +36539,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "ohctinsolvhamil": {
         "case_types": [],
         "citation_string": "Hamilton Cty. Ct. of Insolv.",
         "court_url": "",
@@ -36556,7 +36556,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "ohioctnp": {
         "case_types": [],
         "citation_string": "Oh. Ct. N.P.",
         "dates": [{"end": None, "start": None}],
@@ -36569,7 +36569,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "ohiodistct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -36587,7 +36587,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohiomagct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -36606,7 +36606,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohmayorct": {
         "case_types": [],
         "citation_string": "Oh. Mayor Ct.",
         "dates": [{"end": None, "start": None}],
@@ -36620,7 +36620,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "ohmayorctcinci": {
         "case_types": [],
         "citation_string": "Oh. Mayor Ct., Cincinnati",
         "dates": [{"end": None, "start": None}],
@@ -36634,7 +36634,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "ohmayorctclev": {
         "case_types": [],
         "citation_string": "Oh. Mayor Ct., Cleveland",
         "dates": [{"end": None, "start": None}],
@@ -36648,7 +36648,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "ohmayorctcolum": {
         "case_types": [],
         "citation_string": "Oh. Mayor Ct., Columbus",
         "dates": [{"end": None, "start": None}],
@@ -36662,7 +36662,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "ohprobct": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct.",
         "court_url": "",
@@ -36678,7 +36678,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctallen": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Allen",
         "court_url": "",
@@ -36695,7 +36695,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctashtabu": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Ashtabula",
         "court_url": "",
@@ -36712,7 +36712,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctauglaiz": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Auglaize",
         "court_url": "",
@@ -36729,7 +36729,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctbelmont": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Belmont",
         "court_url": "",
@@ -36746,7 +36746,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctbutler": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Butler",
         "court_url": "",
@@ -36763,7 +36763,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctchampai": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Champaign",
         "court_url": "",
@@ -36780,7 +36780,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctclark": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Clark",
         "court_url": "",
@@ -36797,7 +36797,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctclarke": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Clarke",
         "court_url": "",
@@ -36814,7 +36814,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctclermon": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Clermont",
         "court_url": "",
@@ -36831,7 +36831,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctclinton": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Clinton",
         "court_url": "",
@@ -36848,7 +36848,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctcolumbi": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Columbiana",
         "court_url": "",
@@ -36865,7 +36865,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctcuyahog": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Cuyahoga",
         "court_url": "",
@@ -36882,7 +36882,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctdarke": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Darke",
         "court_url": "",
@@ -36899,7 +36899,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobcterie": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Erie",
         "court_url": "",
@@ -36916,7 +36916,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctfairfie": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Fairfield",
         "court_url": "",
@@ -36933,7 +36933,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctfayette": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Fayette",
         "court_url": "",
@@ -36950,7 +36950,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctfulton": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Fulton",
         "court_url": "",
@@ -36967,7 +36967,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctgeauga": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Geauga",
         "court_url": "",
@@ -36984,7 +36984,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctgreene": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Greene",
         "court_url": "",
@@ -37001,7 +37001,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobcthamilto": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Hamilton",
         "court_url": "",
@@ -37018,7 +37018,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobcthancock": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Hancock",
         "court_url": "",
@@ -37035,7 +37035,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobcthardin": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Hardin",
         "court_url": "",
@@ -37052,7 +37052,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctharriso": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Harrison",
         "court_url": "",
@@ -37069,7 +37069,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobcthenry": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Henry",
         "court_url": "",
@@ -37086,7 +37086,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobcthighlan": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Highland",
         "court_url": "",
@@ -37103,7 +37103,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobcthuron": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Huron",
         "court_url": "",
@@ -37120,7 +37120,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctjackson": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Jackson",
         "court_url": "",
@@ -37137,7 +37137,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctjeffers": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Jefferson",
         "court_url": "",
@@ -37154,7 +37154,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctknox": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Knox",
         "court_url": "",
@@ -37171,7 +37171,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctlake": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Lake",
         "court_url": "",
@@ -37188,7 +37188,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctlicking": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Licking",
         "court_url": "",
@@ -37205,7 +37205,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctlorain": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Lorain",
         "court_url": "",
@@ -37222,7 +37222,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctlucas": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Lucas",
         "court_url": "",
@@ -37239,7 +37239,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctmadison": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Madison",
         "court_url": "",
@@ -37256,7 +37256,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctmahonin": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Mahoning",
         "court_url": "",
@@ -37273,7 +37273,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctmarion": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Marion",
         "court_url": "",
@@ -37290,7 +37290,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctmeigs": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Meigs",
         "court_url": "",
@@ -37307,7 +37307,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctmercer": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Mercer",
         "court_url": "",
@@ -37324,7 +37324,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctmiami": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Miami",
         "court_url": "",
@@ -37341,7 +37341,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctmontgom": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Montgomery",
         "court_url": "",
@@ -37358,7 +37358,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctmorgan": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Morgan",
         "court_url": "",
@@ -37375,7 +37375,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctmusking": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Muskingum",
         "court_url": "",
@@ -37392,7 +37392,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctnoble": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Noble",
         "court_url": "",
@@ -37409,7 +37409,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctfrankli": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Franklin",
         "court_url": "",
@@ -37432,7 +37432,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctperry": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Perry",
         "court_url": "",
@@ -37449,7 +37449,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctpike": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Pike",
         "court_url": "",
@@ -37466,7 +37466,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctportage": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Portage",
         "court_url": "",
@@ -37483,7 +37483,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctpreble": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Preble",
         "court_url": "",
@@ -37500,7 +37500,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctputnam": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Putnam",
         "court_url": "",
@@ -37517,7 +37517,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctross": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Ross",
         "court_url": "",
@@ -37534,7 +37534,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctsandusk": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Sandusky",
         "court_url": "",
@@ -37551,7 +37551,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctscioto": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Scioto",
         "court_url": "",
@@ -37568,7 +37568,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctseneca": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Seneca",
         "court_url": "",
@@ -37585,7 +37585,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctshelby": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Shelby",
         "court_url": "",
@@ -37602,7 +37602,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctstark": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Stark",
         "court_url": "",
@@ -37619,7 +37619,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctsummit": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Summit",
         "court_url": "",
@@ -37636,7 +37636,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobcttrumbul": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Trumbull",
         "court_url": "",
@@ -37653,7 +37653,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobcttuscara": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Tuscarawas",
         "court_url": "",
@@ -37670,7 +37670,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctunion": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Union",
         "court_url": "",
@@ -37687,7 +37687,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctvanwer": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Van Wert",
         "court_url": "",
@@ -37704,7 +37704,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctwarren": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Warren",
         "court_url": "",
@@ -37721,7 +37721,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctwashing": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Washington",
         "court_url": "",
@@ -37738,7 +37738,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohprobctwayne": {
         "case_types": [],
         "citation_string": "Oh. Prob. Ct., Wayne",
         "court_url": "",
@@ -37755,7 +37755,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohiopuc": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -37772,7 +37772,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohiorac": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -37785,7 +37785,7 @@ courts: tuple[CourtDict] = (
         "system": "special",
         "type": "special",
     },
-    {
+    "ohiosuperct": {
         "case_types": [],
         "citation_string": "OH. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -37802,7 +37802,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohsuperctcinci": {
         "case_types": [],
         "citation_string": "OH. Super. Ct., Cinci.",
         "dates": [{"end": None, "start": None}],
@@ -37829,7 +37829,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohio": {
         "case_types": [],
         "citation_string": "Ohio",
         "court_url": "http://www.supremecourt.ohio.gov/",
@@ -37850,7 +37850,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ohioag": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -37863,7 +37863,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "ag",
     },
-    {
+    "bap6": {
         "active": True,
         "case_types": [],
         "citation_string": "6th Cir. BAP",
@@ -37885,7 +37885,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "ohnb": {
         "case_types": [],
         "citation_string": "Bankr. N.D. Ohio",
         "court_url": "http://www.ohnb.uscourts.gov/",
@@ -37904,7 +37904,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "ohsb": {
         "case_types": [],
         "citation_string": "Bankr. S.D. Ohio",
         "court_url": "http://www.ohsb.uscourts.gov/",
@@ -37930,7 +37930,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "ohctapp1hamilto": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 1st Dist. Hamilton",
         "court_url": "",
@@ -37953,7 +37953,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp10frankl": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 10th Dist. Franklin",
         "court_url": "",
@@ -37976,7 +37976,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp11ashtab": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 11th Dist. Ashtabula",
         "court_url": "",
@@ -38001,7 +38001,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp11geauga": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 11th Dist. Geauga",
         "court_url": "",
@@ -38022,7 +38022,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp11lake": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 11th Dist. Lake",
         "court_url": "",
@@ -38043,7 +38043,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp11portag": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 11th Dist. Portage",
         "court_url": "",
@@ -38066,7 +38066,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp11trumbu": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 11th Dist. Trumbull",
         "court_url": "",
@@ -38089,7 +38089,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp12brown": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 12th Dist. Brown",
         "court_url": "",
@@ -38110,7 +38110,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp12butler": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 12th Dist. Butler",
         "court_url": "",
@@ -38133,7 +38133,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp12clermo": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 12th Dist. Clermont",
         "court_url": "",
@@ -38156,7 +38156,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp12clinto": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 12th Dist. Clinton",
         "court_url": "",
@@ -38181,7 +38181,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp12fayett": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 12th Dist. Fayette",
         "court_url": "",
@@ -38202,7 +38202,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp12madiso": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 12th Dist. Madison",
         "court_url": "",
@@ -38223,7 +38223,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp12preble": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 12th Dist. Preble",
         "court_url": "",
@@ -38244,7 +38244,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp12warren": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 12th Dist. Warren",
         "court_url": "",
@@ -38265,7 +38265,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp2champai": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 2nd Dist. Champaign",
         "court_url": "",
@@ -38288,7 +38288,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp2clark": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 2nd Dist. Clark",
         "court_url": "",
@@ -38309,7 +38309,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp2darke": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 2nd Dist. Darke",
         "court_url": "",
@@ -38330,7 +38330,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp2greene": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 2nd Dist. Greene",
         "court_url": "",
@@ -38353,7 +38353,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp2miami": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 2nd Dist. Miami",
         "court_url": "",
@@ -38374,7 +38374,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp2montgom": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 2nd Dist. Montgomery",
         "court_url": "",
@@ -38397,7 +38397,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3allen": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Allen",
         "court_url": "",
@@ -38416,7 +38416,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3auglaiz": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Auglaize",
         "court_url": "",
@@ -38437,7 +38437,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3crawfor": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Crawford",
         "court_url": "",
@@ -38458,7 +38458,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3defianc": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Defiance",
         "court_url": "",
@@ -38479,7 +38479,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3hancock": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Hancock",
         "court_url": "",
@@ -38500,7 +38500,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3hardin": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Hardin",
         "court_url": "",
@@ -38521,7 +38521,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3henry": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Henry",
         "court_url": "",
@@ -38540,7 +38540,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3logan": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Logan",
         "court_url": "",
@@ -38559,7 +38559,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3marion": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Marion",
         "court_url": "",
@@ -38580,7 +38580,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3mercer": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Mercer",
         "court_url": "",
@@ -38601,7 +38601,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3pauldin": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Paulding",
         "court_url": "",
@@ -38622,7 +38622,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3putnam": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Putnam",
         "court_url": "",
@@ -38643,7 +38643,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3seneca": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Seneca",
         "court_url": "",
@@ -38664,7 +38664,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3shelby": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Shelby",
         "court_url": "",
@@ -38685,7 +38685,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3union": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Union",
         "court_url": "",
@@ -38704,7 +38704,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3vanwert": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Van Wert",
         "court_url": "",
@@ -38725,7 +38725,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp3wyandot": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 3rd Dist. Wyandot",
         "court_url": "",
@@ -38746,7 +38746,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp4adams": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 4th Dist. Adams",
         "court_url": "",
@@ -38767,7 +38767,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp4athens": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 4th Dist. Athens",
         "court_url": "",
@@ -38788,7 +38788,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp4gallia": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 4th Dist. Gallia",
         "court_url": "",
@@ -38809,7 +38809,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp4highlan": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 4th Dist. Highland",
         "court_url": "",
@@ -38830,7 +38830,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp4hocking": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 4th Dist. Hocking",
         "court_url": "",
@@ -38851,7 +38851,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp4jackson": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 4th Dist. Jackson",
         "court_url": "",
@@ -38872,7 +38872,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp4lawrenc": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 4th Dist. Lawrence",
         "court_url": "",
@@ -38897,7 +38897,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp4meigs": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 4th Dist. Meigs",
         "court_url": "",
@@ -38918,7 +38918,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp4pickawa": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 4th Dist. Pickaway",
         "court_url": "",
@@ -38939,7 +38939,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp4pike": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 4th Dist. Pike",
         "court_url": "",
@@ -38958,7 +38958,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp4ross": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 4th Dist. Ross",
         "court_url": "",
@@ -38977,7 +38977,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp4scioto": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 4th Dist. Scioto",
         "court_url": "",
@@ -38998,7 +38998,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp4vinton": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 4th Dist. Vinton",
         "court_url": "",
@@ -39019,7 +39019,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp4washing": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 4th Dist. Washington",
         "court_url": "",
@@ -39042,7 +39042,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp5ashland": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 5th Dist. Ashland",
         "court_url": "",
@@ -39063,7 +39063,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp5coshoct": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 5th Dist. Coshocton",
         "court_url": "",
@@ -39084,7 +39084,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp5delawar": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 5th Dist. Delaware",
         "court_url": "",
@@ -39107,7 +39107,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp5fairfie": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 5th Dist. Fairfield",
         "court_url": "",
@@ -39128,7 +39128,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp5guernse": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 5th Dist. Guernsey",
         "court_url": "",
@@ -39151,7 +39151,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp5holmes": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 5th Dist. Holmes",
         "court_url": "",
@@ -39172,7 +39172,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp5knox": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 5th Dist. Knox",
         "court_url": "",
@@ -39195,7 +39195,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp5licking": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 5th Dist. Licking",
         "court_url": "",
@@ -39218,7 +39218,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp5morgan": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 5th Dist. Morgan",
         "court_url": "",
@@ -39239,7 +39239,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp5morrow": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 5th Dist. Morrow",
         "court_url": "",
@@ -39260,7 +39260,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp5musking": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 5th Dist. Muskingum",
         "court_url": "",
@@ -39281,7 +39281,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp5richlan": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 5th Dist. Richland",
         "court_url": "",
@@ -39302,7 +39302,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp5stark": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 5th Dist. Stark",
         "court_url": "",
@@ -39325,7 +39325,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp5tuscara": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 5th Dist. Tuscarawas",
         "court_url": "",
@@ -39348,7 +39348,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp6erie": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 6th Dist. Erie",
         "court_url": "",
@@ -39367,7 +39367,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp6fulton": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 6th Dist. Fulton",
         "court_url": "",
@@ -39388,7 +39388,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp6huron": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 6th Dist. Huron",
         "court_url": "",
@@ -39411,7 +39411,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp6lucas": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 6th Dist. Lucas",
         "court_url": "",
@@ -39436,7 +39436,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp6ottawa": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 6th Dist. Ottawa",
         "court_url": "",
@@ -39457,7 +39457,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp6sandusk": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 6th Dist. Sandusky",
         "court_url": "",
@@ -39478,7 +39478,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp6william": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 6th Dist. Williams",
         "court_url": "",
@@ -39499,7 +39499,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp6wood": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 6th Dist. Wood",
         "court_url": "",
@@ -39522,7 +39522,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp7belmont": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 7th Dist. Belmont",
         "court_url": "",
@@ -39543,7 +39543,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp7carroll": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 7th Dist. Carroll",
         "court_url": "",
@@ -39564,7 +39564,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp7columbi": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 7th Dist. Columbiana",
         "court_url": "",
@@ -39587,7 +39587,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp7harriso": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 7th Dist. Harrison",
         "court_url": "",
@@ -39612,7 +39612,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp7jeffers": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 7th Dist. Jefferson",
         "court_url": "",
@@ -39637,7 +39637,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp7mahonin": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 7th Dist. Mahoning",
         "court_url": "",
@@ -39662,7 +39662,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp7monroe": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 7th Dist. Monroe",
         "court_url": "",
@@ -39683,7 +39683,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp7noble": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 7th Dist. Noble",
         "court_url": "",
@@ -39704,7 +39704,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp8cuyahog": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 8th Dist. Cuyahoga",
         "court_url": "",
@@ -39729,7 +39729,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp9lorain": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 9th Dist. Lorain",
         "court_url": "",
@@ -39750,7 +39750,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp9medina": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 9th Dist. Medina",
         "court_url": "",
@@ -39771,7 +39771,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp9summit": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 9th Dist. Summit",
         "court_url": "",
@@ -39794,7 +39794,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "ohctapp9wayne": {
         "case_types": [],
         "citation_string": "Oh. Ct. App. 9th Dist. Wayne",
         "court_url": "",
@@ -39817,7 +39817,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "circtedok": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -39838,7 +39838,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtwdok": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -39860,7 +39860,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "oked": {
         "case_types": [],
         "citation_string": "E.D. Okla.",
         "court_url": "http://www.oked.uscourts.gov/",
@@ -39878,7 +39878,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "oknd": {
         "case_types": [],
         "citation_string": "N.D. Okla.",
         "court_url": "http://www.oknd.uscourts.gov/",
@@ -39896,7 +39896,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "okwd": {
         "case_types": [],
         "citation_string": "W.D. Okla.",
         "court_url": "https://www.okwd.uscourts.gov/",
@@ -39924,7 +39924,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "cherokeetribct": {
         "appeal_to": None,
         "citation_string": "",
         "court_url": "https://www.cherokeecourts.org/History/Judicial-Appeals-Tribunal-History",
@@ -39942,7 +39942,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "cherokeeapp": {
         "appeal_to": None,
         "citation_string": "",
         "court_url": "https://www.cherokeecourts.org/History/Judicial-Appeals-Tribunal-History",
@@ -39960,7 +39960,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "trial",
     },
-    {
+    "cherokee": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -39982,7 +39982,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "ctappindterr": {
         "case_types": [],
         "citation_string": "Ct. App. Ind. Terr.",
         "court_url": "",
@@ -39996,7 +39996,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "oklacivapp": {
         "case_types": [],
         "citation_string": "Okla. Civ. App.",
         "court_url": "http://www.oscn.net/oscn/schome/civilappeals.htm",
@@ -40022,7 +40022,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "oklacrimapp": {
         "case_types": [],
         "citation_string": "Okla. Crim. App.",
         "court_url": "http://www.okcca.net/",
@@ -40041,7 +40041,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "oklacoj": {
         "case_types": [],
         "citation_string": "Okla. Ct. Jud.",
         "court_url": "http://en.wikipedia.org/wiki/Oklahoma_Court_on_the_Judiciary",
@@ -40058,7 +40058,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "muscogee": {
         "appeal_to": None,
         "citation_string": "",
         "court_url": "http://www.creeksupremecourt.com/index.php/case-law",
@@ -40076,7 +40076,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "oklaag": {
         "case_types": [],
         "citation_string": "Okla. Att’y Gen.",
         "court_url": "http://www.oscn.net/applications/oscn/Index.asp?ftdb=STOKAG&level=1",
@@ -40090,7 +40090,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "ag",
     },
-    {
+    "oklajeap": {
         "case_types": [],
         "citation_string": "Okla. Jud. Eth. Adv. Pnl.",
         "court_url": "http://www.oscn.net/applications/oscn/index.asp?ftdb=STOKCSJE&level=1",
@@ -40112,7 +40112,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "sacfoxdistct": {
         "citation_string": "",
         "court_url": "",
         "dates": [{"end": None, "start": None}],
@@ -40129,7 +40129,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "trial",
     },
-    {
+    "sacfoxsupct": {
         "citation_string": "",
         "court_url": "",
         "dates": [{"end": None, "start": None}],
@@ -40146,7 +40146,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "okla": {
         "case_types": [],
         "citation_string": "Okla.",
         "court_url": "http://www.oscn.net/oscn/schome/start.htm",
@@ -40169,7 +40169,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "okeb": {
         "case_types": [],
         "citation_string": "Bankr. E.D. Okla.",
         "court_url": "http://www.okeb.uscourts.gov/",
@@ -40186,7 +40186,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "oknb": {
         "case_types": [],
         "citation_string": "Bankr. N.D. Okla",
         "court_url": "http://www.oknb.uscourts.gov/",
@@ -40203,7 +40203,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "okwb": {
         "case_types": [],
         "citation_string": "Bankr. W.D. Okla.",
         "court_url": "http://www.okwb.uscourts.gov/",
@@ -40220,7 +40220,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "okd": {
         "appeal_to": "ca10",
         "citation_string": "",
         "dates": [{"end": None, "notes": "Divided in two", "start": None}],
@@ -40242,7 +40242,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "circtdor": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -40262,7 +40262,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "orcc": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -40275,7 +40275,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccbaker": {
         "case_types": [],
         "citation_string": "Baker Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40290,7 +40290,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccbenton": {
         "case_types": [],
         "citation_string": "Benton Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40305,7 +40305,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccclackamas": {
         "case_types": [],
         "citation_string": "Clackamas Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40320,7 +40320,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccclatsop": {
         "case_types": [],
         "citation_string": "Clatsop Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40335,7 +40335,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orcccolumbia": {
         "case_types": [],
         "citation_string": "Columbia Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40353,7 +40353,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orcccoos": {
         "case_types": [],
         "citation_string": "Coos Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40368,7 +40368,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orcccrook": {
         "case_types": [],
         "citation_string": "Crook Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40383,7 +40383,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orcccurry": {
         "case_types": [],
         "citation_string": "Curry Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40398,7 +40398,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccdeschutes": {
         "case_types": [],
         "citation_string": "Deschutes Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40413,7 +40413,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccdouglas": {
         "case_types": [],
         "citation_string": "Douglas Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40428,7 +40428,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccgilliam": {
         "case_types": [],
         "citation_string": "Gilliam Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40443,7 +40443,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccgrant": {
         "case_types": [],
         "citation_string": "Grant Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40458,7 +40458,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccharney": {
         "case_types": [],
         "citation_string": "Harney Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40473,7 +40473,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orcchoodriver": {
         "case_types": [],
         "citation_string": "Hood River Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40488,7 +40488,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccjackson": {
         "case_types": [],
         "citation_string": "Jackson Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40503,7 +40503,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccjefferson": {
         "case_types": [],
         "citation_string": "Jefferson Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40518,7 +40518,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccjosephine": {
         "case_types": [],
         "citation_string": "Josephine Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40533,7 +40533,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccklamath": {
         "case_types": [],
         "citation_string": "Klamath Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40548,7 +40548,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orcclake": {
         "case_types": [],
         "citation_string": "Lake Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40563,7 +40563,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orcclane": {
         "case_types": [],
         "citation_string": "Lane Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40578,7 +40578,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orcclincoln": {
         "case_types": [],
         "citation_string": "Lincoln Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40593,7 +40593,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orcclinn": {
         "case_types": [],
         "citation_string": "Linn Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40608,7 +40608,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccmalheur": {
         "case_types": [],
         "citation_string": "Malheur Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40623,7 +40623,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccmarion": {
         "case_types": [],
         "citation_string": "Marion Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40638,7 +40638,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccmorrow": {
         "case_types": [],
         "citation_string": "Morrow Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40653,7 +40653,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccmultnomah": {
         "case_types": [],
         "citation_string": "Multnomah Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40668,7 +40668,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccpolk": {
         "case_types": [],
         "citation_string": "Polk Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40683,7 +40683,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccsherman": {
         "case_types": [],
         "citation_string": "Sherman Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40698,7 +40698,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orcctillamook": {
         "case_types": [],
         "citation_string": "Tillamook Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40713,7 +40713,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccumatilla": {
         "case_types": [],
         "citation_string": "Umatilla Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40728,7 +40728,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccunion": {
         "case_types": [],
         "citation_string": "Union Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40743,7 +40743,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccwallowa": {
         "case_types": [],
         "citation_string": "Wallowa Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40758,7 +40758,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccwasco": {
         "case_types": [],
         "citation_string": "Wasco Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40773,7 +40773,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccwashington": {
         "case_types": [],
         "citation_string": "Washington Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40788,7 +40788,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccwheeler": {
         "case_types": [],
         "citation_string": "Wheeler Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40803,7 +40803,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "orccyamhill": {
         "case_types": [],
         "citation_string": "Yamhill Cty. Cir. Ct., O.R.",
         "dates": [{"end": None, "start": "1859-02-14"}],
@@ -40818,7 +40818,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "coosct": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -40836,7 +40836,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "coquct": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -40854,7 +40854,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "orctapp": {
         "case_types": [],
         "citation_string": "Or. Ct. App.",
         "court_url": "http://courts.oregon.gov/COA/",
@@ -40872,7 +40872,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ord": {
         "case_types": [],
         "citation_string": "D. Or.",
         "court_url": "http://www.ord.uscourts.gov/",
@@ -40895,7 +40895,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "grrondectapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -40917,7 +40917,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "grrondect": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -40939,7 +40939,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "or": {
         "case_types": [],
         "citation_string": "Or.",
         "court_url": "http://www.publications.ojd.state.or.us/Pages/OpinionsSC.aspx",
@@ -40959,7 +40959,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ortc": {
         "case_types": [],
         "citation_string": "Or. T.C.",
         "court_url": "http://courts.oregon.gov/Tax/Pages/index.aspx",
@@ -40973,7 +40973,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "orb": {
         "case_types": [],
         "citation_string": "Bankr. D. Or.",
         "court_url": "http://www.orb.uscourts.gov/",
@@ -40990,7 +40990,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "canalzoned": {
         "active": False,
         "case_types": [],
         "citation_string": "D.C.Z.",
@@ -41012,7 +41012,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "circtedpa": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -41033,7 +41033,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtmdpa": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -41054,7 +41054,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdpa": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -41081,7 +41081,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtwdpa": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -41102,7 +41102,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "paed": {
         "case_types": [],
         "citation_string": "E.D. Pa.",
         "court_url": "http://www.paed.uscourts.gov/",
@@ -41164,7 +41164,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "pamd": {
         "case_types": [],
         "citation_string": "M.D. Pa.",
         "court_url": "http://www.pamd.uscourts.gov/",
@@ -41197,7 +41197,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "pawd": {
         "case_types": [],
         "citation_string": "W.D. Pa.",
         "court_url": "http://www.pawd.uscourts.gov/",
@@ -41229,7 +41229,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "judcoun3": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Judicial Council of The Third Circuit"],
@@ -41242,7 +41242,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "pactcompl": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -41271,7 +41271,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "pactcompladams": {
         "case_types": [],
         "citation_string": "Adams Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41294,7 +41294,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplallegh": {
         "case_types": [],
         "citation_string": "Alleghany Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41323,7 +41323,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplarmstr": {
         "case_types": [],
         "citation_string": "Armstrong Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41340,7 +41340,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplbeaver": {
         "case_types": [],
         "citation_string": "Beaver Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41363,7 +41363,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplbedfor": {
         "case_types": [],
         "citation_string": "Bedford Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41380,7 +41380,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplberks": {
         "case_types": [],
         "citation_string": "Berks Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41403,7 +41403,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplblair": {
         "case_types": [],
         "citation_string": "Blair Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41420,7 +41420,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplbradfo": {
         "case_types": [],
         "citation_string": "Bradford Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41437,7 +41437,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplbucks": {
         "case_types": [],
         "citation_string": "Bucks Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41461,7 +41461,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplbutler": {
         "case_types": [],
         "citation_string": "Butler Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41484,7 +41484,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplcambri": {
         "case_types": [],
         "citation_string": "Cambria Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41501,7 +41501,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplcamero": {
         "case_types": [],
         "citation_string": "Cameron Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41518,7 +41518,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplcarbon": {
         "case_types": [],
         "citation_string": "Carbon Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41535,7 +41535,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplcentre": {
         "case_types": [],
         "citation_string": "Centre Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41556,7 +41556,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplcheste": {
         "case_types": [],
         "citation_string": "Chester Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41573,7 +41573,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplclario": {
         "case_types": [],
         "citation_string": "Clarion Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41590,7 +41590,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplclearf": {
         "case_types": [],
         "citation_string": "Clearfield Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41607,7 +41607,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplclinto": {
         "case_types": [],
         "citation_string": "Clinton Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41630,7 +41630,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplcolumb": {
         "case_types": [],
         "citation_string": "Columbia Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41647,7 +41647,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplcrawfo": {
         "case_types": [],
         "citation_string": "Crawford Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41664,7 +41664,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplcumber": {
         "case_types": [],
         "citation_string": "Cumberland Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41681,7 +41681,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcompldauphi": {
         "case_types": [],
         "citation_string": "Dauphin Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41698,7 +41698,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcompldelawa": {
         "case_types": [],
         "citation_string": "Delaware Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41715,7 +41715,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplelk": {
         "case_types": [],
         "citation_string": "Elk Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41732,7 +41732,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplerie": {
         "case_types": [],
         "citation_string": "Erie Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41755,7 +41755,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplfayett": {
         "case_types": [],
         "citation_string": "Fayette Cty. Ct.",
         "court_url": "",
@@ -41779,7 +41779,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplforest": {
         "case_types": [],
         "citation_string": "Forest Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41796,7 +41796,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplfrankl": {
         "case_types": [],
         "citation_string": "Franklin Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41813,7 +41813,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplfulton": {
         "case_types": [],
         "citation_string": "Fulton Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41836,7 +41836,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplgreen": {
         "case_types": [],
         "citation_string": "Green Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41853,7 +41853,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplgreene": {
         "case_types": [],
         "citation_string": "Greene Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41870,7 +41870,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplharris": {
         "case_types": [],
         "citation_string": "Harrisburg Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41887,7 +41887,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplhuntin": {
         "case_types": [],
         "citation_string": "Huntingdon Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41904,7 +41904,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplindian": {
         "case_types": [],
         "citation_string": "Indiana Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41921,7 +41921,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcompljeffer": {
         "case_types": [],
         "citation_string": "Jefferson Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41938,7 +41938,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcompljuniat": {
         "case_types": [],
         "citation_string": "Juniata Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41955,7 +41955,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcompllackaw": {
         "case_types": [],
         "citation_string": "Lackawanna Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41972,7 +41972,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcompllancas": {
         "case_types": [],
         "citation_string": "Lancaster Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -41992,7 +41992,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcompllawren": {
         "case_types": [],
         "citation_string": "Lawrence Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42009,7 +42009,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcompllebano": {
         "case_types": [],
         "citation_string": "Lebanon Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42029,7 +42029,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcompllehigh": {
         "case_types": [],
         "citation_string": "Lehigh Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42049,7 +42049,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplluzern": {
         "case_types": [],
         "citation_string": "Luzerne Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42069,7 +42069,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcompllycomi": {
         "case_types": [],
         "citation_string": "Lycoming Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42089,7 +42089,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplmckean": {
         "case_types": [],
         "citation_string": "McKean Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42106,7 +42106,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplmercer": {
         "case_types": [],
         "citation_string": "Mercer Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42123,7 +42123,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplmiffli": {
         "case_types": [],
         "citation_string": "Mifflin Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42143,7 +42143,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplmonroe": {
         "case_types": [],
         "citation_string": "Monroe Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42160,7 +42160,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplmontgo": {
         "case_types": [],
         "citation_string": "Montgomery Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42177,7 +42177,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplmontou": {
         "case_types": [],
         "citation_string": "Montour Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42194,7 +42194,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplnortha": {
         "case_types": [],
         "citation_string": "Northampton Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42211,7 +42211,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplnorthu": {
         "case_types": [],
         "citation_string": "Northumberland Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42228,7 +42228,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplperry": {
         "case_types": [],
         "citation_string": "Perry Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42245,7 +42245,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplphilad": {
         "case_types": [],
         "citation_string": "Philadelphia Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42270,7 +42270,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplpike": {
         "case_types": [],
         "citation_string": "Pike Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42287,7 +42287,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplpotter": {
         "case_types": [],
         "citation_string": "Potter Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42304,7 +42304,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplschuyl": {
         "case_types": [],
         "citation_string": "Schuylkill Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42328,7 +42328,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplsnyder": {
         "case_types": [],
         "citation_string": "Snyder Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42345,7 +42345,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplsomers": {
         "case_types": [],
         "citation_string": "Somerset Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42368,7 +42368,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplsulliv": {
         "case_types": [],
         "citation_string": "Sullivan Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42385,7 +42385,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplsunder": {
         "case_types": [],
         "citation_string": "Sunder Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42402,7 +42402,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplsusque": {
         "case_types": [],
         "citation_string": "Susquehanna Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42419,7 +42419,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplsynder": {
         "case_types": [],
         "citation_string": "Synder Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42436,7 +42436,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcompltioga": {
         "case_types": [],
         "citation_string": "Tioga Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42453,7 +42453,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplunion": {
         "case_types": [],
         "citation_string": "Union Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42473,7 +42473,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplvenang": {
         "case_types": [],
         "citation_string": "Venango Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42490,7 +42490,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplwarren": {
         "case_types": [],
         "citation_string": "Warren Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42507,7 +42507,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplwashin": {
         "case_types": [],
         "citation_string": "Washington Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42530,7 +42530,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplwayne": {
         "case_types": [],
         "citation_string": "Wayne Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42547,7 +42547,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplwestmo": {
         "case_types": [],
         "citation_string": "Westmoreland Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42570,7 +42570,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplwycomi": {
         "case_types": [],
         "citation_string": "Wycoming Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42587,7 +42587,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplwyomin": {
         "case_types": [],
         "citation_string": "Wyoming Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42604,7 +42604,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactcomplyork": {
         "case_types": [],
         "citation_string": "York Cty. Ct. Cmn. Pleas",
         "court_url": "",
@@ -42621,7 +42621,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pacommwct": {
         "case_types": [],
         "citation_string": "Pa. Commw. Ct.",
         "court_url": "http://www.pacourts.us/courts/commonwealth-court/",
@@ -42640,7 +42640,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ca3": {
         "case_types": [],
         "citation_string": "3rd Cir.",
         "court_url": "http://www.ca3.uscourts.gov/",
@@ -42673,7 +42673,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "cjdpa": {
         "case_types": [],
         "citation_string": "Ct. Jud. Disc. Pa",
         "court_url": "http://www.pacourts.us/courts/court-of-judicial-discipline",
@@ -42692,7 +42692,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "pennsylvaniad": {
         "case_types": [],
         "citation_string": "D. Pa.",
         "court_url": "http://www.uscourts.gov/",
@@ -42712,7 +42712,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "paadmct": {
         "case_types": [],
         "citation_string": "Pa. Adm. Ct.",
         "court_url": "",
@@ -42728,7 +42728,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "paarbpnlhc": {
         "case_types": [],
         "citation_string": "Pa. Arbitration Panels for Health Care",
         "court_url": "",
@@ -42744,7 +42744,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "paparolebd": {
         "case_types": [],
         "citation_string": "Pa. Bd. Parole",
         "court_url": "",
@@ -42760,7 +42760,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "pacirct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -42773,7 +42773,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pactregwills": {
         "case_types": [],
         "citation_string": "Pa. Ct. Reg. Wills",
         "court_url": "",
@@ -42789,7 +42789,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "paoytermct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -42802,7 +42802,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "paoytermctadams": {
         "case_types": [],
         "citation_string": "Adams Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -42819,7 +42819,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctalleg": {
         "case_types": [],
         "citation_string": "Allegheny Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -42836,7 +42836,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctbeave": {
         "case_types": [],
         "citation_string": "Beaver Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -42853,7 +42853,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctbedfo": {
         "case_types": [],
         "citation_string": "Bedford Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -42870,7 +42870,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctberks": {
         "case_types": [],
         "citation_string": "Berks Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -42887,7 +42887,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctbucks": {
         "case_types": [],
         "citation_string": "Bucks Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -42904,7 +42904,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctcambr": {
         "case_types": [],
         "citation_string": "Cambria Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -42921,7 +42921,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctcarbo": {
         "case_types": [],
         "citation_string": "Carbon Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -42938,7 +42938,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctchest": {
         "case_types": [],
         "citation_string": "Chester Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -42955,7 +42955,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctclari": {
         "case_types": [],
         "citation_string": "Clarion Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -42972,7 +42972,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctcolum": {
         "case_types": [],
         "citation_string": "Columbia Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -42989,7 +42989,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctcumbe": {
         "case_types": [],
         "citation_string": "Cumberl Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43006,7 +43006,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctdauph": {
         "case_types": [],
         "citation_string": "Dauphin Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43023,7 +43023,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctdelaw": {
         "case_types": [],
         "citation_string": "Delaware Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43040,7 +43040,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermcterie": {
         "case_types": [],
         "citation_string": "Erie Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43057,7 +43057,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctfayet": {
         "case_types": [],
         "citation_string": "Fayette Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43074,7 +43074,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctfrank": {
         "case_types": [],
         "citation_string": "Franklin Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43091,7 +43091,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctfulto": {
         "case_types": [],
         "citation_string": "Fulton Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43108,7 +43108,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctgreen": {
         "case_types": [],
         "citation_string": "Greene Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43125,7 +43125,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctjeffe": {
         "case_types": [],
         "citation_string": "Jefferson Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43142,7 +43142,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctjunia": {
         "case_types": [],
         "citation_string": "Juniata Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43159,7 +43159,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctlacka": {
         "case_types": [],
         "citation_string": "Lackawanna Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43176,7 +43176,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctlanca": {
         "case_types": [],
         "citation_string": "Lancaster Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43193,7 +43193,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctlawre": {
         "case_types": [],
         "citation_string": "Lawrence Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43210,7 +43210,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctleban": {
         "case_types": [],
         "citation_string": "Lebanon Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43227,7 +43227,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctlehig": {
         "case_types": [],
         "citation_string": "Lehigh Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43244,7 +43244,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctluzer": {
         "case_types": [],
         "citation_string": "Luzerne Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43261,7 +43261,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctmerce": {
         "case_types": [],
         "citation_string": "Mercer Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43278,7 +43278,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctmontg": {
         "case_types": [],
         "citation_string": "Montgomery Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43295,7 +43295,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctnorth": {
         "case_types": [],
         "citation_string": "Northampton Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43312,7 +43312,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctperry": {
         "case_types": [],
         "citation_string": "Perry Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43329,7 +43329,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctphila": {
         "case_types": [],
         "citation_string": "Philadelphia Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43353,7 +43353,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctschuy": {
         "case_types": [],
         "citation_string": "Schuylkill Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43370,7 +43370,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctsomer": {
         "case_types": [],
         "citation_string": "Somerset Cty. Ct. Oy. & Term.",
         "court_url": "",
@@ -43387,7 +43387,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctsusqu": {
         "case_types": [],
         "citation_string": "Susquehanna Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43404,7 +43404,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctvenan": {
         "case_types": [],
         "citation_string": "Venango Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43421,7 +43421,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctwestm": {
         "case_types": [],
         "citation_string": "Westmorel Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43438,7 +43438,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paoytermctyork": {
         "case_types": [],
         "citation_string": "York Cty. Ct. Oy. Term.",
         "court_url": "",
@@ -43455,7 +43455,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pennctqtrsess": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -43468,7 +43468,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "paqtrsessadams": {
         "case_types": [],
         "citation_string": "Adams Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43485,7 +43485,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessallegh": {
         "case_types": [],
         "citation_string": "Allegheny Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43502,7 +43502,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessarmstr": {
         "case_types": [],
         "citation_string": "Armstrong Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43519,7 +43519,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessbeaver": {
         "case_types": [],
         "citation_string": "Beaver Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43536,7 +43536,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessbedfor": {
         "case_types": [],
         "citation_string": "Bedford Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43553,7 +43553,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessberks": {
         "case_types": [],
         "citation_string": "Berks Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43570,7 +43570,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessblair": {
         "case_types": [],
         "citation_string": "Blair Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43587,7 +43587,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessbradfo": {
         "case_types": [],
         "citation_string": "Bradford Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43604,7 +43604,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessbucks": {
         "case_types": [],
         "citation_string": "Bucks Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43621,7 +43621,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessbutler": {
         "case_types": [],
         "citation_string": "Butler Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43638,7 +43638,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesscambri": {
         "case_types": [],
         "citation_string": "Cambria Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43655,7 +43655,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesscamero": {
         "case_types": [],
         "citation_string": "Cameron Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43672,7 +43672,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesscarbon": {
         "case_types": [],
         "citation_string": "Carbon Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43689,7 +43689,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesscentre": {
         "case_types": [],
         "citation_string": "Centre Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43706,7 +43706,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesscheste": {
         "case_types": [],
         "citation_string": "Chester Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43723,7 +43723,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessclario": {
         "case_types": [],
         "citation_string": "Clarion Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43740,7 +43740,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessclearf": {
         "case_types": [],
         "citation_string": "Clearfield Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43757,7 +43757,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessclinto": {
         "case_types": [],
         "citation_string": "Clinton Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43774,7 +43774,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesscolumb": {
         "case_types": [],
         "citation_string": "Columbia Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43791,7 +43791,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesscrawfo": {
         "case_types": [],
         "citation_string": "Crawford Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43808,7 +43808,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesscumber": {
         "case_types": [],
         "citation_string": "Cumberland Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43825,7 +43825,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessdauphi": {
         "case_types": [],
         "citation_string": "Dauphin Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43842,7 +43842,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessdelawa": {
         "case_types": [],
         "citation_string": "Delaware Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43862,7 +43862,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesselk": {
         "case_types": [],
         "citation_string": "Elk Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43879,7 +43879,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesserie": {
         "case_types": [],
         "citation_string": "Erie Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43896,7 +43896,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessfayett": {
         "case_types": [],
         "citation_string": "Fayette Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43913,7 +43913,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessfrankl": {
         "case_types": [],
         "citation_string": "Franklin Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43930,7 +43930,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessfulton": {
         "case_types": [],
         "citation_string": "Fulton Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43947,7 +43947,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessgreene": {
         "case_types": [],
         "citation_string": "Greene Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43964,7 +43964,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesshuntin": {
         "case_types": [],
         "citation_string": "Huntingdon Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43981,7 +43981,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessindian": {
         "case_types": [],
         "citation_string": "Indiana Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -43998,7 +43998,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessjeffer": {
         "case_types": [],
         "citation_string": "Jefferson Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44015,7 +44015,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessjuniat": {
         "case_types": [],
         "citation_string": "Juniata Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44032,7 +44032,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesslackaw": {
         "case_types": [],
         "citation_string": "Lackawanna Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44049,7 +44049,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesslancas": {
         "case_types": [],
         "citation_string": "Lancaster Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44066,7 +44066,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesslawren": {
         "case_types": [],
         "citation_string": "Lawrence Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44089,7 +44089,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesslebano": {
         "case_types": [],
         "citation_string": "Lebanon Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44106,7 +44106,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesslehigh": {
         "case_types": [],
         "citation_string": "Lehigh Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44123,7 +44123,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessluzern": {
         "case_types": [],
         "citation_string": "Luzerne Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44140,7 +44140,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesslycomi": {
         "case_types": [],
         "citation_string": "Lycoming Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44157,7 +44157,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessmckean": {
         "case_types": [],
         "citation_string": "McKean Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44174,7 +44174,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessmercer": {
         "case_types": [],
         "citation_string": "Mercer Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44191,7 +44191,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessmiffli": {
         "case_types": [],
         "citation_string": "Mifflin Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44208,7 +44208,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessmonroe": {
         "case_types": [],
         "citation_string": "Monroe Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44225,7 +44225,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessmontgo": {
         "case_types": [],
         "citation_string": "Montgomery Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44242,7 +44242,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessmontou": {
         "case_types": [],
         "citation_string": "Montour Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44259,7 +44259,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessnortha": {
         "case_types": [],
         "citation_string": "Northampton Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44276,7 +44276,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessnorthu": {
         "case_types": [],
         "citation_string": "Northumberland Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44293,7 +44293,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessperry": {
         "case_types": [],
         "citation_string": "Perry Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44310,7 +44310,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessphilad": {
         "case_types": [],
         "citation_string": "Philadelphia Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44333,7 +44333,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesspike": {
         "case_types": [],
         "citation_string": "Pike Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44350,7 +44350,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesspotter": {
         "case_types": [],
         "citation_string": "Potter Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44367,7 +44367,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessschuyl": {
         "case_types": [],
         "citation_string": "Schuylkill Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44384,7 +44384,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesssnyder": {
         "case_types": [],
         "citation_string": "Snyder Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44401,7 +44401,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesssomers": {
         "case_types": [],
         "citation_string": "Somerset Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44418,7 +44418,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesssulliv": {
         "case_types": [],
         "citation_string": "Sullivan Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44435,7 +44435,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesssusque": {
         "case_types": [],
         "citation_string": "Susquehanna Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44452,7 +44452,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesstioga": {
         "case_types": [],
         "citation_string": "Tioga Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44469,7 +44469,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessunion": {
         "case_types": [],
         "citation_string": "Union Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44486,7 +44486,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessvenang": {
         "case_types": [],
         "citation_string": "Venango Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44503,7 +44503,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesswarren": {
         "case_types": [],
         "citation_string": "Warren Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44520,7 +44520,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesswashin": {
         "case_types": [],
         "citation_string": "Washington Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44537,7 +44537,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesswayne": {
         "case_types": [],
         "citation_string": "Wayne Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44554,7 +44554,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesswestmo": {
         "case_types": [],
         "citation_string": "Westmoreland Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44571,7 +44571,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsesswyomin": {
         "case_types": [],
         "citation_string": "Wyoming Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44588,7 +44588,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paqtrsessyork": {
         "case_types": [],
         "citation_string": "York Cty. Ct. Qtr. Sess.",
         "court_url": "",
@@ -44605,7 +44605,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "padepted": {
         "case_types": [],
         "citation_string": "Pa. Dept. Ed.",
         "court_url": "",
@@ -44621,7 +44621,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "padeptjust": {
         "case_types": [],
         "citation_string": "Pa. Dept. Just.",
         "court_url": "",
@@ -44637,7 +44637,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "padeptpubwel": {
         "case_types": [],
         "citation_string": "Pa. Dept. Pub. Wel.",
         "court_url": "",
@@ -44653,7 +44653,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "paenvhrbd": {
         "case_types": [],
         "citation_string": "Pa. Env. Hearing Bd.",
         "court_url": "",
@@ -44669,7 +44669,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "pajuvct": {
         "case_types": [],
         "citation_string": "Pa. Juv. Ct.",
         "court_url": "",
@@ -44685,7 +44685,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pajuvctcambria": {
         "case_types": [],
         "citation_string": "Cambria Cty. Juv. Ct.",
         "court_url": "",
@@ -44702,7 +44702,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pajuvctdel": {
         "case_types": [],
         "citation_string": "Delaware Cty. Juv. Ct.",
         "court_url": "",
@@ -44719,7 +44719,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pamunict": {
         "case_types": [],
         "citation_string": "Pa. Muni Ct.",
         "court_url": "",
@@ -44735,7 +44735,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "pamunictphila": {
         "case_types": [],
         "citation_string": "Phila. Cty. Muni. Ct.",
         "court_url": "",
@@ -44758,7 +44758,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphct": {
         "case_types": [],
         "citation_string": "Penn. Orphan Ct.",
         "court_url": "",
@@ -44777,7 +44777,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctadams": {
         "case_types": [],
         "citation_string": "Adams Cty. Orphans' Ct.",
         "court_url": "",
@@ -44794,7 +44794,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctallegh": {
         "case_types": [],
         "citation_string": "Allegheny Cty. Orphans' Ct.",
         "court_url": "",
@@ -44811,7 +44811,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctarmstr": {
         "case_types": [],
         "citation_string": "Armstrong Cty. Orphans' Ct.",
         "court_url": "",
@@ -44828,7 +44828,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctbeaver": {
         "case_types": [],
         "citation_string": "Beaver Cty. Orphans' Ct.",
         "court_url": "",
@@ -44845,7 +44845,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctbedfor": {
         "case_types": [],
         "citation_string": "Bedford Cty. Orphans' Ct.",
         "court_url": "",
@@ -44862,7 +44862,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctberks": {
         "case_types": [],
         "citation_string": "Berks Cty. Orphans' Ct.",
         "court_url": "",
@@ -44879,7 +44879,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctblair": {
         "case_types": [],
         "citation_string": "Blair Cty. Orphans' Ct.",
         "court_url": "",
@@ -44896,7 +44896,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctbradfo": {
         "case_types": [],
         "citation_string": "Bradford Cty. Orphans' Ct.",
         "court_url": "",
@@ -44913,7 +44913,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctbucks": {
         "case_types": [],
         "citation_string": "Bucks Cty. Orphans' Ct.",
         "court_url": "",
@@ -44930,7 +44930,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctbutler": {
         "case_types": [],
         "citation_string": "Butler Cty. Orphans' Ct.",
         "court_url": "",
@@ -44947,7 +44947,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctcambri": {
         "case_types": [],
         "citation_string": "Cambria Cty. Orphans' Ct.",
         "court_url": "",
@@ -44964,7 +44964,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctcamero": {
         "case_types": [],
         "citation_string": "Cameron Cty. Orphans' Ct.",
         "court_url": "",
@@ -44981,7 +44981,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctcarbon": {
         "case_types": [],
         "citation_string": "Carbon Cty. Orphans' Ct.",
         "court_url": "",
@@ -44998,7 +44998,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctcentre": {
         "case_types": [],
         "citation_string": "Centre Cty. Orphans' Ct.",
         "court_url": "",
@@ -45015,7 +45015,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctcheste": {
         "case_types": [],
         "citation_string": "Chester Cty. Orphans' Ct.",
         "court_url": "",
@@ -45032,7 +45032,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctclario": {
         "case_types": [],
         "citation_string": "Clarion Cty. Orphans' Ct.",
         "court_url": "",
@@ -45049,7 +45049,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctclearf": {
         "case_types": [],
         "citation_string": "Clearfield Cty. Orphans' Ct.",
         "court_url": "",
@@ -45066,7 +45066,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctclinto": {
         "case_types": [],
         "citation_string": "Clinton Cty. Orphans' Ct.",
         "court_url": "",
@@ -45083,7 +45083,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctcolumb": {
         "case_types": [],
         "citation_string": "Columbia Cty. Orphans' Ct.",
         "court_url": "",
@@ -45100,7 +45100,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctcrawfo": {
         "case_types": [],
         "citation_string": "Crawford Cty. Orphans' Ct.",
         "court_url": "",
@@ -45117,7 +45117,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctcumber": {
         "case_types": [],
         "citation_string": "Cumberl Cty. Orphans' Ct.",
         "court_url": "",
@@ -45134,7 +45134,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctdauphi": {
         "case_types": [],
         "citation_string": "Dauphin Cty. Orphans' Ct.",
         "court_url": "",
@@ -45151,7 +45151,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctdelawa": {
         "case_types": [],
         "citation_string": "Delaware Cty. Orphans' Ct.",
         "court_url": "",
@@ -45168,7 +45168,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctelk": {
         "case_types": [],
         "citation_string": "Elk Cty. Orphans' Ct.",
         "court_url": "",
@@ -45185,7 +45185,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphcterie": {
         "case_types": [],
         "citation_string": "Erie Cty. Orphans' Ct.",
         "court_url": "",
@@ -45202,7 +45202,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctfayett": {
         "case_types": [],
         "citation_string": "Fayette Cty. Orphans' Ct.",
         "court_url": "",
@@ -45219,7 +45219,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctforest": {
         "case_types": [],
         "citation_string": "Forest Cty. Orphans' Ct.",
         "court_url": "",
@@ -45236,7 +45236,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctfrankl": {
         "case_types": [],
         "citation_string": "Franklin Cty. Orphans' Ct.",
         "court_url": "",
@@ -45253,7 +45253,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctfulton": {
         "case_types": [],
         "citation_string": "Fulton Cty. Orphans' Ct.",
         "court_url": "",
@@ -45270,7 +45270,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctgreene": {
         "case_types": [],
         "citation_string": "Greene Cty. Orphans' Ct.",
         "court_url": "",
@@ -45287,7 +45287,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphcthuntin": {
         "case_types": [],
         "citation_string": "Huntingdon Cty. Orphans' Ct.",
         "court_url": "",
@@ -45304,7 +45304,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctindian": {
         "case_types": [],
         "citation_string": "Indiana Cty. Orphans' Ct.",
         "court_url": "",
@@ -45321,7 +45321,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctjeffer": {
         "case_types": [],
         "citation_string": "Jefferson Cty. Orphans' Ct.",
         "court_url": "",
@@ -45338,7 +45338,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctjuniat": {
         "case_types": [],
         "citation_string": "Juniata Cty. Orphans' Ct.",
         "court_url": "",
@@ -45355,7 +45355,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctlackaw": {
         "case_types": [],
         "citation_string": "Lackawanna Cty. Orphans' Ct.",
         "court_url": "",
@@ -45372,7 +45372,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctlancas": {
         "case_types": [],
         "citation_string": "Lancaster Cty. Orphans' Ct.",
         "court_url": "",
@@ -45389,7 +45389,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctlawren": {
         "case_types": [],
         "citation_string": "Lawrence Cty. Orphans' Ct.",
         "court_url": "",
@@ -45406,7 +45406,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctlebano": {
         "case_types": [],
         "citation_string": "Lebanon Cty. Orphans' Ct.",
         "court_url": "",
@@ -45423,7 +45423,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctlehigh": {
         "case_types": [],
         "citation_string": "Lehigh Cty. Orphans' Ct.",
         "court_url": "",
@@ -45440,7 +45440,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctluzern": {
         "case_types": [],
         "citation_string": "Luzerne Cty. Orphans' Ct.",
         "court_url": "",
@@ -45457,7 +45457,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctlycomi": {
         "case_types": [],
         "citation_string": "Lycoming Cty. Orphans' Ct.",
         "court_url": "",
@@ -45474,7 +45474,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctmercer": {
         "case_types": [],
         "citation_string": "Mercer Cty. Orphans' Ct.",
         "court_url": "",
@@ -45491,7 +45491,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctmiffli": {
         "case_types": [],
         "citation_string": "Mifflin Cty. Orphans' Ct.",
         "court_url": "",
@@ -45508,7 +45508,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctmongto": {
         "case_types": [],
         "citation_string": "Mongtomery Cty. Orphans' Ct.",
         "court_url": "",
@@ -45525,7 +45525,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctmonroe": {
         "case_types": [],
         "citation_string": "Monroe Cty. Orphans' Ct.",
         "court_url": "",
@@ -45542,7 +45542,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctmontgo": {
         "case_types": [],
         "citation_string": "Montgomery Cty. Orphans' Ct.",
         "court_url": "",
@@ -45559,7 +45559,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctmontou": {
         "case_types": [],
         "citation_string": "Montour Cty. Orphans' Ct.",
         "court_url": "",
@@ -45576,7 +45576,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctnortha": {
         "case_types": [],
         "citation_string": "Northampton Cty. Orphans' Ct.",
         "court_url": "",
@@ -45593,7 +45593,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctnorthu": {
         "case_types": [],
         "citation_string": "Northumberl Cty. Orphans' Ct.",
         "court_url": "",
@@ -45610,7 +45610,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctperry": {
         "case_types": [],
         "citation_string": "Perry Cty. Orphans' Ct.",
         "court_url": "",
@@ -45627,7 +45627,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctphilad": {
         "case_types": [],
         "citation_string": "Philadelphia Cty. Orphans' Ct.",
         "court_url": "",
@@ -45644,7 +45644,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctpike": {
         "case_types": [],
         "citation_string": "Pike Cty. Orphans' Ct.",
         "court_url": "",
@@ -45661,7 +45661,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctschuyl": {
         "case_types": [],
         "citation_string": "Schuylkill Cty. Orphans' Ct.",
         "court_url": "",
@@ -45678,7 +45678,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctsnyder": {
         "case_types": [],
         "citation_string": "Snyder Cty. Orphans' Ct.",
         "court_url": "",
@@ -45695,7 +45695,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctsomers": {
         "case_types": [],
         "citation_string": "Somerset Cty. Orphans' Ct.",
         "court_url": "",
@@ -45712,7 +45712,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctsulliv": {
         "case_types": [],
         "citation_string": "Sullivan Cty. Orphans' Ct.",
         "court_url": "",
@@ -45729,7 +45729,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctsusque": {
         "case_types": [],
         "citation_string": "Susquehanna Cty. Orphans' Ct.",
         "court_url": "",
@@ -45749,7 +45749,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphcttioga": {
         "case_types": [],
         "citation_string": "Tioga Cty. Orphans' Ct.",
         "court_url": "",
@@ -45766,7 +45766,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctunion": {
         "case_types": [],
         "citation_string": "Union Cty. Orphans' Ct.",
         "court_url": "",
@@ -45783,7 +45783,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctvenang": {
         "case_types": [],
         "citation_string": "Venango Cty. Orphans' Ct.",
         "court_url": "",
@@ -45800,7 +45800,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctwarren": {
         "case_types": [],
         "citation_string": "Warren Cty. Orphans' Ct.",
         "court_url": "",
@@ -45817,7 +45817,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctwashin": {
         "case_types": [],
         "citation_string": "Washington Cty. Orphans' Ct.",
         "court_url": "",
@@ -45834,7 +45834,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctwayne": {
         "case_types": [],
         "citation_string": "Wayne Cty. Orphans' Ct.",
         "court_url": "",
@@ -45851,7 +45851,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctwestmo": {
         "case_types": [],
         "citation_string": "Westmorel Cty. Orphans' Ct.",
         "court_url": "",
@@ -45868,7 +45868,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctwyomin": {
         "case_types": [],
         "citation_string": "Wyoming Cty. Orphans' Ct.",
         "court_url": "",
@@ -45885,7 +45885,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paorphctyork": {
         "case_types": [],
         "citation_string": "York Cty. Orphans' Ct.",
         "court_url": "",
@@ -45908,7 +45908,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "paag": {
         "case_types": [],
         "citation_string": "Pa. office the Attorney General",
         "court_url": "",
@@ -45924,7 +45924,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "philactnp": {
         "case_types": [],
         "citation_string": "Phila. Ct. N.P.",
         "court_url": "",
@@ -45940,7 +45940,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "philadeptjust": {
         "case_types": [],
         "citation_string": "Phila. Dept. Just.",
         "court_url": "",
@@ -45956,7 +45956,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "philaelecct": {
         "case_types": [],
         "citation_string": "Phila. Elec. Ct.",
         "court_url": "",
@@ -45972,7 +45972,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "philamayorct": {
         "case_types": [],
         "citation_string": "Phila. Mayor Ct.",
         "court_url": "",
@@ -45988,7 +45988,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "philarec": {
         "case_types": [],
         "citation_string": "Recorder Philadelphia",
         "court_url": "",
@@ -46004,7 +46004,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": None,
     },
-    {
+    "pasuperct": {
         "case_types": [],
         "citation_string": "Pa. Super. Ct.",
         "court_url": "http://www.pacourts.us/courts/superior-court/",
@@ -46021,7 +46021,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "pa": {
         "case_types": [],
         "citation_string": "Pa.",
         "cites": ["Pa."],
@@ -46043,7 +46043,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "paeb": {
         "case_types": [],
         "citation_string": "Bankr. E.D. Pa.",
         "court_url": "http://www.paeb.uscourts.gov/",
@@ -46060,7 +46060,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "pamb": {
         "case_types": [],
         "citation_string": "Bankr. M.D. Penn.",
         "court_url": "http://www.pamb.uscourts.gov/",
@@ -46077,7 +46077,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "pawb": {
         "case_types": [],
         "citation_string": "Bankr. W.D. Pa.",
         "court_url": "http://www.pawb.uscourts.gov/",
@@ -46094,7 +46094,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "phillipines": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -46108,7 +46108,7 @@ courts: tuple[CourtDict] = (
         "system": "international",
         "type": "international",
     },
-    {
+    "prd": {
         "case_types": [],
         "citation_string": "D.P.R.",
         "court_url": "http://www.prd.uscourts.gov/",
@@ -46134,7 +46134,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "prsupreme": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -46154,7 +46154,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "prapp": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -46199,7 +46199,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "prb": {
         "case_types": [],
         "citation_string": "Bankr. D.P.R.",
         "court_url": "http://www.prb.uscourts.gov/",
@@ -46213,7 +46213,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtdri": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -46235,7 +46235,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "rid": {
         "case_types": [],
         "citation_string": "D.R.I.",
         "court_url": "http://www.rid.uscourts.gov/",
@@ -46258,7 +46258,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "riviceadmct": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -46272,7 +46272,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "risuperct": {
         "case_types": [],
         "citation_string": "Sup. Ct. R.I.",
         "court_url": "https://www.courts.ri.gov/Courts/SuperiorCourt/Pages/default.aspx",
@@ -46292,7 +46292,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ri": {
         "case_types": [],
         "citation_string": "R.I.",
         "court_url": "http://www.courts.ri.gov/courts/supremecourt/default.aspx",
@@ -46309,7 +46309,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "rib": {
         "case_types": [],
         "citation_string": "Bankr. D.R.I.",
         "court_url": "http://www.rib.uscourts.gov/",
@@ -46323,7 +46323,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtdsc": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -46351,7 +46351,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtedsc": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -46367,7 +46367,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "scctcompl": {
         "case_types": [],
         "citation_string": "",
         "court_url": "http://www.judicial.state.sc.us/appeals/",
@@ -46381,7 +46381,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "scctapp": {
         "case_types": [],
         "citation_string": "S.C. Ct. App.",
         "court_url": "http://www.judicial.state.sc.us/appeals/",
@@ -46398,7 +46398,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ctchansc": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1721-01-01"}],
@@ -46412,7 +46412,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "scd": {
         "case_types": [],
         "citation_string": "D.S.C.",
         "court_url": "http://www.scd.uscourts.gov/",
@@ -46462,7 +46462,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "southcarolinaed": {
         "case_types": [],
         "citation_string": "E.D.S.C.",
         "court_url": "http://www.scd.uscourts.gov/",
@@ -46481,7 +46481,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "southcarolinawd": {
         "case_types": [],
         "citation_string": "W.D.S.C.",
         "court_url": "http://www.scd.uscourts.gov/",
@@ -46500,7 +46500,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "admiraltyctsc": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -46513,7 +46513,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "superctsc": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -46526,7 +46526,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "sc": {
         "case_types": [],
         "citation_string": "S.C.",
         "court_url": "http://www.judicial.state.sc.us/supreme/",
@@ -46546,7 +46546,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "scb": {
         "case_types": [],
         "citation_string": "Bankr. D.S.C.",
         "court_url": "http://www.scb.uscourts.gov/",
@@ -46564,7 +46564,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtdsd": {
         "active": False,
         "citation_string": "",
         "dates": [{"end": "1911-12-31", "start": "1889-01-01"}],
@@ -46588,7 +46588,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "cheyrsiouxctapp": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -46603,7 +46603,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "sdd": {
         "case_types": [],
         "citation_string": "D.S.D.",
         "court_url": "http://www.sdd.uscourts.gov/",
@@ -46640,7 +46640,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "nplainsctapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -46658,7 +46658,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "sd": {
         "case_types": [],
         "citation_string": "S.D.",
         "court_url": "http://www.sdjudicial.com/",
@@ -46683,7 +46683,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "sdb": {
         "case_types": [],
         "citation_string": "Bankr. D.S.D.",
         "court_url": "https://ecf.sdb.uscourts.gov/",
@@ -46700,7 +46700,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtedtn": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -46723,7 +46723,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtmdtn": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -46745,7 +46745,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circttenn": {
         "active": False,
         "case_types": [],
         "citation_string": "Cir. Ct. Tenn.",
@@ -46765,7 +46765,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtwdtn": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -46786,7 +46786,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "tned": {
         "case_types": [],
         "citation_string": "E.D. Tenn.",
         "court_url": "http://www.tned.uscourts.gov/",
@@ -46813,7 +46813,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "tnmd": {
         "case_types": [],
         "citation_string": "M.D. Tenn.",
         "court_url": "http://www.tnmd.uscourts.gov/",
@@ -46837,7 +46837,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "tnwd": {
         "case_types": [],
         "citation_string": "W.D. Tenn.",
         "court_url": "http://www.tnwd.uscourts.gov/",
@@ -46862,7 +46862,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "ca6": {
         "case_types": [],
         "citation_string": "6th Cir.",
         "court_url": "http://www.ca6.uscourts.gov/",
@@ -46886,7 +46886,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "tennctapp": {
         "case_types": [],
         "citation_string": "Tenn. Ct. App.",
         "court_url": "http://www.tncourts.gov/courts/court-appeals",
@@ -46918,7 +46918,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "tenncrimapp": {
         "case_types": [],
         "citation_string": "Tenn. Crim. App.",
         "court_url": "http://www.tsc.state.tn.us/courts/court-criminal-appeals",
@@ -46945,7 +46945,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "tennessed": {
         "case_types": [],
         "citation_string": "D. Tenn.",
         "court_url": "http://www.uscourts.gov/",
@@ -46959,7 +46959,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "tennworkcompapp": {
         "case_types": [],
         "citation_string": "Tenn. Work. Comp. App. Bd.",
         "court_url": "",
@@ -46979,7 +46979,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "tenn": {
         "case_types": [],
         "citation_string": "Tenn.",
         "court_url": "https://www.tncourts.gov/courts/supreme-court",
@@ -46999,7 +46999,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "tennesseeb": {
         "case_types": [],
         "citation_string": "Bankr. D. Tenn.",
         "court_url": "http://www.fjc.gov/history/home.nsf/page/courts_district_tn_mp.html",
@@ -47013,7 +47013,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "tneb": {
         "case_types": [],
         "citation_string": "Bankr. E.D. Tenn.",
         "court_url": "http://www.tneb.uscourts.gov/",
@@ -47030,7 +47030,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "tnmb": {
         "case_types": [],
         "citation_string": "Bankr. M.D. Tenn.",
         "court_url": "http://www.tnmb.uscourts.gov/",
@@ -47049,7 +47049,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "tnwb": {
         "case_types": [],
         "citation_string": "Bankr. W.D. Tenn.",
         "court_url": "http://www.tnwb.uscourts.gov/",
@@ -47069,7 +47069,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtedtx": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -47090,7 +47090,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtndtx": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -47106,7 +47106,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtsdtex": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -47122,7 +47122,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdtx": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -47147,7 +47147,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtwdtex": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -47168,7 +47168,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "txed": {
         "case_types": [],
         "citation_string": "E.D. Tex.",
         "court_url": "http://www.txed.uscourts.gov/",
@@ -47186,7 +47186,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "txnd": {
         "case_types": [],
         "citation_string": "N.D. Tex.",
         "court_url": "http://www.txnd.uscourts.gov/",
@@ -47208,7 +47208,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "txsd": {
         "case_types": [],
         "citation_string": "S.D. Tex.",
         "court_url": "http://www.txs.uscourts.gov/",
@@ -47233,7 +47233,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "txwd": {
         "case_types": [],
         "citation_string": "W.D. Tex.",
         "court_url": "http://www.txwd.uscourts.gov/",
@@ -47263,7 +47263,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "texapp": {
         "case_types": [],
         "citation_string": "Tex. App.",
         "court_url": "http://www.courts.state.tx.us/courts/coa.asp",
@@ -47315,7 +47315,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "texbizct": {
         "citation_string": "Tex. Bus. Ct.",
         "dates": [{"end": None, "start": "2023-06-09"}],
         "examples": ["Business Court of Texas"],
@@ -47331,7 +47331,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "texcrimapp": {
         "case_types": [],
         "citation_string": "Tex. Crim. App.",
         "court_url": "http://www.cca.courts.state.tx.us/",
@@ -47350,7 +47350,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "texd": {
         "case_types": [],
         "citation_string": "D. Tex.",
         "dates": [{"end": "1857-02-21", "start": "1845-12-29"}],
@@ -47363,7 +47363,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "texag": {
         "case_types": [],
         "citation_string": "Tex. Att'y Gen.",
         "court_url": "https://texasattorneygeneral.gov/",
@@ -47377,7 +47377,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "ag",
     },
-    {
+    "texcommnapp": {
         "case_types": [],
         "citation_string": "Tex. Comm'n App.",
         "court_url": "",
@@ -47392,7 +47392,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "txboda": {
         "appeal_to": "tex",
         "case_types": [],
         "citation_string": "Tex. Bd. Disc. App.",
@@ -47413,7 +47413,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "special",
     },
-    {
+    "texrevtrib": {
         "case_types": [],
         "citation_string": "Tex. Rev. Trib.",
         "court_url": "",
@@ -47428,7 +47428,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "texjpml": {
         "case_types": [],
         "citation_string": "Tex. J.P.M.L.",
         "court_url": "http://www.txcourts.gov/about-texas-courts/multi-district-litigation-panel.aspx",
@@ -47445,7 +47445,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "texreview": {
         "case_types": [],
         "citation_string": "Tex. Rev.",
         "court_url": "http://www.scjc.state.tx.us/",
@@ -47471,7 +47471,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "tex": {
         "case_types": [],
         "citation_string": "Tex.",
         "court_url": "http://www.supreme.courts.state.tx.us/",
@@ -47490,7 +47490,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "txeb": {
         "case_types": [],
         "citation_string": "Bankr. E.D. Tex.",
         "court_url": "http://www.txeb.uscourts.gov/",
@@ -47504,7 +47504,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "txnb": {
         "case_types": [],
         "citation_string": "Bankr. N.D. Tex.",
         "court_url": "http://www.txnb.uscourts.gov/",
@@ -47521,7 +47521,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "txsb": {
         "case_types": [],
         "citation_string": "Bankr. S.D. Tex.",
         "court_url": "http://www.txs.uscourts.gov/bankruptcy/",
@@ -47541,7 +47541,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "txwb": {
         "case_types": [],
         "citation_string": "Bankr. W.D. Tex.",
         "court_url": "http://www.txwb.uscourts.gov/",
@@ -47558,7 +47558,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "uscirct": {
         "case_types": [],
         "citation_string": "U.S. Cir. Ct.",
         "court_url": "",
@@ -47578,7 +47578,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "usdistct": {
         "case_types": [],
         "citation_string": "U.S. Dist. Ct.",
         "court_url": "",
@@ -47598,7 +47598,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "judcoun": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Circuit Judicial Councils"],
@@ -47610,7 +47610,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "privycoun": {
         "case_types": [],
         "citation_string": "Committee of the Privy Council",
         "court_url": "",
@@ -47626,7 +47626,7 @@ courts: tuple[CourtDict] = (
         "system": "colonial",
         "type": "appellate",
     },
-    {
+    "nhprivycounnh": {
         "case_types": [],
         "citation_string": "New Hampshire Committee of the Privy Council",
         "court_url": "",
@@ -47649,7 +47649,7 @@ courts: tuple[CourtDict] = (
         "system": "colonial",
         "type": "appellate",
     },
-    {
+    "deptinterior": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -47665,7 +47665,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "uslandoffice": {
         "case_types": [],
         "citation_string": "US Land Office",
         "court_url": "",
@@ -47681,7 +47681,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "ussurveyor": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -47697,7 +47697,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "circtdut": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -47716,7 +47716,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "utahctapp": {
         "case_types": [],
         "citation_string": "Utah Ct. App.",
         "court_url": "http://www.utcourts.gov/courts/appell/",
@@ -47730,7 +47730,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "utd": {
         "case_types": [],
         "citation_string": "D. Utah",
         "court_url": "http://www.utd.uscourts.gov/",
@@ -47757,7 +47757,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "slcregrec": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -47771,7 +47771,7 @@ courts: tuple[CourtDict] = (
         "system": "",
         "type": "",
     },
-    {
+    "utb": {
         "case_types": [],
         "citation_string": "Bankr. D. Utah",
         "court_url": "http://www.utb.uscourts.gov/",
@@ -47789,7 +47789,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "utah": {
         "case_types": [],
         "citation_string": "Utah",
         "court_url": "http://www.utcourts.gov/opinions/supopin/index.htm",
@@ -47809,7 +47809,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "circtdvt": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -47828,7 +47828,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "vtd": {
         "appeal_to": "ca1",
         "case_types": [],
         "citation_string": "D. Vt.",
@@ -47849,7 +47849,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "vtsuperct": {
         "case_types": [],
         "citation_string": "Vt. Super. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -47862,7 +47862,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vt": {
         "case_types": [],
         "citation_string": "Vt.",
         "court_url": "http://www.vermontjudiciary.org/gtc/supreme/default.aspx",
@@ -47880,7 +47880,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "vtb": {
         "case_types": [],
         "citation_string": "Bankr. D. Vt.",
         "court_url": "http://www.vtb.uscourts.gov/",
@@ -47899,7 +47899,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "vtdistct": {
         "case_types": [],
         "citation_string": "Vt. Dist. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -47912,7 +47912,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vid": {
         "case_types": [],
         "citation_string": "D.V.I.",
         "court_url": "http://www.vid.uscourts.gov/",
@@ -47946,7 +47946,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "vimunict": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -47963,7 +47963,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vipolct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -47980,7 +47980,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "visuper": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -47994,7 +47994,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "virginislands": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -48012,7 +48012,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vib": {
         "case_types": [],
         "citation_string": "Bankr. D.V.I.",
         "court_url": "http://www.vid.uscourts.gov/",
@@ -48030,7 +48030,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "circtedva": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -48051,7 +48051,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdva": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -48073,7 +48073,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtwdva": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -48095,7 +48095,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "vaed": {
         "case_types": [],
         "citation_string": "E.D. Va.",
         "court_url": "http://www.vaed.uscourts.gov/",
@@ -48132,7 +48132,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "vawd": {
         "case_types": [],
         "citation_string": "W.D. Va.",
         "court_url": "http://www.vawd.uscourts.gov/",
@@ -48161,7 +48161,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "judcoun4": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": ["Judicial Council of The Fourth Circuit"],
@@ -48174,7 +48174,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "ca4": {
         "case_types": [],
         "citation_string": "4th Cir.",
         "court_url": "http://www.ca4.uscourts.gov/",
@@ -48203,7 +48203,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "vactapp": {
         "case_types": [],
         "citation_string": "Va. Ct. App.",
         "court_url": "http://www.courts.state.va.us/courts/cav/",
@@ -48228,7 +48228,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "vamedmalrevpan": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -48241,7 +48241,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "va": {
         "case_types": [],
         "citation_string": "Va.",
         "court_url": "http://www.courts.state.va.us/courts/scv/",
@@ -48260,7 +48260,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "vaeb": {
         "case_types": [],
         "citation_string": "Bankr. E.D. Va.",
         "court_url": "https://www.vaeb.uscourts.gov/",
@@ -48280,7 +48280,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "vawb": {
         "case_types": [],
         "citation_string": "Bankr. W.D. Va.",
         "court_url": "http://www.vawb.uscourts.gov/",
@@ -48298,7 +48298,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "vad": {
         "appeal_to": "ca4",
         "citation_string": "D. Va.",
         "dates": [
@@ -48317,7 +48317,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "vachanct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1802-01-01"}],
@@ -48335,7 +48335,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vachanctnorf": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1802-01-01"}],
@@ -48353,7 +48353,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vachanctrich": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": "1802-01-01"}],
@@ -48371,7 +48371,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacc": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -48384,7 +48384,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccaccomack": {
         "case_types": [],
         "citation_string": "Accomack Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48398,7 +48398,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccalbemarle": {
         "case_types": [],
         "citation_string": "Albemarle Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48412,7 +48412,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccalexandria": {
         "case_types": [],
         "citation_string": "Alexandria Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48426,7 +48426,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccalleghany": {
         "case_types": [],
         "citation_string": "Alleghany Cir. Ct.",
         "dates": [
@@ -48445,7 +48445,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccamelia": {
         "case_types": [],
         "citation_string": "Amelia Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48459,7 +48459,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccamherst": {
         "case_types": [],
         "citation_string": "Amherst Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48473,7 +48473,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccappomattox": {
         "case_types": [],
         "citation_string": "Appomattox Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48487,7 +48487,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccarlington": {
         "case_types": [],
         "citation_string": "Arlington Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48501,7 +48501,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccaugusta": {
         "case_types": [],
         "citation_string": "Augusta Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48515,7 +48515,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccbath": {
         "case_types": [],
         "citation_string": "Bath Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48529,7 +48529,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccbedford": {
         "case_types": [],
         "citation_string": "Bedford Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48543,7 +48543,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccbland": {
         "case_types": [],
         "citation_string": "Bland Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48557,7 +48557,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccbotetourt": {
         "case_types": [],
         "citation_string": "Botetourt Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48571,7 +48571,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccbristol": {
         "case_types": [],
         "citation_string": "Bristol Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48585,7 +48585,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccbrunswick": {
         "case_types": [],
         "citation_string": "Brunswick Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48599,7 +48599,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccbuchanan": {
         "case_types": [],
         "citation_string": "Buchanan Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48613,7 +48613,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccbuckingham": {
         "case_types": [],
         "citation_string": "Buckingham Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48627,7 +48627,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccbuenavista": {
         "case_types": [],
         "citation_string": "Buena Vista Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48641,7 +48641,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacccampbell": {
         "case_types": [],
         "citation_string": "Campbell Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48655,7 +48655,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacccaroline": {
         "case_types": [],
         "citation_string": "Caroline Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48669,7 +48669,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacccarroll": {
         "case_types": [],
         "citation_string": "Carroll Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48683,7 +48683,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacccharles": {
         "case_types": [],
         "citation_string": "Charles City Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48697,7 +48697,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacccharlotte": {
         "case_types": [],
         "citation_string": "Charlotte Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48711,7 +48711,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacccharlottesv": {
         "case_types": [],
         "citation_string": "Charlottesville Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48725,7 +48725,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccchesapeake": {
         "case_types": [],
         "citation_string": "Chesapeake Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48739,7 +48739,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccchesterfiel": {
         "case_types": [],
         "citation_string": "Chesterfield Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48753,7 +48753,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccclarke": {
         "case_types": [],
         "citation_string": "Clarke Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48767,7 +48767,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacccolonialh": {
         "case_types": [],
         "citation_string": "Colonial Heights Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48781,7 +48781,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacccraig": {
         "case_types": [],
         "citation_string": "Craig Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48795,7 +48795,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccculpeper": {
         "case_types": [],
         "citation_string": "Culpeper Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48809,7 +48809,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacccumberland": {
         "case_types": [],
         "citation_string": "Cumberland Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48823,7 +48823,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccdanville": {
         "case_types": [],
         "citation_string": "Danville Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48837,7 +48837,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccdickenson": {
         "case_types": [],
         "citation_string": "Dickenson Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48851,7 +48851,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccdinwiddie": {
         "case_types": [],
         "citation_string": "Dinwiddie Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48865,7 +48865,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccessex": {
         "case_types": [],
         "citation_string": "Essex Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48879,7 +48879,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccfairfax": {
         "case_types": [],
         "citation_string": "Fairfax Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48893,7 +48893,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccfauquier": {
         "case_types": [],
         "citation_string": "Fauquier Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48907,7 +48907,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccfloyd": {
         "case_types": [],
         "citation_string": "Floyd Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48921,7 +48921,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccfluvanna": {
         "case_types": [],
         "citation_string": "Fluvanna Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48935,7 +48935,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccfranklin": {
         "case_types": [],
         "citation_string": "Franklin Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48949,7 +48949,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccfrederick": {
         "case_types": [],
         "citation_string": "Frederick Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48963,7 +48963,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccfredericksb": {
         "case_types": [],
         "citation_string": "Fredericksburg Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48977,7 +48977,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccgiles": {
         "case_types": [],
         "citation_string": "Giles Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -48991,7 +48991,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccgloucester": {
         "case_types": [],
         "citation_string": "Gloucester Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49005,7 +49005,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccgoochland": {
         "case_types": [],
         "citation_string": "Goochland Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49019,7 +49019,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccgrayson": {
         "case_types": [],
         "citation_string": "Grayson Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49033,7 +49033,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccgreene": {
         "case_types": [],
         "citation_string": "Greene Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49047,7 +49047,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccgreensville": {
         "case_types": [],
         "citation_string": "Greensville Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49061,7 +49061,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacchalifax": {
         "case_types": [],
         "citation_string": "Halifax Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49075,7 +49075,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacchampton": {
         "case_types": [],
         "citation_string": "Hampton Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49089,7 +49089,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacchanover": {
         "case_types": [],
         "citation_string": "Hanover Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49103,7 +49103,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacchenrico": {
         "case_types": [],
         "citation_string": "Henrico Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49117,7 +49117,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacchenry": {
         "case_types": [],
         "citation_string": "Henry Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49131,7 +49131,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacchighland": {
         "case_types": [],
         "citation_string": "Highland Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49145,7 +49145,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacchopewell": {
         "case_types": [],
         "citation_string": "Hopewell Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49159,7 +49159,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccisle": {
         "case_types": [],
         "citation_string": "Isle of Wight Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49173,7 +49173,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacckinggeorge": {
         "case_types": [],
         "citation_string": "King George Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49190,7 +49190,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacckingwilliam": {
         "case_types": [],
         "citation_string": "King William Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49207,7 +49207,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacckingqueen": {
         "case_types": [],
         "citation_string": "King and Queen Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49221,7 +49221,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacclancaster": {
         "case_types": [],
         "citation_string": "Lancaster Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49235,7 +49235,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacclee": {
         "case_types": [],
         "citation_string": "Lee Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49249,7 +49249,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccloudoun": {
         "case_types": [],
         "citation_string": "Loudoun Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49263,7 +49263,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacclouisa": {
         "case_types": [],
         "citation_string": "Louisa Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49277,7 +49277,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacclunenburg": {
         "case_types": [],
         "citation_string": "Lunenburg Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49291,7 +49291,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacclynchburg": {
         "case_types": [],
         "citation_string": "Lynchburg Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49305,7 +49305,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccmadison": {
         "case_types": [],
         "citation_string": "Madison Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49319,7 +49319,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccmartinsvill": {
         "case_types": [],
         "citation_string": "Martinsville Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49333,7 +49333,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccmathews": {
         "case_types": [],
         "citation_string": "Mathews Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49347,7 +49347,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccmecklenburg": {
         "case_types": [],
         "citation_string": "Mecklenburg Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49361,7 +49361,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccmiddlesex": {
         "case_types": [],
         "citation_string": "Middlesex Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49375,7 +49375,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccmontgomery": {
         "case_types": [],
         "citation_string": "Montgomery Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49389,7 +49389,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccnelson": {
         "case_types": [],
         "citation_string": "Nelson Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49403,7 +49403,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccnewkent": {
         "case_types": [],
         "citation_string": "New Kent Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49417,7 +49417,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccnewportnew": {
         "case_types": [],
         "citation_string": "Newport News Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49431,7 +49431,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccnorfolk": {
         "case_types": [],
         "citation_string": "Norfolk Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49445,7 +49445,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccnorthampton": {
         "case_types": [],
         "citation_string": "Northampton Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49459,7 +49459,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccnorthumberl": {
         "case_types": [],
         "citation_string": "Northumberland Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49473,7 +49473,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccnottoway": {
         "case_types": [],
         "citation_string": "Nottoway Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49487,7 +49487,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccorange": {
         "case_types": [],
         "citation_string": "Orange Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49501,7 +49501,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccpage": {
         "case_types": [],
         "citation_string": "Page Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49515,7 +49515,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccpatrick": {
         "case_types": [],
         "citation_string": "Patrick Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49529,7 +49529,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccpetersburg": {
         "case_types": [],
         "citation_string": "Petersburg Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49543,7 +49543,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccpittsylvani": {
         "case_types": [],
         "citation_string": "Pittsylvania Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49557,7 +49557,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccportsmouth": {
         "case_types": [],
         "citation_string": "Portsmouth Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49571,7 +49571,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccpowhatan": {
         "case_types": [],
         "citation_string": "Powhatan Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49585,7 +49585,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccprinceedwa": {
         "case_types": [],
         "citation_string": "Prince Edward Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49599,7 +49599,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccprincegeo": {
         "case_types": [],
         "citation_string": "Prince George Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49613,7 +49613,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccprincewill": {
         "case_types": [],
         "citation_string": "Prince William Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49627,7 +49627,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccpulaski": {
         "case_types": [],
         "citation_string": "Pulaski Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49641,7 +49641,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccradford": {
         "case_types": [],
         "citation_string": "Radford Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49655,7 +49655,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccrappahannoc": {
         "case_types": [],
         "citation_string": "Rappahannock Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49669,7 +49669,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccrichcity": {
         "case_types": [],
         "citation_string": "Richmond City Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49686,7 +49686,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccrichmondcty": {
         "case_types": [],
         "citation_string": "Richmond County Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49704,7 +49704,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccroanokecity": {
         "case_types": [],
         "citation_string": "Roanoke City Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49718,7 +49718,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccroanokecty": {
         "case_types": [],
         "citation_string": "Roanoke County Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49732,7 +49732,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccrockbridge": {
         "case_types": [],
         "citation_string": "Rockbridge Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49746,7 +49746,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccrockingham": {
         "case_types": [],
         "citation_string": "Rockingham Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49760,7 +49760,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccrussell": {
         "case_types": [],
         "citation_string": "Russell Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49774,7 +49774,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccsalem": {
         "case_types": [],
         "citation_string": "Salem Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49788,7 +49788,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccscott": {
         "case_types": [],
         "citation_string": "Scott Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49802,7 +49802,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccshenandoah": {
         "case_types": [],
         "citation_string": "Shenandoah Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49816,7 +49816,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccsmyth": {
         "case_types": [],
         "citation_string": "Smyth Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49830,7 +49830,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccsouthampton": {
         "case_types": [],
         "citation_string": "Southampton Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49844,7 +49844,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccspotsylvani": {
         "case_types": [],
         "citation_string": "Spotsylvania Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49858,7 +49858,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccstafford": {
         "case_types": [],
         "citation_string": "Stafford Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49872,7 +49872,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccstaunton": {
         "case_types": [],
         "citation_string": "Staunton Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49886,7 +49886,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccsuffolk": {
         "case_types": [],
         "citation_string": "Suffolk Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49900,7 +49900,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccsurry": {
         "case_types": [],
         "citation_string": "Surry Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49914,7 +49914,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccsussex": {
         "case_types": [],
         "citation_string": "Sussex Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49928,7 +49928,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacctazewell": {
         "case_types": [],
         "citation_string": "Tazewell Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49942,7 +49942,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccvabeach": {
         "case_types": [],
         "citation_string": "Virginia Beach Cir. Ct.",
         "dates": [
@@ -49970,7 +49970,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccwarren": {
         "case_types": [],
         "citation_string": "Warren Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49984,7 +49984,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccwashington": {
         "case_types": [],
         "citation_string": "Washington Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -49998,7 +49998,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccwaynesboro": {
         "case_types": [],
         "citation_string": "Waynesboro Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -50012,7 +50012,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccwestmorelan": {
         "case_types": [],
         "citation_string": "Westmoreland Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -50026,7 +50026,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccwilliams": {
         "case_types": [],
         "citation_string": "Williamsburg and James Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -50044,7 +50044,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccwinchester": {
         "case_types": [],
         "citation_string": "Winchester Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -50058,7 +50058,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccwise": {
         "case_types": [],
         "citation_string": "Wise Norton Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -50072,7 +50072,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccwythe": {
         "case_types": [],
         "citation_string": "Wythe Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -50086,7 +50086,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vaccyork": {
         "case_types": [],
         "citation_string": "York County & Poquoson Cir. Ct.",
         "dates": [{"end": None, "start": None}],
@@ -50103,7 +50103,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacorpct": {
         "case_types": [],
         "citation_string": "",
         "dates": [
@@ -50122,7 +50122,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacorpctsbris": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1973-07-01", "start": "1792-01-01"}],
@@ -50136,7 +50136,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacorpctslynch": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1973-07-01", "start": "1792-01-01"}],
@@ -50150,7 +50150,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacorpctradford": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1973-07-01", "start": "1792-01-01"}],
@@ -50164,7 +50164,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacorpctsnorf": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1973-07-01", "start": "1792-01-01"}],
@@ -50178,7 +50178,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vacorpctwinche": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1973-07-01", "start": "1792-01-01"}],
@@ -50192,7 +50192,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "vagensess": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": "1852-12-31", "start": "1619-01-01"}],
@@ -50211,7 +50211,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "jpml": {
         "active": True,
         "case_types": [],
         "citation_string": "J.P.M.L.",
@@ -50237,7 +50237,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "ccpa": {
         "case_types": [],
         "citation_string": "C.C.P.A.",
         "court_url": "http://www.cafc.uscourts.gov/",
@@ -50258,7 +50258,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "fcc": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -50279,7 +50279,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "reglrailreorgct": {
         "case_types": [],
         "citation_string": "Regl. Rail Reorg. Act",
         "dates": [{"end": None, "start": "1973-01-01"}],
@@ -50301,7 +50301,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "usarmybrdrev": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -50316,7 +50316,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "com": {
         "case_types": [],
         "citation_string": "Comm. Ct.",
         "court_url": "http://www.fjc.gov/history/home.nsf/page/courts_special_com.html",
@@ -50334,7 +50334,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "cc": {
         "case_types": [],
         "citation_string": "Ct. Cl.",
         "court_url": "http://www.fjc.gov/history/home.nsf/page/courts_special_coc.html",
@@ -50358,7 +50358,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "",
     },
-    {
+    "circtedwa": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -50380,7 +50380,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdwa": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -50404,7 +50404,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtwdwa": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -50425,7 +50425,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "waed": {
         "case_types": [],
         "citation_string": "E.D. Wash.",
         "court_url": "http://www.waed.uscourts.gov/",
@@ -50460,7 +50460,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "wawd": {
         "case_types": [],
         "citation_string": "W.D. Wash.",
         "court_url": "http://www.wawd.uscourts.gov/",
@@ -50490,7 +50490,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "chehctapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -50508,7 +50508,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "colvctapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -50526,7 +50526,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "washctapp": {
         "case_types": [],
         "citation_string": "Wash. Ct. App.",
         "court_url": "https://www.courts.wa.gov/appellate_trial_courts/",
@@ -50549,7 +50549,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "makahct": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -50567,7 +50567,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "puyallupct": {
         "appeal_to": None,
         "citation_string": "",
         "court_url": "http://www.puyallup-tribe.com/court/",
@@ -50585,7 +50585,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "puyallupctapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -50604,7 +50604,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "swinomishtr": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -50619,7 +50619,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "swinomishappct": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -50634,7 +50634,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "tulalipctapp": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -50652,7 +50652,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "waeb": {
         "case_types": [],
         "citation_string": "Bankr. E.D. Wash.",
         "court_url": "http://www.waeb.uscourts.gov/",
@@ -50666,7 +50666,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "wawb": {
         "case_types": [],
         "citation_string": "Bankr. W.D. Wash.",
         "court_url": "http://www.wawb.uscourts.gov/",
@@ -50680,7 +50680,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "washd": {
         "appeal_to": "ca9",
         "citation_string": "D. Wash.",
         "dates": [
@@ -50710,7 +50710,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "washsuperct": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.courts.wa.gov/appellate_trial_courts/?fa=atc.crtPage&crtType=Super",
@@ -50731,7 +50731,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "washag": {
         "case_types": [],
         "citation_string": "Wash. Att'y Gen.",
         "court_url": "http://www.atg.wa.gov/",
@@ -50745,7 +50745,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "ag",
     },
-    {
+    "wash": {
         "case_types": [],
         "citation_string": "Wash.",
         "court_url": "https://www.courts.wa.gov/appellate_trial_courts/SupremeCourt/",
@@ -50774,7 +50774,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "circtddc": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -50795,7 +50795,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "eca": {
         "active": False,
         "case_types": [],
         "citation_string": "Emer. Ct. App.",
@@ -50813,7 +50813,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "atrc": {
         "active": True,
         "case_types": [],
         "citation_string": "",
@@ -50829,7 +50829,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "cadc": {
         "case_types": [],
         "citation_string": "D.C. Cir.",
         "court_url": "http://www.cadc.uscourts.gov/",
@@ -50876,7 +50876,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "cafc": {
         "case_types": [],
         "citation_string": "Fed. Cir.",
         "court_url": "http://www.cafc.uscourts.gov/",
@@ -50896,7 +50896,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "energyoha": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://www.energy.gov/oha/decision-summaries",
@@ -50917,7 +50917,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "dcd": {
         "case_types": [],
         "citation_string": "D.D.C.",
         "court_url": "http://www.dcd.uscourts.gov/",
@@ -50969,7 +50969,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "dc": {
         "case_types": [],
         "citation_string": "D.C. Ct. App.",
         "court_url": "http://www.dccourts.gov/internet/appellate/main.jsf",
@@ -50990,7 +50990,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "dccrimct": {
         "case_types": [],
         "citation_string": "D.C.",
         "dates": [{"end": None, "start": None}],
@@ -51003,7 +51003,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "dcorphanct": {
         "case_types": [],
         "citation_string": "D.C. Orphans Ct.",
         "dates": [{"end": None, "start": None}],
@@ -51016,7 +51016,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "educationoha": {
         "case_types": [],
         "citation_string": "",
         "court_url": "https://oha.ed.gov/oha-judges-decisions/",
@@ -51036,7 +51036,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "supctdc": {
         "case_types": [],
         "citation_string": "Sup. Ct. D.C.",
         "dates": [{"end": None, "start": "1970-01-01"}],
@@ -51062,7 +51062,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "scotus": {
         "case_types": [],
         "citation_string": "SCOTUS",
         "cites": ["U.S."],
@@ -51087,7 +51087,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "tecoa": {
         "active": False,
         "citation_string": "Temp. Emerg. Ct. App.",
         "dates": [{"end": "1993-03-29", "start": "1971-12-01"}],
@@ -51104,7 +51104,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "afcca": {
         "case_types": [],
         "citation_string": "A.F.C.C.A.",
         "court_url": "",
@@ -51119,7 +51119,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "usafctmilrev": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -51137,7 +51137,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "acca": {
         "case_types": [],
         "citation_string": "A.C.C.A.",
         "court_url": "",
@@ -51152,7 +51152,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "uscgcoca": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -51171,7 +51171,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "cgcomilrev": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -51186,7 +51186,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "nmcca": {
         "case_types": [],
         "citation_string": "N.M.C.C.A.",
         "court_url": "",
@@ -51203,7 +51203,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "usafbrdrev": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -51218,7 +51218,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "usarmymilrev": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -51236,7 +51236,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "uscgbdrev": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -51251,7 +51251,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "usnbdrev": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -51266,7 +51266,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "usnmcmilrev": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -51296,7 +51296,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "dcb": {
         "case_types": [],
         "citation_string": "Bankr. D.C.",
         "court_url": "http://www.dcb.uscourts.gov/",
@@ -51313,7 +51313,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "bta": {
         "case_types": [],
         "citation_string": "B.T.A.",
         "dates": [{"end": "1942-12-31", "start": "1924-01-01"}],
@@ -51329,7 +51329,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "armfor": {
         "case_types": [],
         "citation_string": "C.A.A.F.",
         "court_url": "",
@@ -51350,7 +51350,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "uscfc": {
         "active": True,
         "case_types": [],
         "citation_string": "Fed. Cl.",
@@ -51366,7 +51366,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "cma": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -51389,7 +51389,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "mc": {
         "active": False,
         "case_types": [],
         "citation_string": "M.C.",
@@ -51405,7 +51405,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "cavc": {
         "active": True,
         "case_types": [],
         "citation_string": "Vet. App.",
@@ -51428,7 +51428,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "cusc": {
         "active": False,
         "case_types": [],
         "citation_string": "Cust. Ct.",
@@ -51449,7 +51449,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "bia": {
         "citation_string": "",
         "court_url": "https://www.justice.gov/eoir/board-of-immigration-appeals",
         "dates": [{"end": None, "start": "1940-01-01"}],
@@ -51469,7 +51469,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "olc": {
         "active": True,
         "case_types": [],
         "citation_string": "",
@@ -51489,7 +51489,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "fisc": {
         "active": True,
         "case_types": [],
         "citation_string": "",
@@ -51508,7 +51508,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "fiscr": {
         "active": True,
         "case_types": [],
         "citation_string": "",
@@ -51534,7 +51534,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "usjc": {
         "case_types": [],
         "citation_string": "U.S.J.C.",
         "court_url": "",
@@ -51557,7 +51557,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "maritimecomm": {
         "case_types": [],
         "citation_string": "",
         "court_url": "",
@@ -51572,7 +51572,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-    {
+    "tax": {
         "active": True,
         "case_types": [],
         "citation_string": "Tax Ct.",
@@ -51587,7 +51587,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtndwv": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -51608,7 +51608,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtsdwv": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -51624,7 +51624,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdwv": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -51648,7 +51648,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "wvnd": {
         "case_types": [],
         "citation_string": "N.D.W. Va.",
         "court_url": "http://www.wvnd.uscourts.gov/",
@@ -51673,7 +51673,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "wvsd": {
         "case_types": [],
         "citation_string": "S.D.W. Va.",
         "court_url": "http://www.wvsd.uscourts.gov/",
@@ -51701,7 +51701,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "wvad": {
         "case_types": [],
         "citation_string": "D. W.Va.",
         "dates": [
@@ -51727,7 +51727,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "wvactapp": {
         "case_types": [],
         "citation_string": "I.C.A. of W. Va.",
         "court_url": "http://www.courtswv.gov/intermediate-court/index.html",
@@ -51741,7 +51741,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "wvsb": {
         "case_types": [],
         "citation_string": "Bankr. S.D.W. Va.",
         "court_url": "http://www.wvsb.uscourts.gov/",
@@ -51763,7 +51763,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "wvnb": {
         "case_types": [],
         "citation_string": "Bankr. N.D.W. Va.",
         "court_url": "http://www.wvnd.uscourts.gov/",
@@ -51783,7 +51783,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "wvctcl": {
         "case_types": [],
         "citation_string": "W. Va. Ct. Cl.",
         "court_url": "http://www.courtswv.gov/supreme-court/",
@@ -51797,7 +51797,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "wva": {
         "case_types": [],
         "citation_string": "W. Va.",
         "court_url": "http://www.courtswv.gov/supreme-court/",
@@ -51816,7 +51816,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "circtedwi": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -51837,7 +51837,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtwdwi": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -51859,7 +51859,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "circtdwi": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -51882,7 +51882,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "wisd": {
         "case_types": [],
         "citation_string": "D. Wis.",
         "dates": [{"end": "1870-06-30", "start": "1848-05-29"}],
@@ -51896,7 +51896,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "wied": {
         "case_types": [],
         "citation_string": "E.D. Wis.",
         "court_url": "http://www.wied.uscourts.gov/",
@@ -51922,7 +51922,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "wiwd": {
         "case_types": [],
         "citation_string": "W.D. Wis.",
         "court_url": "http://www.wiwd.uscourts.gov/",
@@ -51941,7 +51941,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "wisctapp": {
         "case_types": [],
         "citation_string": "Wis. Ct. App.",
         "court_url": "http://www.wicourts.gov/courts/appeals/",
@@ -51962,7 +51962,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "hochunk": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -51980,7 +51980,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "hochunkct": {
         "active": True,
         "appeal_to": None,
         "citation_string": "",
@@ -51998,7 +51998,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "wieb": {
         "case_types": [],
         "citation_string": "Bankr. E.D. Wis.",
         "court_url": "http://www.wieb.uscourts.gov/",
@@ -52015,7 +52015,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "wiwb": {
         "case_types": [],
         "citation_string": "Bankr. W.D. Wis.",
         "court_url": "http://www.wiwb.uscourts.gov/",
@@ -52034,7 +52034,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "wisag": {
         "case_types": [],
         "citation_string": "Wis. Att'y Gen.",
         "court_url": "https://docs.legis.wisconsin.gov/misc/oag",
@@ -52048,7 +52048,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "ag",
     },
-    {
+    "wisccirct": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -52064,7 +52064,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "wismunict": {
         "case_types": [],
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
@@ -52078,7 +52078,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "trial",
     },
-    {
+    "wis": {
         "case_types": [],
         "citation_string": "Wis.",
         "court_url": "http://www.wicourts.gov/courts/supreme/index.htm",
@@ -52096,7 +52096,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "circtdwy": {
         "active": False,
         "case_types": [],
         "citation_string": "",
@@ -52116,7 +52116,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "wyd": {
         "active": True,
         "case_types": [],
         "citation_string": "D. Wyo.",
@@ -52139,7 +52139,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "trial",
     },
-    {
+    "shoaraphotr": {
         "citation_string": "",
         "dates": [{"end": None, "start": None}],
         "examples": [],
@@ -52154,7 +52154,7 @@ courts: tuple[CourtDict] = (
         "system": "tribal",
         "type": "special",
     },
-    {
+    "wyb": {
         "case_types": [],
         "citation_string": "Bankr. D. Wyo.",
         "court_url": "http://www.wyb.uscourts.gov/",
@@ -52168,7 +52168,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "bankruptcy",
     },
-    {
+    "wyo": {
         "case_types": [],
         "citation_string": "Wyo.",
         "court_url": "http://www.courts.state.wy.us/",
@@ -52186,7 +52186,7 @@ courts: tuple[CourtDict] = (
         "system": "state",
         "type": "appellate",
     },
-    {
+    "ttab": {
         "active": True,
         "citation_string": "T.T.A.B.",
         "court_url": "https://www.uspto.gov/trademarks/ttab",
@@ -52212,7 +52212,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "ptab": {
         "active": True,
         "citation_string": "P.T.A.B.",
         "court_url": "https://www.uspto.gov/patents/ptab",
@@ -52238,7 +52238,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "bpai": {
         "active": False,
         "citation_string": "B.P.A.I.",
         "court_url": "",
@@ -52264,7 +52264,7 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "appellate",
     },
-    {
+    "cbca": {
         "active": True,
         "citation_string": "CBCA",
         "court_url": "https://www.cbca.gov/",
@@ -52290,16 +52290,16 @@ courts: tuple[CourtDict] = (
         "system": "federal",
         "type": "special",
     },
-)
+}
 
-for court in courts:
+for court in courts.values():
     court.setdefault("regex", []).append(Exact(court["name"]))
     # If a child of a parent court - add parent data to child if not present
     # this should allow for streamed down data.  Inheritance
     if "parent" in court and (
         "dates" not in court or "type" not in court or "location" not in court
     ):
-        parent = next(x for x in courts if x["id"] == court["parent"])
+        parent = courts[court["parent"]]
         if "dates" not in court:
             court["dates"] = parent["dates"]
         if "type" not in court:

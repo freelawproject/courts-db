@@ -85,7 +85,8 @@ def find_court_ids_by_name(
         for court in _filter_out_parents(
             _filter_courts_by_name(
                 _filter_courts_by_bankruptcy(
-                    _filter_courts_by_location(courts, location), bankruptcy
+                    _filter_courts_by_location(courts.values(), location),
+                    bankruptcy,
                 ),
                 court_str,
                 allow_partial_matches,
@@ -120,7 +121,7 @@ def filter_courts_by_date(
     return [
         court["id"]
         for court in _filter_courts_by_date(
-            (court for court in courts if court["id"] in matches),
+            (court for court in courts.values() if court["id"] in matches),
             date_found,
             strict_dates,
         )
@@ -135,7 +136,7 @@ def filter_courts_by_bankruptcy(
     return [
         court["id"]
         for court in _filter_courts_by_bankruptcy(
-            (court for court in courts if court["id"] in matches),
+            (court for court in courts.values() if court["id"] in matches),
             bankruptcy,
         )
     ]
@@ -147,9 +148,9 @@ def find_court_by_id(court_id: str) -> CourtDict | None:
     :param court_id: Court code used by Courtlistener.com
     :return: Return dictionary court object from db
     """
-    from .court_dictionary import court_dict
+    from .courts import courts
 
-    return court_dict.get(court_id)
+    return courts.get(court_id)
 
 
 def _filter_courts_by_bankruptcy(
@@ -245,7 +246,8 @@ def find_court(
     matches = _filter_out_parents(
         _filter_courts_by_name(
             _filter_courts_by_location(
-                _filter_courts_by_bankruptcy(courts, bankruptcy), location
+                _filter_courts_by_bankruptcy(courts.values(), bankruptcy),
+                location,
             ),
             court_str,
             allow_partial_matches,

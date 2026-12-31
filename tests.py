@@ -9,11 +9,19 @@ class CourtsDBTestCase(TestCase):
     def setUp(self):
         from courts_db.courts import courts
 
-        self.courts = courts
+        self.courts = courts.values()
 
 
 class DataTest(CourtsDBTestCase):
     """Data tests are used to confirm our data set is functional."""
+
+    def test_courts_keyed_by_id(self):
+        """Is every court stored under its own ID?"""
+        from courts_db.courts import courts
+
+        for key, court in courts.items():
+            with self.subTest(key=key):
+                self.assertEqual(key, court["id"])
 
     def test_unicode_handling(self):
         """Do we handle regex matching with accents or other non-ascii?"""
