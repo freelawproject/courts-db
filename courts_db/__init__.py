@@ -1,7 +1,7 @@
 from collections.abc import Generator, Iterable
 from datetime import datetime
 
-from courts_db.models import CourtDict
+from courts_db.models import Court
 from courts_db.text_utils import strip_punc
 
 __all__ = [
@@ -15,18 +15,18 @@ __all__ = [
 
 
 def _filter_courts_by_location(
-    courts: Iterable[CourtDict], location: str | None
-) -> Generator[CourtDict]:
+    courts: Iterable[Court], location: str | None
+) -> Generator[Court]:
     if location is None:
         return courts
     return (court for court in courts if court.get("location") == location)
 
 
 def _filter_courts_by_name(
-    courts: Iterable[CourtDict],
+    courts: Iterable[Court],
     court_str: str,
     allow_partial_matches: bool,
-) -> Generator[CourtDict]:
+) -> Generator[Court]:
     """Find court IDs with our courts-db regex list
 
     :param court_str: test string
@@ -39,9 +39,9 @@ def _filter_courts_by_name(
 
     if allow_partial_matches:
         matches = {
-            (match, court["id"]): court
+            (match, court.id): court
             for court in courts
-            for regex in court["regex"]
+            for regex in court.regex
             if (match := regex.partialmatch(court_str))
         }
 
@@ -57,7 +57,7 @@ def _filter_courts_by_name(
     return (
         court
         for court in courts
-        if any(regex.fullmatch(court_str) for regex in court["regex"])
+        if any(regex.fullmatch(court_str) for regex in court.regex)
     )
 
 
@@ -82,7 +82,7 @@ def find_court_ids_by_name(
     court_str = strip_punc(court_str)
 
     return [
-        court["id"]
+        court.id
         for court in _filter_out_parents(
             _filter_courts_by_name(
                 _filter_courts_by_bankruptcy(
@@ -120,9 +120,9 @@ def filter_courts_by_date(
     )
 
     return [
-        court["id"]
+        court.id
         for court in _filter_courts_by_date(
-            (court for court in courts.values() if court["id"] in matches),
+            (court for court in courts.values() if court.id in matches),
             date_found,
             strict_dates,
         )
@@ -135,19 +135,19 @@ def filter_courts_by_bankruptcy(
     from .courts import courts
 
     return [
-        court["id"]
+        court.id
         for court in _filter_courts_by_bankruptcy(
-            (court for court in courts.values() if court["id"] in matches),
+            (court for court in courts.values() if court.id in matches),
             bankruptcy,
         )
     ]
 
 
-def find_court_by_id(court_id: str) -> CourtDict | None:
-    """Find court dictionary using court id code.
+def find_court_by_id(court_id: str) -> Court | None:
+    """Find court using court id code.
 
     :param court_id: Court code used by Courtlistener.com
-    :return: Return dictionary court object from db
+    :return: Court from db, if any
     """
     from .courts import courts
 
@@ -155,20 +155,18 @@ def find_court_by_id(court_id: str) -> CourtDict | None:
 
 
 def _filter_courts_by_bankruptcy(
-    courts: Iterable[CourtDict], bankruptcy: bool | None
-) -> Generator[CourtDict]:
+    courts: Iterable[Court], bankruptcy: bool | None
+) -> Generator[Court]:
     if bankruptcy is None:
         return courts
     return (
-        court
-        for court in courts
-        if (court["type"] == "bankruptcy") == bankruptcy
+        court for court in courts if (court.type == "bankruptcy") == bankruptcy
     )
 
 
 def _filter_out_parents(
-    courts: Iterable[CourtDict],
-) -> Generator[CourtDict]:
+    courts: Iterable[Court],
+) -> Generator[Court]:
     """Remove parents from the list of matches.
 
     Check if a match has a parent in the list.  If so remove it.
@@ -179,14 +177,14 @@ def _filter_out_parents(
     courts = list(courts)
     parent_ids = {court.get("parent") for court in courts}
 
-    return (court for court in courts if court["id"] not in parent_ids)
+    return (court for court in courts if court.id not in parent_ids)
 
 
 def _filter_courts_by_date(
-    courts: Iterable[CourtDict],
+    courts: Iterable[Court],
     date_found: datetime,
     strict_dates: bool | None = False,
-) -> Iterable[CourtDict]:
+) -> Iterable[Court]:
     """Filter IDs by date found.
 
     Strict dates should be more useful as dates are filled in.
@@ -201,9 +199,9 @@ def _filter_courts_by_date(
     )
 
     for result in courts:
-        for date_object in result["dates"]:
-            date_start = date_object["start"]
-            date_end = date_object["end"]
+        for date_object in result.dates:
+            date_start = date_object.start
+            date_end = date_object.end
             if not strict_dates:
                 if date_start is None:
                     date_start = "1600-01-01"
@@ -265,4 +263,4 @@ def find_court(
     # is a child of California Court of Appeals
     # Reduce that list to just child element.
 
-    return [match["id"] for match in matches]
+    return [match.id for match in matches]
