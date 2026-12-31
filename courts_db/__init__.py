@@ -1,5 +1,4 @@
-import operator
-from collections.abc import Iterable
+from collections.abc import Generator, Iterable
 from datetime import datetime
 
 from courts_db.models import CourtDict
@@ -17,7 +16,7 @@ __all__ = [
 
 def _filter_courts_by_location(
     courts: Iterable[CourtDict], location: str | None
-) -> Iterable[CourtDict]:
+) -> Generator[CourtDict]:
     if location is None:
         return courts
     return (court for court in courts if court.get("location") == location)
@@ -27,7 +26,7 @@ def _filter_courts_by_name(
     courts: Iterable[CourtDict],
     court_str: str,
     allow_partial_matches: bool,
-) -> Iterable[CourtDict]:
+) -> Generator[CourtDict]:
     """Find court IDs with our courts-db regex list
 
     :param court_str: test string
@@ -39,25 +38,27 @@ def _filter_courts_by_name(
     )
 
     if allow_partial_matches:
-        matcher = operator.attrgetter("partialmatch")
-    else:
-        matcher = operator.attrgetter("fullmatch")
+        matches = {
+            (match, court["id"]): court
+            for court in courts
+            for regex in court["regex"]
+            if (match := regex.partialmatch(court_str))
+        }
 
-    matches = {
-        (match, court["id"]): court
-        for court in courts
-        for regex in court["regex"]
-        if (match := matcher(regex)(court_str))
-    }
-
-    return [
-        court
-        for (text, _), court in matches.items()
-        if all(
-            text not in other_text or text == other_text
-            for other_text, _ in matches
+        return (
+            court
+            for (text, _), court in matches.items()
+            if all(
+                text not in other_text or text == other_text
+                for other_text, _ in matches
+            )
         )
-    ]
+
+    return (
+        court
+        for court in courts
+        if any(regex.fullmatch(court_str) for regex in court["regex"])
+    )
 
 
 def find_court_ids_by_name(
@@ -155,7 +156,7 @@ def find_court_by_id(court_id: str) -> CourtDict | None:
 
 def _filter_courts_by_bankruptcy(
     courts: Iterable[CourtDict], bankruptcy: bool | None
-) -> Iterable[CourtDict]:
+) -> Generator[CourtDict]:
     if bankruptcy is None:
         return courts
     return (
@@ -167,7 +168,7 @@ def _filter_courts_by_bankruptcy(
 
 def _filter_out_parents(
     courts: Iterable[CourtDict],
-) -> Iterable[CourtDict]:
+) -> Generator[CourtDict]:
     """Remove parents from the list of matches.
 
     Check if a match has a parent in the list.  If so remove it.
@@ -175,6 +176,7 @@ def _filter_out_parents(
     :param matches: List of court ids
     :return: List of court ids without parents
     """
+    courts = list(courts)
     parent_ids = {court.get("parent") for court in courts}
 
     return (court for court in courts if court["id"] not in parent_ids)
