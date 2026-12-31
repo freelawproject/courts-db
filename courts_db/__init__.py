@@ -1,6 +1,8 @@
 import operator
+from collections.abc import Iterable
 from datetime import datetime
 
+from courts_db.models import CourtDict
 from courts_db.text_utils import strip_punc
 
 from .utils import make_court_dictionary
@@ -29,6 +31,51 @@ def __getattr__(name):
     return value
 
 
+def _filter_courts_by_location(
+    courts: Iterable[CourtDict], location: str | None
+) -> Iterable[CourtDict]:
+    if location is None:
+        return courts
+    return (court for court in courts if court.get("location") == location)
+
+
+def _filter_courts_by_name(
+    courts: Iterable[CourtDict],
+    court_str: str,
+    allow_partial_matches: bool,
+) -> Iterable[CourtDict]:
+    """Find court IDs with our courts-db regex list
+
+    :param court_str: test string
+    :param bankruptcy: Are we searhing for a bankruptcy court
+    :return: List of Court IDs matched
+    """
+    assert isinstance(court_str, str), (
+        f"court_str is not a text type, it's of type {type(court_str)}"
+    )
+
+    if allow_partial_matches:
+        matcher = operator.attrgetter("partialmatch")
+    else:
+        matcher = operator.attrgetter("fullmatch")
+
+    matches = {
+        (match, court["id"]): court
+        for court in courts
+        for regex in court["regex"]
+        if (match := matcher(regex)(court_str))
+    }
+
+    return [
+        court
+        for (text, _), court in matches.items()
+        if all(
+            text not in other_text or text == other_text
+            for other_text, _ in matches
+        )
+    ]
+
+
 def find_court_ids_by_name(
     court_str: str,
     bankruptcy: bool | None,
@@ -47,73 +94,23 @@ def find_court_ids_by_name(
         f"court_str is not a text type, it's of type {type(court_str)}"
     )
 
-    court_matches = set()
-    matches = []
+    court_str = strip_punc(court_str)
 
-    if allow_partial_matches:
-        matcher = operator.attrgetter("partialmatch")
-    else:
-        matcher = operator.attrgetter("fullmatch")
-
-    for court in courts:
-        # If location provided - check if overlapped.
-        if location and court.get("location") != location:
-            continue
-        # Filter gathered regexes by bankruptcy flag.
-        if bankruptcy is True:
-            if court["type"] != "bankruptcy":
-                continue
-        elif bankruptcy is False and court["type"] == "bankruptcy":
-            continue
-        matches.extend(
-            (match, court["id"], court.get("parent"))
-            for regex in court["regex"]
-            if (match := matcher(regex)(court_str))
+    return [
+        court["id"]
+        for court in _filter_out_parents(
+            _filter_courts_by_name(
+                _filter_courts_by_bankruptcy(
+                    _filter_courts_by_location(courts, location), bankruptcy
+                ),
+                court_str,
+                allow_partial_matches,
+            )
         )
-
-    # If no matches found - check against - Court Name - not regex patterns.
-    if not matches:
-        for court in courts:
-            # Add validation for location if provided.
-            if location and court.get("location") != location:
-                continue
-            if strip_punc(court_str.lower()) == strip_punc(
-                court["name"].lower()
-            ):
-                matches.append((court_str, court["id"], court.get("parent")))
-
-    matches = list(set(matches))
-    if len(matches) > 1:
-        matches = reduce_court_list(matches)
-
-    matched_strings = [m[0] for m in matches]
-    filtered_list = filter(
-        lambda x: [x for i in matched_strings if x in i and x != i] == [],
-        matched_strings,
-    )
-    for item in list(filtered_list):
-        for mat in matches:
-            if item == mat[0]:
-                court_matches.add(mat[1])
-    return list(court_matches)
+    ]
 
 
 _CourtMatch = tuple[str, str, str | None]
-
-
-def reduce_court_list(court_list: list[_CourtMatch]) -> list[_CourtMatch]:
-    """Reduce to lowest possible match
-
-    :param court_list: List of matches
-    :return: Return lowest possible match
-    """
-    parent_ids = {parent_id for _, _, parent_id in court_list}
-    reduced_list = []
-    for court in court_list:
-        court_id = court[1]
-        if court_id not in parent_ids:
-            reduced_list.append(court)
-    return reduced_list
 
 
 def filter_courts_by_date(
@@ -136,9 +133,87 @@ def filter_courts_by_date(
         f"date_found is not a date object, it's of type {type(date_found)}"
     )
 
-    results = [court for court in courts if court["id"] in matches]
-    filtered_results = []
-    for result in results:
+    return [
+        court["id"]
+        for court in _filter_courts_by_date(
+            (court for court in courts if court["id"] in matches),
+            date_found,
+            strict_dates,
+        )
+    ]
+
+
+def filter_courts_by_bankruptcy(
+    matches: list[str], bankruptcy: bool | None
+) -> list[str]:
+    from .courts import courts
+
+    return [
+        court["id"]
+        for court in _filter_courts_by_bankruptcy(
+            (court for court in courts if court["id"] in matches),
+            bankruptcy,
+        )
+    ]
+
+
+def find_court_by_id(court_id: str) -> list[dict]:
+    """Find court dictionary using court id code.
+
+    :param court_id: Court code used by Courtlistener.com
+    :return: Return dictionary court object from db
+    """
+    from .courts import courts
+
+    return [court for court in courts if court["id"] == court_id]
+
+
+def _filter_courts_by_bankruptcy(
+    courts: Iterable[CourtDict], bankruptcy: bool | None
+) -> Iterable[CourtDict]:
+    if bankruptcy is None:
+        return courts
+    return (
+        court
+        for court in courts
+        if (court["type"] == "bankruptcy") == bankruptcy
+    )
+
+
+def _filter_out_parents(
+    courts: Iterable[CourtDict],
+) -> Iterable[CourtDict]:
+    """Remove parents from the list of matches.
+
+    Check if a match has a parent in the list.  If so remove it.
+
+    :param matches: List of court ids
+    :return: List of court ids without parents
+    """
+    parent_ids = {court.get("parent") for court in courts}
+
+    return (court for court in courts if court["id"] not in parent_ids)
+
+
+def _filter_courts_by_date(
+    courts: Iterable[CourtDict],
+    date_found: datetime,
+    strict_dates: bool | None = False,
+) -> Iterable[CourtDict]:
+    """Filter IDs by date found.
+
+    Strict dates should be more useful as dates are filled in.
+    :param matches:
+    :param date_found: datetime object
+    :param strict_dates: Boolean that helps tell the sytsem how to handle
+    null dates in courts-db
+    :return: List of court IDs matched
+    """
+    assert type(date_found) is datetime, (
+        f"date_found is not a date object, it's of type {type(date_found)}"
+    )
+
+    for result in courts:
         for date_object in result["dates"]:
             date_start = date_object["start"]
             date_end = date_object["end"]
@@ -157,51 +232,7 @@ def filter_courts_by_date(
             date_end = datetime.strptime(date_end, "%Y-%m-%d")
 
             if date_start <= date_found <= date_end:
-                filtered_results.append(result["id"])
-
-    return filtered_results
-
-
-def filter_courts_by_bankruptcy(
-    matches: list[str], bankruptcy: bool | None
-) -> list[str]:
-    from .courts import courts
-
-    results = [court for court in courts if court["id"] in matches]
-    if bankruptcy:
-        return [
-            court["id"] for court in results if court["type"] == "bankruptcy"
-        ]
-    return [court["id"] for court in results if court["type"] != "bankruptcy"]
-
-
-def find_court_by_id(court_id: str) -> list[dict]:
-    """Find court dictionary using court id code.
-
-    :param court_id: Court code used by Courtlistener.com
-    :return: Return dictionary court object from db
-    """
-    from .courts import courts
-
-    return [court for court in courts if court["id"] == court_id]
-
-
-def _filter_parents_from_list(matches: list[str]) -> list[str]:
-    """Remove parents from the list of matches.
-
-    Check if a match has a parent in the list.  If so remove it.
-
-    :param matches: List of court ids
-    :return: List of court ids without parents
-    """
-    parents = []
-    for match in matches:
-        parent = find_court_by_id(match)[0].get("parent", None)
-        if parent in matches:
-            parents.append(parent)
-    if parents:
-        matches = list(set(matches) ^ set(parents))
-    return matches
+                yield result
 
 
 def find_court(
@@ -222,28 +253,26 @@ def find_court(
     :allow_partial_matches: Allow partial string matches useful if given a sent.
     :return: List of court IDs if any
     """
-    court_str = strip_punc(court_str)
-    matches = find_court_ids_by_name(
-        court_str, bankruptcy, location, allow_partial_matches
-    )
+    from .courts import courts
 
-    # Check bankruptcy cases if appropriate
-    if bankruptcy is not None:
-        matches = filter_courts_by_bankruptcy(
-            matches=matches, bankruptcy=bankruptcy
+    court_str = strip_punc(court_str)
+    matches = _filter_out_parents(
+        _filter_courts_by_name(
+            _filter_courts_by_location(
+                _filter_courts_by_bankruptcy(courts, bankruptcy), location
+            ),
+            court_str,
+            allow_partial_matches,
         )
+    )
 
     # Match against dates
     if date_found:
-        matches = filter_courts_by_date(
-            matches=matches, date_found=date_found, strict_dates=strict_dates
-        )
+        matches = _filter_courts_by_date(matches, date_found, strict_dates)
 
     # Check if the matches are parent/children of each other
     # for example California Court of Appeal, First Appellate District
     # is a child of California Court of Appeals
     # Reduce that list to just child element.
-    if len(matches) > 1:
-        matches = _filter_parents_from_list(matches)
 
-    return matches
+    return [match["id"] for match in matches]
