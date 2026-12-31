@@ -73,4 +73,7 @@ lint.ignore = [
 ]
 
 [dependency-groups]
+dev = [
+    "pyrefly>=1.5.3",
+]
 test = []
